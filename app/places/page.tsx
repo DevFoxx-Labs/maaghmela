@@ -1,0 +1,93 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
+import { Breadcrumbs, FactCheckNote } from "@/components/guide/guide-article";
+import { JsonLd } from "@/components/guide/json-ld";
+import { PlacesNearMe } from "@/components/places/places-near-me";
+import { Eyebrow } from "@/components/ui/eyebrow";
+import { Icon } from "@/components/ui/icon";
+import { InlineText } from "@/components/ui/inline-text";
+import { placeKinds, placePath, places, placesFactCheck, placesIntro, type PlaceKind } from "@/lib/content/places";
+import { breadcrumbJsonLd } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  title: placesIntro.metaTitle,
+  description: placesIntro.description,
+  alternates: { canonical: "/places" },
+  openGraph: { title: placesIntro.metaTitle, description: placesIntro.description, url: "/places" },
+};
+
+const order: PlaceKind[] = ["sangam", "ghat", "temple"];
+
+export default function PlacesPage() {
+  const crumbs = [
+    { label: "Home", href: "/" },
+    { label: "Places", href: "/places" },
+  ];
+  return (
+    <div className="container-mela py-8 md:py-12">
+      <JsonLd data={breadcrumbJsonLd(crumbs)} />
+      <Breadcrumbs crumbs={crumbs} />
+      <header className="mt-4 max-w-3xl">
+        <Eyebrow>Places</Eyebrow>
+        <h1 className="mt-2 font-serif text-[clamp(2.25rem,4vw,3rem)] leading-[1.1] font-bold text-ink">
+          {placesIntro.title}
+        </h1>
+        <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink-muted">
+          <InlineText text={placesIntro.lead} />
+        </p>
+        <FactCheckNote factCheck={placesFactCheck} />
+      </header>
+
+      <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <div className="space-y-10">
+          {order.map((kind) => {
+            const list = places.filter((p) => p.kind === kind);
+            if (list.length === 0) return null;
+            return (
+              <section key={kind} aria-labelledby={`kind-${kind}`}>
+                <h2 id={`kind-${kind}`} className="mb-4 font-serif text-2xl font-bold text-ink">
+                  {placeKinds[kind].plural}
+                </h2>
+                <ul className="grid gap-4 sm:grid-cols-2">
+                  {list.map((p) => (
+                    <li key={p.slug}>
+                      <Link
+                        href={placePath(p.slug)}
+                        className="group flex h-full flex-col rounded-xl border border-line bg-paper-raised p-5 hover:border-saffron-icon"
+                      >
+                        <span className="flex items-start justify-between gap-2 font-serif text-xl font-bold text-ink">
+                          {p.name}
+                          <Icon
+                            icon={ArrowRight01Icon}
+                            size={20}
+                            className="mt-1 shrink-0 text-saffron-icon transition-transform duration-150 group-hover:translate-x-0.5"
+                          />
+                        </span>
+                        <span lang="hi" className="text-sm text-ink-subtle">
+                          {p.nameHi}
+                        </span>
+                        <span className="mt-2 text-sm text-ink-muted">{p.summary}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            );
+          })}
+        </div>
+        <aside className="lg:sticky lg:top-24 lg:self-start">
+          <PlacesNearMe
+            places={places.map((p) => ({
+              slug: p.slug,
+              name: p.name,
+              href: placePath(p.slug),
+              kindLabel: placeKinds[p.kind].label,
+              coords: p.coords,
+            }))}
+          />
+        </aside>
+      </div>
+    </div>
+  );
+}

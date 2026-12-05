@@ -1,0 +1,26 @@
+{
+  "name": "Magh Mela",
+  "tagline": "The living gathering at Prayagraj",
+  "strip": [],
+  "slug": "maaghmela",
+  "target": "auto",
+  "publicDir": "public",
+  "outDir": "public/brand",
+  "docsDir": "docs/brand",
+  "font": "system-ui,\"Segoe UI\",\"Nirmala UI\",\"Noto Sans Devanagari\",\"Noto Sans\",sans-serif",
+  "fontFiles": [],
+  "colors": {},
+  "split": "auto",
+  "mark": "docs/brand/source/mark.png",
+  "groups": [
+    "logos",
+    "icons",
+    "seo",
+    "social",
+    "store",
+    "trademark"
+  ],
+  "iconBackground": "#FFFFFF",
+  "ogAlt": "",
+  "logo": "docs/brand/source/logo.png"
+}

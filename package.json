@@ -6,9 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check:legal": "node --test --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-legal.ts",
+    "check:content": "node --test --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-content.ts"
   },
   "dependencies": {
+    "@hugeicons/core-free-icons": "^4.4.0",
+    "@hugeicons/react": "^1.1.10",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"

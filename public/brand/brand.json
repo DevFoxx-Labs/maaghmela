@@ -1,0 +1,493 @@
+{
+  "name": "Magh Mela",
+  "slug": "maaghmela",
+  "tagline": "The living gathering at Prayagraj",
+  "generatedBy": "brand-identity-kit",
+  "generatedAt": "2026-12-05T22:08:48.796Z",
+  "target": "next-app",
+  "colors": {
+    "dark": "#093923",
+    "accent": "#F78D15",
+    "iconBackground": "#FFFFFF",
+    "palette": [
+      {
+        "hex": "#093923",
+        "role": "dark",
+        "share": 0.742
+      },
+      {
+        "hex": "#F78D15",
+        "role": "accent",
+        "share": 0.248
+      }
+    ]
+  },
+  "files": {
+    "public/brand/logo/maaghmela-logo.png": {
+      "src": "/brand/logo/maaghmela-logo.png",
+      "width": 1438,
+      "height": 406,
+      "group": "logos",
+      "usage": "Full logo — Light backgrounds (default)"
+    },
+    "public/brand/mark/maaghmela-mark.png": {
+      "src": "/brand/mark/maaghmela-mark.png",
+      "width": 1167,
+      "height": 945,
+      "group": "logos",
+      "usage": "Symbol only — Light backgrounds (default)"
+    },
+    "public/brand/logo/maaghmela-logo-reverse.png": {
+      "src": "/brand/logo/maaghmela-logo-reverse.png",
+      "width": 1438,
+      "height": 406,
+      "group": "logos",
+      "usage": "Full logo — Dark backgrounds (dark colour → white, light details → dark)"
+    },
+    "public/brand/mark/maaghmela-mark-reverse.png": {
+      "src": "/brand/mark/maaghmela-mark-reverse.png",
+      "width": 1167,
+      "height": 945,
+      "group": "logos",
+      "usage": "Symbol only — Dark backgrounds (dark colour → white, light details → dark)"
+    },
+    "public/brand/logo/maaghmela-logo-mono-white.png": {
+      "src": "/brand/logo/maaghmela-logo-mono-white.png",
+      "width": 1438,
+      "height": 406,
+      "group": "logos",
+      "usage": "Full logo — Over photos and video, one-colour white"
+    },
+    "public/brand/mark/maaghmela-mark-mono-white.png": {
+      "src": "/brand/mark/maaghmela-mark-mono-white.png",
+      "width": 1167,
+      "height": 945,
+      "group": "logos",
+      "usage": "Symbol only — Over photos and video, one-colour white"
+    },
+    "public/brand/logo/maaghmela-logo-mono-dark.png": {
+      "src": "/brand/logo/maaghmela-logo-mono-dark.png",
+      "width": 1438,
+      "height": 406,
+      "group": "logos",
+      "usage": "Full logo — One-colour print in the brand's dark colour"
+    },
+    "public/brand/mark/maaghmela-mark-mono-dark.png": {
+      "src": "/brand/mark/maaghmela-mark-mono-dark.png",
+      "width": 1167,
+      "height": 945,
+      "group": "logos",
+      "usage": "Symbol only — One-colour print in the brand's dark colour"
+    },
+    "public/brand/logo/maaghmela-logo-mono-black.png": {
+      "src": "/brand/logo/maaghmela-logo-mono-black.png",
+      "width": 1438,
+      "height": 406,
+      "group": "logos",
+      "usage": "Full logo — One-colour print, stamps, fax, watermarks"
+    },
+    "public/brand/mark/maaghmela-mark-mono-black.png": {
+      "src": "/brand/mark/maaghmela-mark-mono-black.png",
+      "width": 1167,
+      "height": 945,
+      "group": "logos",
+      "usage": "Symbol only — One-colour print, stamps, fax, watermarks"
+    },
+    "public/brand/logo/maaghmela-wordmark.png": {
+      "src": "/brand/logo/maaghmela-wordmark.png",
+      "width": 1012,
+      "height": 406,
+      "group": "logos",
+      "usage": "Wordmark only — Light backgrounds (default)"
+    },
+    "public/brand/logo/maaghmela-logo-1200w.png": {
+      "src": "/brand/logo/maaghmela-logo-1200w.png",
+      "width": 1200,
+      "height": 339,
+      "group": "logos",
+      "usage": "Email / newsletter / documents, 1200 px wide"
+    },
+    "public/brand/logo/maaghmela-logo-600w.png": {
+      "src": "/brand/logo/maaghmela-logo-600w.png",
+      "width": 600,
+      "height": 169,
+      "group": "logos",
+      "usage": "Email / newsletter / documents, 600 px wide"
+    },
+    "public/brand/logo/maaghmela-logo-300w.png": {
+      "src": "/brand/logo/maaghmela-logo-300w.png",
+      "width": 300,
+      "height": 85,
+      "group": "logos",
+      "usage": "Email / newsletter / documents, 300 px wide"
+    },
+    "public/brand/logo/maaghmela-wordmark-reverse.png": {
+      "src": "/brand/logo/maaghmela-wordmark-reverse.png",
+      "width": 1012,
+      "height": 406,
+      "group": "logos",
+      "usage": "Wordmark only — Dark backgrounds (dark colour → white, light details → dark)"
+    },
+    "public/brand/logo/maaghmela-logo-reverse-1200w.png": {
+      "src": "/brand/logo/maaghmela-logo-reverse-1200w.png",
+      "width": 1200,
+      "height": 339,
+      "group": "logos",
+      "usage": "Email / newsletter / documents, 1200 px wide"
+    },
+    "public/brand/logo/maaghmela-logo-reverse-600w.png": {
+      "src": "/brand/logo/maaghmela-logo-reverse-600w.png",
+      "width": 600,
+      "height": 169,
+      "group": "logos",
+      "usage": "Email / newsletter / documents, 600 px wide"
+    },
+    "public/brand/logo/maaghmela-logo-reverse-300w.png": {
+      "src": "/brand/logo/maaghmela-logo-reverse-300w.png",
+      "width": 300,
+      "height": 85,
+      "group": "logos",
+      "usage": "Email / newsletter / documents, 300 px wide"
+    },
+    "public/brand/logo/maaghmela-logo-stacked.png": {
+      "src": "/brand/logo/maaghmela-logo-stacked.png",
+      "width": 1012,
+      "height": 1230,
+      "group": "logos",
+      "usage": "Stacked lockup (symbol above name) — Light backgrounds (default)"
+    },
+    "public/brand/logo/maaghmela-logo-stacked-reverse.png": {
+      "src": "/brand/logo/maaghmela-logo-stacked-reverse.png",
+      "width": 1012,
+      "height": 1230,
+      "group": "logos",
+      "usage": "Stacked lockup (symbol above name) — Dark backgrounds (dark colour → white, light details → dark)"
+    },
+    "public/brand/icons/favicon-16.png": {
+      "src": "/brand/icons/favicon-16.png",
+      "width": 16,
+      "height": 16,
+      "group": "icons",
+      "usage": "Favicon frame 16 px (inside favicon.ico)"
+    },
+    "public/brand/icons/favicon-32.png": {
+      "src": "/brand/icons/favicon-32.png",
+      "width": 32,
+      "height": 32,
+      "group": "icons",
+      "usage": "Favicon frame 32 px (inside favicon.ico)"
+    },
+    "public/brand/icons/favicon-48.png": {
+      "src": "/brand/icons/favicon-48.png",
+      "width": 48,
+      "height": 48,
+      "group": "icons",
+      "usage": "Favicon frame 48 px (inside favicon.ico)"
+    },
+    "app/favicon.ico": {
+      "src": null,
+      "width": 0,
+      "height": 0,
+      "group": "icons",
+      "usage": "Browser tab icon, 16/32/48 px"
+    },
+    "app/icon.png": {
+      "src": null,
+      "width": 192,
+      "height": 192,
+      "group": "icons",
+      "usage": "<link rel=\"icon\"> 192 px (Google Search favicon: multiple of 48 px)"
+    },
+    "app/apple-icon.png": {
+      "src": null,
+      "width": 180,
+      "height": 180,
+      "group": "icons",
+      "usage": "iOS home screen (apple-touch-icon), full square — iOS rounds it"
+    },
+    "public/brand/icons/icon-192.png": {
+      "src": "/brand/icons/icon-192.png",
+      "width": 192,
+      "height": 192,
+      "group": "icons",
+      "usage": "Web manifest icon (purpose any) 192 px"
+    },
+    "public/brand/icons/icon-maskable-192.png": {
+      "src": "/brand/icons/icon-maskable-192.png",
+      "width": 192,
+      "height": 192,
+      "group": "icons",
+      "usage": "Web manifest icon (purpose maskable) 192 px — symbol inside the 80 % safe circle"
+    },
+    "public/brand/icons/icon-512.png": {
+      "src": "/brand/icons/icon-512.png",
+      "width": 512,
+      "height": 512,
+      "group": "icons",
+      "usage": "Web manifest icon (purpose any) 512 px"
+    },
+    "public/brand/icons/icon-maskable-512.png": {
+      "src": "/brand/icons/icon-maskable-512.png",
+      "width": 512,
+      "height": 512,
+      "group": "icons",
+      "usage": "Web manifest icon (purpose maskable) 512 px — symbol inside the 80 % safe circle"
+    },
+    "public/brand/icons/icon-monochrome-512.png": {
+      "src": "/brand/icons/icon-monochrome-512.png",
+      "width": 512,
+      "height": 512,
+      "group": "icons",
+      "usage": "Web manifest icon (purpose monochrome) — Android themed icons"
+    },
+    "public/brand/seo/publisher-logo-60h.png": {
+      "src": "/brand/seo/publisher-logo-60h.png",
+      "width": 213,
+      "height": 60,
+      "group": "seo",
+      "usage": "Rectangular publisher logo, 60 px high (Google / AMP publisher.logo)"
+    },
+    "public/brand/seo/organization-logo-512.png": {
+      "src": "/brand/seo/organization-logo-512.png",
+      "width": 512,
+      "height": 512,
+      "group": "seo",
+      "usage": "Schema.org Organization.logo (square, ≥ 112 px), Google Publisher Center"
+    },
+    "public/brand/seo/web-story-publisher-logo-192.png": {
+      "src": "/brand/seo/web-story-publisher-logo-192.png",
+      "width": 192,
+      "height": 192,
+      "group": "seo",
+      "usage": "AMP Web Story publisher-logo-src (square, ≥ 96 px)"
+    },
+    "public/brand/social/og-default-1200x630.png": {
+      "src": "/brand/social/og-default-1200x630.png",
+      "width": 1200,
+      "height": 630,
+      "group": "seo",
+      "usage": "Default Open Graph / Twitter card at a stable URL (JSON-LD image fallback)"
+    },
+    "app/opengraph-image.png": {
+      "src": null,
+      "width": 1200,
+      "height": 630,
+      "group": "seo",
+      "usage": "Next.js opengraph-image convention — every page's share card unless a route overrides it"
+    },
+    "app/twitter-image.png": {
+      "src": null,
+      "width": 1200,
+      "height": 630,
+      "group": "seo",
+      "usage": "Next.js twitter-image convention — every page's share card unless a route overrides it"
+    },
+    "public/brand/social/avatar-800.png": {
+      "src": "/brand/social/avatar-800.png",
+      "width": 800,
+      "height": 800,
+      "group": "social",
+      "usage": "Profile photo (Facebook, Instagram, YouTube, WhatsApp, LinkedIn, Google Business) — survives the circle crop"
+    },
+    "public/brand/social/avatar-800-dark.png": {
+      "src": "/brand/social/avatar-800-dark.png",
+      "width": 800,
+      "height": 800,
+      "group": "social",
+      "usage": "Alternative dark profile photo"
+    },
+    "public/brand/social/x-header-1500x500.png": {
+      "src": "/brand/social/x-header-1500x500.png",
+      "width": 1500,
+      "height": 500,
+      "group": "social",
+      "usage": "X (Twitter) header"
+    },
+    "public/brand/social/facebook-cover-1640x624.png": {
+      "src": "/brand/social/facebook-cover-1640x624.png",
+      "width": 1640,
+      "height": 624,
+      "group": "social",
+      "usage": "Facebook page cover"
+    },
+    "public/brand/social/youtube-banner-2560x1440.png": {
+      "src": "/brand/social/youtube-banner-2560x1440.png",
+      "width": 2560,
+      "height": 1440,
+      "group": "social",
+      "usage": "YouTube channel art (content inside the 1546×423 safe area)"
+    },
+    "public/brand/social/linkedin-cover-1128x191.png": {
+      "src": "/brand/social/linkedin-cover-1128x191.png",
+      "width": 1128,
+      "height": 191,
+      "group": "social",
+      "usage": "LinkedIn company page cover"
+    },
+    "public/brand/store/app-icon-1024.png": {
+      "src": "/brand/store/app-icon-1024.png",
+      "width": 1024,
+      "height": 1024,
+      "group": "store",
+      "usage": "App Store icon (opaque, no rounded corners) and flutter_launcher_icons `image_path`"
+    },
+    "public/brand/store/play-store-icon-512.png": {
+      "src": "/brand/store/play-store-icon-512.png",
+      "width": 512,
+      "height": 512,
+      "group": "store",
+      "usage": "Google Play listing icon 512×512"
+    },
+    "public/brand/store/play-feature-graphic-1024x500.png": {
+      "src": "/brand/store/play-feature-graphic-1024x500.png",
+      "width": 1024,
+      "height": 500,
+      "group": "store",
+      "usage": "Google Play feature graphic"
+    },
+    "public/brand/store/android-adaptive-foreground-432.png": {
+      "src": "/brand/store/android-adaptive-foreground-432.png",
+      "width": 432,
+      "height": 432,
+      "group": "store",
+      "usage": "Android adaptive icon foreground (108 dp @4x, symbol inside the 66 dp safe zone) — flutter_launcher_icons `adaptive_icon_foreground`"
+    },
+    "public/brand/store/android-adaptive-background-432.png": {
+      "src": "/brand/store/android-adaptive-background-432.png",
+      "width": 432,
+      "height": 432,
+      "group": "store",
+      "usage": "Android adaptive icon background (#FFFFFF) — or use the colour directly"
+    },
+    "public/brand/store/android-notification-96.png": {
+      "src": "/brand/store/android-notification-96.png",
+      "width": 96,
+      "height": 96,
+      "group": "store",
+      "usage": "Android notification / status-bar icon (white on transparent)"
+    },
+    "docs/brand/trademark/maaghmela-tm-wordmark-bw.jpg": {
+      "src": null,
+      "width": 944,
+      "height": 447,
+      "group": "trademark",
+      "usage": "Wordmark — the name exactly as styled in the logo, without the symbol; black and white (claims no colour). Upload this to the e-filing form."
+    },
+    "docs/brand/trademark/maaghmela-tm-wordmark-bw-hires.png": {
+      "src": null,
+      "width": 2400,
+      "height": 1135,
+      "group": "trademark",
+      "usage": "Wordmark — the name exactly as styled in the logo, without the symbol; black and white (claims no colour). High resolution for the attorney, certificate and print."
+    },
+    "docs/brand/trademark/maaghmela-tm-wordmark-color.jpg": {
+      "src": null,
+      "width": 944,
+      "height": 447,
+      "group": "trademark",
+      "usage": "Wordmark — the name exactly as styled in the logo, without the symbol; in the logo's colours (colour claim). Upload this to the e-filing form."
+    },
+    "docs/brand/trademark/maaghmela-tm-wordmark-color-hires.png": {
+      "src": null,
+      "width": 2400,
+      "height": 1135,
+      "group": "trademark",
+      "usage": "Wordmark — the name exactly as styled in the logo, without the symbol; in the logo's colours (colour claim). High resolution for the attorney, certificate and print."
+    },
+    "docs/brand/trademark/maaghmela-tm-logomark-bw.jpg": {
+      "src": null,
+      "width": 944,
+      "height": 786,
+      "group": "trademark",
+      "usage": "Logo mark — the symbol alone, without the name; black and white (claims no colour). Upload this to the e-filing form."
+    },
+    "docs/brand/trademark/maaghmela-tm-logomark-bw-hires.png": {
+      "src": null,
+      "width": 2400,
+      "height": 1998,
+      "group": "trademark",
+      "usage": "Logo mark — the symbol alone, without the name; black and white (claims no colour). High resolution for the attorney, certificate and print."
+    },
+    "docs/brand/trademark/maaghmela-tm-logomark-color.jpg": {
+      "src": null,
+      "width": 944,
+      "height": 786,
+      "group": "trademark",
+      "usage": "Logo mark — the symbol alone, without the name; in the logo's colours (colour claim). Upload this to the e-filing form."
+    },
+    "docs/brand/trademark/maaghmela-tm-logomark-color-hires.png": {
+      "src": null,
+      "width": 2400,
+      "height": 1998,
+      "group": "trademark",
+      "usage": "Logo mark — the symbol alone, without the name; in the logo's colours (colour claim). High resolution for the attorney, certificate and print."
+    },
+    "docs/brand/trademark/maaghmela-tm-composite-bw.jpg": {
+      "src": null,
+      "width": 944,
+      "height": 348,
+      "group": "trademark",
+      "usage": "Composite mark — the full logo (symbol + name) as one device; black and white (claims no colour). Upload this to the e-filing form."
+    },
+    "docs/brand/trademark/maaghmela-tm-composite-bw-hires.png": {
+      "src": null,
+      "width": 2400,
+      "height": 884,
+      "group": "trademark",
+      "usage": "Composite mark — the full logo (symbol + name) as one device; black and white (claims no colour). High resolution for the attorney, certificate and print."
+    },
+    "docs/brand/trademark/maaghmela-tm-composite-color.jpg": {
+      "src": null,
+      "width": 944,
+      "height": 348,
+      "group": "trademark",
+      "usage": "Composite mark — the full logo (symbol + name) as one device; in the logo's colours (colour claim). Upload this to the e-filing form."
+    },
+    "docs/brand/trademark/maaghmela-tm-composite-color-hires.png": {
+      "src": null,
+      "width": 2400,
+      "height": 884,
+      "group": "trademark",
+      "usage": "Composite mark — the full logo (symbol + name) as one device; in the logo's colours (colour claim). High resolution for the attorney, certificate and print."
+    },
+    "docs/brand/trademark/word-mark.txt": {
+      "src": null,
+      "width": 0,
+      "height": 0,
+      "group": "trademark",
+      "usage": "Plain word mark (standard characters) — type this text; no image"
+    }
+  },
+  "manifestIcons": [
+    {
+      "src": "/brand/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/brand/icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/brand/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/brand/icons/icon-monochrome-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "monochrome"
+    }
+  ]
+}

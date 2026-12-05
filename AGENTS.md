@@ -15,3 +15,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Project rules (Magh Mela)
+
+- Follow the owner's global rules: DPDP compliance first, Hugeicons free set only, security by design, database safety, engineering workflow, feature flow docs, Core Web Vitals.
+- Before a task, read `docs/design/DESIGN.md` (tokens, components, layout), `changes/CHANGELOG.md` and `docs/known-gaps.md`.
+- After a task, add a change log entry, update `docs/features/<feature>.md` and the gaps, and put owner-only items in `docs/owner-todo.md`.
+- Never hard-code Mela dates or legal/contact facts. Dates and snan days live in `lib/content/edition.ts` (from the official notice only, never from other private sites); contact details live in env/config.
+- Adding personal data, a tracker, an embed or a third-party processor: update `lib/consent/cookie-registry.ts` and the notices in `lib/legal/notices/` (EN + HI, bump `version`) in the same change, and run `pnpm check:legal`. See `docs/features/legal-and-consent.md`.

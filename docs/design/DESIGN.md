@@ -1,0 +1,500 @@
+# Magh Mela Prayagraj — Design Document (v1)
+
+| | |
+|---|---|
+| **Status** | Draft v1 — derived from the home-page mockup |
+| **Reference** | [reference/home-desktop-v1.jpg](reference/home-desktop-v1.jpg) (desktop, 1536 × 1024) |
+| **Stack** | Next.js 16.5 (App Router) · React 19.3 · Tailwind CSS 4.3 · TypeScript |
+| **Icons** | Hugeicons free set only (`@hugeicons/react` + `@hugeicons/core-free-icons`) |
+| **Last updated** | 2026-12-06 |
+
+This document turns the mockup into a buildable spec: brand feel, design tokens, layout grid,
+every home-page section, the shared components, responsive behaviour, accessibility,
+performance, and the compliance pieces the mockup doesn't show (footer, cookie banner, legal pages).
+Where the mockup is unclear or has an error, this doc says so and makes a decision (marked **Decision**).
+
+---
+
+## 1. Product & audience
+
+**What it is:** A visitor guide and cultural explorer for Magh Mela at Triveni Sangam, Prayagraj.
+It covers places, people, traditions, stories, experiences, and practical visit planning.
+
+**Who uses it:**
+- **Pilgrims and Kalpvasis** planning a stay. They need dates, bathing days, accommodation, transport and safety.
+- **Cultural travellers / tourists** (Indian and international). They want to understand the Mela: Akharas, Kalpvas, the Sangam.
+- **Researchers, students, media.** They read the stories, people profiles and history.
+
+**Tone:** reverent, warm, editorial. The site should feel like a heritage magazine, not a ticketing portal.
+Mood words: *sunrise, saffron, river, canvas tents, devotion, scale.*
+
+**Mockup voice:** "Experience. Understand. Participate." These three verbs organise the site:
+- *Experience*: Experiences, Map, Calendar
+- *Understand*: Places, Traditions, People, Stories
+- *Participate*: Plan Your Visit, Guides
+
+---
+
+## 2. Information architecture
+
+### 2.1 Primary navigation (from the mockup)
+
+| Nav item | Route | Contents |
+|---|---|---|
+| Discover ▾ | mega-menu | Short links into the "worlds" (Triveni Sangam, Kalpvas, Akharas, Mela City) and the 6 interests |
+| Places | `/places`, `/places/[slug]` | Sangam, ghats, sectors, temples, pontoon bridges |
+| People | `/people`, `/people/[slug]` | Saints, Kalpvasis, volunteers, craftspeople (profiles and stories) |
+| Stories | `/stories`, `/stories/[slug]` | Editorial articles and video stories |
+| Experiences | `/experiences`, `/experiences/[slug]` | Snan, aarti, discourses, cultural programmes |
+| Guides | `/guides`, `/guides/[slug]` | Practical guides (stay, transport, facilities, do's and don'ts) |
+
+### 2.2 Other routes the home page links to
+
+| Route | From section |
+|---|---|
+| `/discover` | "Explore the Mela" button, Quick-access "Explore the Mela" |
+| `/discover/[world]` (`triveni-sangam`, `kalpvas`, `akharas`, `mela-city`) | World cards |
+| `/interests/[slug]` | Explore-by-Interest chips |
+| `/calendar` | Calendar card, Quick-access "Find Experiences" (filtered by date) |
+| `/map` | Map card |
+| `/plan` | "Plan Your Visit" and "Complete Visitor Guide" |
+| `/search?q=` | Hero search, header search |
+| `/legal`, `/legal/[slug]` | Footer (privacy, terms, cookies) — see §9 |
+| `/privacy-request`, `/grievance` | Footer — see §9 |
+
+Hindi: the same routes under `/hi/...`. The `EN ▾` switcher sets the locale. Slugs stay in English so URLs are stable.
+
+> **Open question (owner):** What is **Sign In** for in v1 (saved places, itinerary, bookings)?
+> If v1 has no signed-in feature, **Decision:** hide the button until there is one. Signing in brings
+> accounts, a consent ledger and the rights screens (DPDP), and we should not collect data without a purpose.
+
+---
+
+## 3. Visual language
+
+### 3.1 Mood
+- **Warm ivory paper** as the page background. This gives the editorial, heritage feel.
+- **Deep forest green** for structure and actions: buttons, the interest band, the map card.
+- **Saffron / marigold** as the accent: eyebrows, icons, the sun in the logo. Use it sparingly.
+- **Earth browns** for text, with a maroon-brown for the featured-story card.
+- **Golden-hour photography** fills the rest: sunsets, flags, boats, tents, crowds seen from above.
+- Faint **line-art illustrations** of tents and flags (behind the "many worlds" intro) as quiet texture.
+
+### 3.2 Colour tokens
+
+Values were sampled from the mockup and adjusted to pass WCAG AA. Contrast ratios were measured, not estimated.
+
+| Token | Hex | Use | Contrast |
+|---|---|---|---|
+| `--paper` | `#FAF4EA` | Page background | — |
+| `--paper-raised` | `#FFFBF4` | Search pill, white-ish surfaces | — |
+| `--sand` | `#F3E6D3` | Calendar card, soft panels | — |
+| `--line` | `#E3D5C1` | Dividers, card borders | — |
+| `--ink` | `#2B1A12` | Headings, primary text | 15.2 : 1 on paper |
+| `--ink-muted` | `#5C4535` | Body text | 8.1 : 1 on paper, 7.2 on sand |
+| `--ink-subtle` | `#7A6352` | Captions, meta | 5.1 : 1 on paper |
+| `--forest` | `#1F4D36` | Primary buttons, interest band, map card | white on it 9.7 : 1 |
+| `--forest-deep` | `#17402D` | Hover/pressed, footer | white on it 11.6 : 1 |
+| `--forest-ink` | `#E8DCC8` | Secondary text on forest | 7.1 : 1 |
+| `--saffron` | `#D98A2B` | Logo sun, decorative fills **only** (not text, not icons) | 2.5 : 1 ✗ for text |
+| `--saffron-icon` | `#B8692A` | Outline icons on paper | 3.8 : 1 (≥ 3 : 1 for graphics ✓) |
+| `--saffron-text` | `#A0561C` | Eyebrow text ("EXPLORE MAGH MELA") | 5.0 : 1 ✓ |
+| `--maroon` | `#4A2A1E` | Featured-story card | white on it 12.8 : 1 |
+| `--overlay` | `rgb(20 12 6 / .0 → .75)` | Photo scrims (gradients) | — |
+
+**Rule:** the bright saffron from the mockup fails contrast on ivory. Eyebrow text uses `--saffron-text` and icons use `--saffron-icon`. The bright saffron stays for the logo and decorative art only.
+
+### 3.3 Dark mode
+The mockup is light-only. **Decision:** ship a "night at the ghats" dark theme, following `prefers-color-scheme` with a manual toggle in the footer.
+
+| Token | Dark value | Check |
+|---|---|---|
+| `--paper` | `#14110F` | — |
+| `--paper-raised` | `#1E1916` | — |
+| `--sand` | `#2A221C` | — |
+| `--line` | `#3A2F27` | — |
+| `--ink` | `#F2EADF` | 15.8 : 1 |
+| `--ink-muted` | `#B7A898` | 8.1 : 1 |
+| `--saffron-text` | `#E9A54A` | 8.9 : 1 |
+| `--forest` | `#2F6B4C` (buttons), band stays `#17402D` | — |
+
+Photo cards, the hero and the closing banner look the same in both themes because they sit on images.
+
+### 3.4 Typography
+
+The mockup pairs an **editorial serif** for headings and nav labels with a **humanist sans** for body and UI.
+Because Hindi is required, both families need matching Devanagari partners.
+
+| Role | Latin | Devanagari (`/hi`) | Notes |
+|---|---|---|---|
+| Display / headings | **Libre Caslon Text** 400/700 | **Tiro Devanagari Hindi** | Classic, sturdy serif close to the mockup |
+| Body / UI | **Mukta** 400/500/600 | **Mukta** (same family covers Devanagari) | One family for both scripts |
+
+Self-host trimmed WOFF2 with `next/font/local` and `font-display: swap`, and ship only the unicode
+ranges each locale renders. Devanagari files load only on `/hi`. `₹`, `–`, `→` and `’` must be in the
+Latin subset; a build check should fail on any uncovered character (web-performance rule).
+
+**Type scale** (fluid with `clamp`, mobile → desktop):
+
+| Token | Size | Line height | Family / weight | Example in mockup |
+|---|---|---|---|---|
+| `display` | `clamp(2.5rem, 5vw, 3.75rem)` | 1.05 | Serif 700 | "Discover Magh Mela" |
+| `h1` | `clamp(2.25rem, 4vw, 3rem)` | 1.1 | Serif 700 | "Experience. Understand. Participate." |
+| `h2` | `clamp(1.875rem, 3vw, 2.5rem)` | 1.1 | Serif 700 | "The many worlds of Magh Mela" |
+| `h3` | `clamp(1.375rem, 2vw, 1.75rem)` | 1.2 | Serif 700 | Card titles, "People of the Mela" |
+| `h4` | `1.125rem` | 1.25 | Serif 600 | Quick-access labels |
+| `eyebrow` | `0.75rem`, tracking `0.25em`, uppercase | 1.2 | Sans 600 | "EXPLORE MAGH MELA" |
+| `body-lg` | `1.0625rem` | 1.55 | Sans 400 | Hero subtitle |
+| `body` | `0.9375rem` | 1.55 | Sans 400 | Section text |
+| `small` | `0.8125rem` | 1.45 | Sans 400 | Card descriptions, Plan-visit subtitles |
+| `label` | `0.875rem` | 1.2 | Sans 500 | Buttons, nav |
+
+The Hindi line height is +0.1 on every role because Devanagari matras need the room.
+
+### 3.5 Spacing, grid, radius, elevation
+
+- **Container:** `max-width: 1400px`, side padding `20px` (mobile) / `32px` (tablet) / `56px` (desktop).
+- **Grid:** 12 columns, 24 px gutter on desktop. 4 columns on mobile.
+- **Section rhythm:** `56px` vertical on desktop, `40px` on mobile. Bands (interest band, closing banner) are full-bleed.
+- **Spacing scale:** Tailwind default (4 px base).
+- **Radius:** cards `12px` (`rounded-xl`), chips `8px` (`rounded-lg`), buttons and search `9999px` (pills), circular icon buttons `50%`.
+- **Elevation:** almost flat. Image cards use `shadow-[0_8px_24px_-12px_rgb(43_26_18/.35)]`. Paper panels use a 1 px `--line` border instead of a shadow.
+- **Dividers:** 1 px `--line` verticals between quick-access items, calendar stats and plan-visit items. On the green band they are `white/30`.
+
+### 3.6 Imagery
+- Golden-hour, warm-graded photos. Wide shots for places, close portraits for people.
+- Every photo card has a **bottom scrim** (`linear-gradient(to top, rgb(20 12 6/.8), transparent 60%)`). The mockup tints it green on the world cards; this tint is optional.
+- The hero has a **left-side scrim** so the white text passes contrast on any slide.
+- **Aspect ratios:** hero 16:5 desktop / 4:5 mobile; world cards 4:3 (landscape, as in the mockup); interest thumbnails 4:3; story portrait 4:5; closing banner 16:4 desktop / 4:3 mobile.
+- **People photos are personal data.** Identifiable portraits (saints, Kalpvasis, volunteers) need written consent or a model release, stored with the asset record. No minors' faces without parental consent. See §9.
+- If AI-generated images are used as placeholders, replace them with real, licensed photographs before launch. Never present AI-generated images as real people.
+
+### 3.7 Iconography (Hugeicons free, Stroke Rounded)
+
+Icons are 1.5 px outline. Quick-access icons are 32 px in `--saffron-icon`; UI icons are 20 px in `currentColor`.
+Check every name against `@hugeicons/core-free-icons` when building. If one doesn't exist, choose the closest free icon. Never draw an inline SVG.
+
+| Use | Proposed icon |
+|---|---|
+| Search | `Search01Icon` |
+| Language | `GlobeIcon` / `Globe02Icon` |
+| Dropdown chevron | `ArrowDown01Icon` |
+| Slider prev / next, button arrows | `ArrowLeft02Icon` / `ArrowRight02Icon` |
+| Card circular arrow | `ArrowRight01Icon` inside a 32 px ring |
+| Location | `Location01Icon` |
+| Explore the Mela | `Compass01Icon` |
+| Meet People | `UserGroupIcon` |
+| Discover Traditions (lotus) | `FlowerIcon` (closest; no lotus in the free set, so check this) |
+| Read Stories | `BookOpen01Icon` |
+| Find Experiences | `Calendar03Icon` |
+| Plan Your Visit | `Layers01Icon` |
+| Stay & Accommodation | `BedIcon` |
+| Getting There | `Bus01Icon` |
+| Facilities & Services | `SecurityCheckIcon` / `Shield01Icon` |
+| Guidelines & Tips | `InformationCircleIcon` |
+| Watch story | `PlayIcon` |
+| Map pins | `MapPinIcon` / `Location01Icon` |
+
+The **hanging bells** on the calendar card, the **tent line-art** and the **logo** are illustrations (assets), not icons.
+
+### 3.8 Logo
+The owner's logo: a rising sun (saffron `#F78D15`) over three waves (forest `#093923`), next to
+"माघ मेला / MAAGHMELA" with "प्रयागराज | PRAYAGRAJ" below. All versions (colour, reverse, mono, stacked,
+symbol) and the favicon/app/social files are in `public/brand/` and documented in
+[docs/brand/BRAND.md](../brand/BRAND.md). Never redraw or recolour it by hand: re-run the brand kit.
+- Header: the colour lockup, 44 px tall (reverse when the OS is in dark mode). Footer: reverse.
+- Minimum height 40 px for the full lockup (the Devanagari line gets too small below that). Below that size, use the symbol alone.
+
+---
+
+## 4. Home page — section by section
+
+Order from top to bottom, with the mockup's approximate desktop height.
+
+### 4.1 Header (64 px; the mockup shows 48 px, raised for touch)
+- **Layout:** logo left · nav centre · actions right. The background is `--paper`. It is sticky, and gets a 1 px bottom border plus `backdrop-blur` after scrolling.
+- **Nav:** Discover ▾ (mega-menu), Places, People, Stories, Experiences, Guides. Labels use sans 500 in `--ink`. The active page gets a 2 px saffron underline.
+- **Actions:** search icon button (opens a full-width search overlay), language switcher (`GlobeIcon` + `EN` + chevron, a menu with English / हिन्दी), and **Sign In** (forest pill, `h-9 px-5`; see the open question in §2.2).
+- **Discover mega-menu:** two columns. "Worlds" has the 4 world cards as small thumbnails; "Interests" has the 6 interest links. Built on Radix NavigationMenu, so it is keyboard and screen-reader accessible.
+- **Mobile (< 1024 px):** logo + search + menu button. The menu opens a full-height sheet with the nav, the language choice and Sign In.
+
+### 4.2 Hero carousel (desktop ~ 240 px tall in the mockup)
+**Decision:** the mockup hero is very short. Use `min-height: clamp(420px, 42vw, 560px)` on desktop and `78svh` on mobile, so the subject and the search box both have room.
+
+- **Content (left, max-width 560 px):**
+  - Eyebrow "THE LIVING GATHERING AT PRAYAGRAJ" (white, tracking 0.3em)
+  - Display heading "Discover Magh Mela" (white)
+  - Subtitle "An extraordinary confluence of faith, tradition, people and a temporary living city."
+  - **Search pill**: `h-12`, `--paper-raised` background, `Search01Icon`, placeholder "Search places, traditions, experiences, people…". It is a GET form to `/search`, so it works without JavaScript.
+- **Bottom right:** a location tag (`Location01Icon` + "Triveni Sangam, Prayagraj", which changes per slide) and the slider control: ← `01 / 05` → with a 2 px progress bar under the counter.
+- **Slides:** 5 slides. Each slide is an image + alt text + location label. The text block stays the same on every slide. Only the image and location change.
+- **Behaviour:**
+  - Slide 1's image is server-rendered as the **LCP element** (`preload` + `loading="eager"`, never lazy; `priority` is deprecated in Next 16). Slides 2–5 load after `load`, lazily.
+  - **Decision:** autoplay every 7 s, with pause on hover/focus and a visible pause button (WCAG 2.2.2). There is no autoplay when `prefers-reduced-motion` is set. Slides cross-fade (opacity only).
+  - The arrows are buttons labelled "Previous slide" / "Next slide". The region has `aria-roledescription="carousel"`, and each slide has "Slide n of 5".
+- **Scrim:** `linear-gradient(90deg, rgb(20 12 6/.7) 0%, rgb(20 12 6/.35) 45%, transparent 70%)`.
+
+### 4.3 Quick-access strip (~ 90 px)
+- There are six equal columns on `--paper` with 1 px vertical dividers.
+- Each item has a 32 px saffron outline icon and a two-line serif label (`h4`, `--ink`), centred. The whole cell is a link.
+- Items and targets:
+  - Explore the Mela → `/discover`
+  - Meet People → `/people`
+  - Discover Traditions → `/interests/rituals-practices`
+  - Read Stories → `/stories`
+  - Find Experiences → `/experiences`
+  - Plan Your Visit → `/plan`
+- **Hover:** the icon lifts 2 px and the label gets a saffron underline.
+- **Mobile:** a 3 × 2 grid with no vertical dividers and a hairline grid instead. Tap targets are at least 48 px.
+
+### 4.4 "The many worlds of Magh Mela" (~ 200 px)
+- **Desktop:** the intro column takes 3 of 12 columns and the 4 world cards take 9.
+- **Intro:** the eyebrow "EXPLORE MAGH MELA" followed by a 40 px saffron rule, the H2, body text ("From the sacred Sangam to the vibrant Mela City…"), and a **primary pill** "Explore the Mela →". Faint tent and flag line-art sits behind the bottom-left at 10–15 % opacity (decorative, `aria-hidden`).
+- **World card** (`WorldCard`):
+  - 4:3 image with `rounded-xl`, a bottom scrim, a serif `h3` title in white, a 2–3 line description in `white/85`, and a 32 px circular arrow button at the bottom right.
+  - Cards: Triveni Sangam, Kalpvas, Akharas, Mela City.
+  - The whole card is one link, so the arrow is part of it and not a separate tab stop.
+  - Hover: the image scales to 1.04 with `transform` and the arrow ring fills white.
+- **Tablet:** the intro sits above a 2 × 2 grid. **Mobile:** the intro is followed by a horizontal scroll-snap row (cards 78 % wide, with the next one peeking in).
+
+### 4.5 Explore by Interest band (~ 80 px)
+- Full-bleed `--forest` band. The serif heading "Explore by Interest" is white on the left, with a 1 px `white/30` vertical rule after it.
+- There are 6 **interest chips** (`InterestChip`). Each has a 4:3 thumbnail (about 84 × 52) on the left and a two-line label in white. The chip has a 1 px `white/40` border, `rounded-lg`, and a `white/5` fill. On hover the fill becomes `white/12` and the border solid white.
+  - Spiritual Journeys
+  - Rituals & Practices
+  - Culture & Arts
+  - People & Communities
+  - The Mela City
+  - Sacred Geography
+- **Tablet and smaller:** the heading goes on top and the chips scroll horizontally with snap and edge fades.
+
+### 4.6 Feature trio (~ 150 px)
+Three cards in a 5 / 4 / 5 column split, all `rounded-xl`.
+
+**a) Featured Story** (`FeaturedStoryCard`, `--maroon`):
+- Eyebrow "FEATURED STORY". The mockup says "FEATUORED"; **fix the typo**.
+- H3 "People of the Mela", 3 lines of text, and a 40 px white circular play button with "Watch Story (5:24)".
+- A portrait photo fills the right 50 % and fades into the maroon on its left edge.
+- **Video:** use a click-to-load facade. The video loads only after the user presses play, in a dialog with captions (subtitles) and a transcript link. If the video is hosted by a third party (YouTube etc.), that counts as a tracker: use the privacy-enhanced embed and load it only after the click, as stated in the Cookie Policy.
+
+**b) Calendar** (`MelaCalendarCard`, `--sand`):
+- `Calendar03Icon`, the eyebrow "MAGH MELA 2026", the date range as serif `h3`, and a 4-stat row with dividers: Days · Key Bathing Dates · Events & Discourses · Mela Schedule. Each stat links to the matching calendar view.
+- Decorative bells hang at the top right (an asset, `aria-hidden`).
+- An outline pill "View Full Calendar →" links to `/calendar`.
+- ⚠️ **Dates are facts, not design.** The mockup shows "13 Jan – 12 Feb, 2026" and "30 Days", which don't agree with each other (that range is 31 days counted inclusively). Do not ship these numbers. Load the dates and bathing days from content data, verified against the official Mela authority notice, and compute the day count from the dates. **Owner to supply or confirm.**
+- Because the 2026 Mela will be over at launch time, the card should show the **next** Mela year from data, or a "This year's Mela has ended — see 2027 dates" state.
+
+**c) Mela City Map** (`MapTeaserCard`, `--forest`):
+- An aerial photo fills the right 60 % (pontoon bridges, sectors) with 2–3 decorative pins and a dashed route drawn over it (an asset/illustration, not interactive).
+- Serif `h3` "Explore the Mela City", text "Interactive map, sectors, key places and facilities.", and a white pill "Open Map →" linking to `/map`.
+- The real interactive map is code-split and loads only on `/map` (budget rule). Its map tiles come from a third-party processor, which must be listed in the Privacy Notice.
+
+**Tablet:** story full width, then calendar + map side by side. **Mobile:** all three stacked.
+
+### 4.7 Plan Your Visit strip (~ 80 px)
+- Left: the serif `h3` "Plan Your Visit" with the small text "Everything you need for a meaningful and safe experience at Magh Mela."
+- Then 4 items with vertical dividers. Each has a 28 px saffron icon, a sans 600 title and a `small` subtitle:
+  - Stay & Accommodation → `/guides/stay`
+  - Getting There → `/guides/getting-there`
+  - Facilities & Services → `/guides/facilities`
+  - Guidelines & Tips → `/guides/guidelines`
+- Right: a forest pill "Complete Visitor Guide →" linking to `/plan`.
+- **Mobile:** the heading on top, a 2 × 2 grid of items, then a full-width button.
+
+### 4.8 Closing banner (~ 100 px; **Decision:** 240–320 px)
+- A full-bleed photo of tents at dusk with flags, under a 55 % dark scrim.
+- Centred: the serif `h1` "Experience. Understand. Participate." in white, and the subtitle "Be part of one of the world's most remarkable living gatherings."
+- **Decision:** add an optional secondary CTA (outline-white pill "Start planning →" to `/plan`), so the banner leads somewhere.
+
+### 4.9 Footer (not in the mockup; required)
+On `--forest-deep`, with text in `--forest-ink`.
+- **Row 1:** reverse logo and a one-line mission statement · link columns: Discover, Plan, About (About us, Contact, Press), Legal (Privacy Notice, Terms of Service, Cookie Policy).
+- **Row 2:** **Cookie preferences** (button; reopens the banner) · **Make a privacy request** · **Grievance Officer** (name and email from config) · language switcher · theme toggle.
+- **Row 3:** © year, organisation name (from config), and the notice versions.
+- Any credit or disclaimer about the official Mela authority goes here as well. Unless the owner confirms the site is official, say plainly that it is an **independent guide**.
+
+---
+
+## 5. Component inventory
+
+| Component | Kind | Notes |
+|---|---|---|
+| `SiteHeader`, `MainNav`, `DiscoverMegaMenu`, `MobileNavSheet` | Server + small client island | Radix NavigationMenu / Dialog |
+| `LanguageSwitcher` | Client | Switches `/` ↔ `/hi` and keeps the path |
+| `SearchPill`, `SearchOverlay` | Server form + client overlay | GET `/search` |
+| `HeroCarousel` | Client island around a server-rendered first slide | The LCP image comes from the server |
+| `QuickAccessGrid` / `QuickAccessItem` | Server | |
+| `SectionIntro` | Server | eyebrow + h2 + body + CTA |
+| `Eyebrow` | Server | Optional trailing rule |
+| `WorldCard` | Server | Image card with scrim and arrow ring |
+| `InterestBand` / `InterestChip` | Server | |
+| `FeaturedStoryCard` + `VideoFacade` | Server + client facade | Video loads on click |
+| `MelaCalendarCard` / `StatItem` | Server | Data-driven dates |
+| `MapTeaserCard` | Server | |
+| `PlanVisitStrip` / `PlanVisitItem` | Server | |
+| `ClosingBanner` | Server | |
+| `SiteFooter` | Server | Legal links and the cookie-preferences trigger |
+| `CookieBanner` | Client | §9 |
+| `Button` | Server | Variants: `primary` (forest), `secondary` (outline ink), `inverse` (white on dark), `ghost-inverse` (outline white); sizes `sm`/`md`/`lg`; optional trailing arrow |
+| `IconButton` | Server | Round; `aria-label` required |
+| `Section`, `Container` | Server | Spacing and container tokens |
+
+**Button spec:** pill shape. `md` is `h-10 px-5`, `label` type and an 8 px icon gap. The focus ring is a 2 px offset in `--saffron-icon`. Disabled is 50 % opacity with no pointer events. The trailing arrow moves 2 px right on hover.
+
+Default to Server Components. Only the carousel, menus, search overlay, video facade, language/theme switches and cookie banner ship JavaScript.
+
+---
+
+## 6. Responsive behaviour
+
+| Breakpoint | Width | Key changes |
+|---|---|---|
+| `base` | 320–639 | Mobile nav sheet; hero 78svh with portrait crop; quick-access 3 × 2; worlds and interests scroll horizontally; trio stacked; plan items 2 × 2 |
+| `sm` | ≥ 640 | Same layout with wider gutters |
+| `md` | ≥ 768 | Worlds 2 × 2; trio becomes story + (calendar \| map) |
+| `lg` | ≥ 1024 | Full header nav; intro + 4 world cards; interest band in one row |
+| `xl` | ≥ 1280 | The mockup layout |
+| `2xl` | ≥ 1536 | Content capped at 1400 px; bands and photos stay full-bleed |
+
+It must work at **320 px** with no horizontal scroll on the page. Horizontal rows scroll inside themselves and show a visible scrollbar on focus.
+
+---
+
+## 7. Motion
+
+- **Allowed:** cross-fades, 2–4 % image scale on hover, 2 px arrow nudges, and section reveal (opacity + 12 px translate, once). Only `transform` and `opacity` are animated.
+- **Durations:** 150 ms for hovers and 400–600 ms for reveals and the slide fade, with `cubic-bezier(.2,.7,.2,1)`.
+- **`prefers-reduced-motion`:** no autoplay, no reveal, and no image scaling.
+- Never animate `filter: blur()` on large elements, and never move content that is already on screen.
+
+---
+
+## 8. Accessibility (WCAG 2.2 AA)
+
+- Use the contrast pairs in §3.2 only. Text over photos always has a scrim. Check every hero slide, because the scrim must work on the brightest one.
+- **Landmarks:** `header`, `nav`, `main`, `footer`. There is one `h1` per page: on the home page it is the hero "Discover Magh Mela", and the closing banner heading becomes an `h2` styled as `h1`.
+- Every interactive item can be reached by keyboard and shows a visible focus ring. Tap targets are at least 44 × 44.
+- **Images:** meaningful images get alt text from CMS data; decorative art gets `alt=""` and `aria-hidden`.
+- Icon-only buttons (search, arrows, play, pause, language) have `aria-label`. Decorative icons get `aria-hidden`.
+- Videos have captions and a transcript. The carousel pauses on focus.
+- `lang="hi"` on the Hindi pages, and `lang` on mixed-language snippets.
+
+---
+
+## 9. Compliance pieces the design must include (DPDP Act 2023 / Rules 2025)
+
+The mockup leaves these out, but the project's global rules make them part of the foundation. Design them **before** feature pages.
+
+1. **Cookie banner** (fixed bottom overlay, so it causes no layout shift):
+   - The body text says which cookie categories are used.
+   - **Reject all** and **Accept all** buttons have the same size and weight. **Customize** opens per-category switches, and optional categories are off by default.
+   - Closing the banner counts as reject.
+   - It uses the site's tokens (`--paper-raised` card, forest primary, outline secondary).
+2. The **Cookie preferences** link in the footer on every page reopens the banner.
+3. **Legal pages** (`/legal/privacy`, `/legal/terms`, `/legal/cookies`) use an editorial reading layout: a 68-character measure, a sticky table of contents on desktop, and the version and last-updated date at the top. They come in English and Hindi.
+4. **Privacy request** and **Grievance** forms are simple single-column forms with server validation, plus a confirmation screen that gives the acknowledgement timeline.
+5. **If Sign In ships:** the sign-up screen has an unticked consent checkbox with links to the Terms and Privacy Notice; one-tap sign-in shows "By continuing you agree to…". The account area has a "Your consents" screen with switches and history, plus account deletion.
+6. **People content:** a consent or release record for each identifiable person shown, and a takedown request link on every People and Story page.
+7. **No tracker before consent:** analytics, video embeds, map tiles and chat widgets load only after the matching category is accepted, or after the user clicks (the video facade).
+
+> The legal texts need a lawyer's review. This document is not legal advice. Company name, address
+> and Grievance Officer details come from config; the owner must supply them.
+
+---
+
+## 10. Performance budget (home page)
+
+| Metric (p75, mobile 4G) | Target |
+|---|---|
+| LCP (hero slide 1) | ≤ 2.5 s (aim for 2.0 s) |
+| INP | ≤ 200 ms |
+| CLS | ≤ 0.1 |
+| Initial JS | ≤ 170 KB compressed |
+| First-render DOM | ≤ ~1,000 nodes |
+
+- **Images:** AVIF/WebP through `next/image`, with `sizes` set per component. Source images are at most 2× the largest display size, and `deviceSizes` is trimmed to the widest source. Everything below the hero is lazy.
+- **Fonts:** subset as in §3.4, with at most 2 Latin font files on the critical path.
+- Below-the-fold sections get `content-visibility: auto` with `contain-intrinsic-size` set in the design from the start.
+- The interactive map, video player and search overlay are split out of the home bundle.
+- Lighthouse CI on `/`, `/places/[slug]` and `/stories/[slug]`: performance ≥ 90.
+
+---
+
+## 11. Content model (what the design needs from data)
+
+| Entity | Fields used by the design |
+|---|---|
+| `HeroSlide` | image, alt, focal point, location label, order |
+| `World` | slug, title, short description, card image, alt |
+| `Interest` | slug, label, thumbnail, alt |
+| `Story` | slug, title, excerpt, portrait, video URL and duration, captions file, featured flag |
+| `MelaEdition` | year, start date, end date, bathing days [{date, name}], events count, published source/notice |
+| `Guide` | slug, title, subtitle, icon key, body |
+| `Person` (People) | slug, name, role, portrait, consent record ID, story links |
+
+All copy exists in `en` and `hi`. Dates are stored as ISO dates and formatted per locale.
+
+---
+
+## 12. Tailwind v4 token starter (for `app/globals.css`)
+
+```css
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #FAF4EA;
+  --color-paper-raised: #FFFBF4;
+  --color-sand: #F3E6D3;
+  --color-line: #E3D5C1;
+  --color-ink: #2B1A12;
+  --color-ink-muted: #5C4535;
+  --color-ink-subtle: #7A6352;
+  --color-forest: #1F4D36;
+  --color-forest-deep: #17402D;
+  --color-forest-ink: #E8DCC8;
+  --color-saffron: #D98A2B;        /* decorative only */
+  --color-saffron-icon: #B8692A;   /* icons on paper */
+  --color-saffron-text: #A0561C;   /* eyebrow text */
+  --color-maroon: #4A2A1E;
+
+  --font-serif: var(--font-caslon), var(--font-tiro), Georgia, serif;
+  --font-sans: var(--font-mukta), system-ui, sans-serif;
+
+  --radius-card: 0.75rem;
+  --ease-mela: cubic-bezier(.2,.7,.2,1);
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+/* the dark overrides from §3.3 go in a .dark { ... } block that redefines the same variables */
+```
+
+---
+
+## 13. Issues found in the mockup and the decisions taken
+
+| # | Mockup issue | Decision |
+|---|---|---|
+| 1 | Typo "FEATUORED STORY" | Fixed: "FEATURED STORY" |
+| 2 | Dates "13 Jan – 12 Feb, 2026" and "30 Days" don't agree, and aren't verified | Read from verified data; compute the day count; owner to confirm |
+| 3 | Saffron text and icons fail contrast on ivory | Separate `saffron-text` and `saffron-icon` tokens |
+| 4 | Hero is too short for search + subject on smaller screens | Hero gets a `clamp` min-height; mobile uses a portrait crop |
+| 5 | Header is 48 px, small for touch | 64 px |
+| 6 | No footer, legal links or cookie banner | Added (§4.9, §9) |
+| 7 | Carousel has no pause control | Pause button, and no autoplay with reduced motion |
+| 8 | Purpose of "Sign In" unknown | Hidden until a signed-in feature exists (owner to decide) |
+| 9 | Lotus icon isn't in the Hugeicons free set | Use the closest free icon (`FlowerIcon`) after checking |
+| 10 | Closing banner has no action | Optional "Start planning →" CTA |
+| 11 | Photos look AI-generated and show identifiable people | Real licensed photos with consent records before launch |
+
+---
+
+## 14. Owner to-do (needed before building the visuals)
+
+- [ ] Logo in SVG (colour, reverse, mono).
+- [ ] Real photography or licences, plus consent/releases for identifiable people.
+- [ ] Verified Mela dates and bathing days (with the source notice) for the year shown.
+- [ ] Organisation name, address, Grievance Officer name/email/phone, support email.
+- [ ] Whether the site is official or an independent guide (affects footer wording).
+- [ ] Whether Sign In is in v1, and what it is for.
+- [ ] Map tile provider and video host choice (both are third-party processors).
+- [ ] Mobile mockups. This doc defines the mobile layout, but a visual pass is recommended.

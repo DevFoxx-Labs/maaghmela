@@ -1,0 +1,186 @@
+# Change log
+
+## 2026-12-06 — Phase 1 visitor guides: snan dates, Kalpvas, how to reach, help, dos & don'ts
+
+**Why:** the first phase of the plan in `docs/research/maghmela-com-analysis.md` (also `.docx`): static, no-personal-data pages that can rank for "snan dates", "how to reach" and "Kalpvas" before 15 Jan.
+
+**What:**
+- **Pages:**
+  - `/snan-dates` and six snan-day pages (`/snan-dates/{makar-sankranti,…}`)
+  - `/discover/kalpvas`
+  - `/guides/getting-there` (how to reach)
+  - `/guides/guidelines` (dos, don'ts, packing list, crowd safety, fraud)
+  - `/help` (Call 112, national helplines, Mela helplines, Share my location, lost-person steps)
+  - `/guides` index ("Stay" and "Facilities" shown as *Coming soon*, not links)
+  - `sitemap.xml` and `robots.txt`
+- **One page layout** (`components/guide/guide-article.tsx`):
+  - breadcrumb, direct-answer lead, "Updated" date;
+  - a **fact-check note**: "still being checked + official sources", or "Checked on …" once an editor sets `checkedOn`;
+  - table of contents (collapsed on mobile), sections, a no-JS FAQ, related links;
+  - BreadcrumbList + FAQPage JSON-LD, plus Event JSON-LD for dated snan days.
+- **Dates and facts:**
+  - Moved the edition data to `lib/content/edition.ts`, re-exported from `home.ts`; AGENTS.md now points there.
+  - Added `bathingDates`, `sourceUrl` and `checkedOn`. **All dates stay `null`** until the official notice arrives; the pages say "To be confirmed".
+  - The home calendar card's "Key Bathing Dates" now opens `/snan-dates`.
+- **When dates exist:**
+  - a client countdown in IST (`useSyncExternalStore`, so it doesn't read the clock during prerendering and reserves its height);
+  - Google Calendar links;
+  - `/snan-dates/calendar.ics` (RFC 5545; returns 404 until dates are confirmed).
+- **Share my location:**
+  - The position is read only after a tap and goes to the share sheet or clipboard. **It is never sent to us.**
+  - `Permissions-Policy` changed from `geolocation=()` to `geolocation=(self)`.
+  - Privacy Notice (EN + HI) gained a row saying so. The version stays `2026-12-06`: the notice was drafted today and hasn't been published yet.
+- **Footer:** the "Plan" column now links to the built guides. Dead links to `/plan`, `/calendar` and `/map` removed.
+- **Refactor:** the legal page's inline-text renderer moved to `components/ui/inline-text.tsx` and is shared, with no behaviour change.
+- **Checks:** `pnpm check:content` (Node test runner, no new package), 11 tests:
+  - dates require a recorded official source;
+  - Mela helplines have the right format;
+  - no dead internal links, and every slot is wired;
+  - SEO lengths;
+  - JSON-LD can't break out of its script tag;
+  - `.ics` format (CRLF, escaping, folding, exclusive end);
+  - countdown uses IST;
+  - location message validation.
+
+**Decisions:**
+- **No facts from maghmela.com or other private sites.** No distances, fares or timings are published, because we haven't verified any.
+- Kalpvas and snan texts describe tradition in general terms and say practices vary.
+- No support Call/WhatsApp button yet: there is no number.
+- English only for now (G-19).
+- Kept the Kalpvas URL as `/discover/kalpvas` (the existing world-card link). Its breadcrumb parent is Guides until `/discover` exists.
+
+**Threat model:**
+- **Assets:** visitors' safety (wrong emergency info), location privacy, trust in the facts.
+- **Entry points:** content files (editor-controlled), the browser geolocation API.
+- **Abuse cases and the layer that stops each:**
+  - Wrong or unsourced dates published → Enforce: `check:content` fails when a date has no notice, URL or `checkedOn`. Proven by a mutation run that failed as expected.
+  - Script injection through content → Prevent: allow-listed inline links, no HTML, JSON-LD escaped `<`, `>`, `&`, U+2028/9 (tested).
+  - Location leaking to us or to a third party without action → Prevent: read only on tap, built on device, no network call; `geolocation=(self)` blocks iframes.
+  - Fraud victims → Detect/recover: the 1930 / cybercrime.gov.in guidance on 4 pages.
+  - Dead links eroding trust → Enforce: dead-link test.
+- **Open:** CSP (G-07).
+
+**Verified:**
+- `npx tsc --noEmit` passes; `pnpm lint` is clean.
+- `pnpm check:content` 11/11; `pnpm check:legal` 11/11.
+- `pnpm build` passes with 42 static routes. Every new page is prerendered.
+- `pnpm audit --prod`: no known vulnerabilities.
+- Headless Chrome (DevTools protocol), 36 page views (9 pages × 320/390/1440 light + 390 dark):
+  - no horizontal overflow, no third-party requests;
+  - valid JSON-LD, one H1 each, no JS errors.
+  - The only 404s are link prefetches for pages that don't exist yet (G-08).
+- `Permissions-Policy: geolocation=(self)` is served; `/snan-dates/calendar.ics` returns 404 with no dates.
+- Screenshots reviewed: snan dates and how-to-reach at 1440, help and snan dates at 390, snan dates in dark mode.
+- **Fixed during the check:** the mobile TOC pushed Call 112 down (now collapsed); the snan table scrolled sideways on phones (Day column now hidden < 640 px); the Kalpvas breadcrumb linked to the missing `/discover`.
+
+**Not verified:**
+- Share my location on a real phone (headless Chrome has no GPS).
+- Factual accuracy of station codes, helplines and tradition text (G-18).
+- A screen-reader pass.
+- Lighthouse (G-09).
+
+**Docs:** [docs/features/visitor-guides.md](../docs/features/visitor-guides.md); home-page.md updated; gaps G-17 to G-19 added and G-08 updated; owner-todo "2026-12-06 — Phase 1 visitor guides".
+
+## 2026-12-06 — DPDP legal pages and cookie consent
+
+**What:**
+- **Four versioned notices** in English and Hindi: Privacy Notice, Terms of Service, Cookie Policy, and Your rights & grievances.
+  - The text lives once in `lib/legal/notices/*`; legal facts come from env vars, with visible placeholders until supplied.
+  - Pages: `/legal`, `/legal/[slug]`, `/hi/legal`, `/hi/legal/[slug]`. Devanagari fonts load only under `/hi`.
+  - JSON for future apps: `GET /api/legal` and `/api/legal/[slug]`.
+- **Cookie consent**, driven by one registry (`lib/consent/cookie-registry.ts`) that feeds both the Cookie Policy table and the banner:
+  - The banner shows only when an optional category has items. Reject all looks exactly like Accept all; Customize opens the switches; ✕ counts as reject; optional switches start off.
+  - Choices are stored in the `mm_consent` cookie with policy version and time. Withdrawal deletes the category's cookies and reloads the page.
+  - "Cookie preferences" is in the footer on every page. `useConsent().granted()` is the gate for future scripts.
+- **Footer:** legal links now point to real pages, plus a Hindi link and Cookie preferences.
+- **Tooling:** `pnpm check:legal`, which uses Node's built-in test runner, so no new package. Added `allowImportingTsExtensions` to tsconfig so it can run the TypeScript sources directly. `.env.example` is now committed (names only).
+
+**Decisions:**
+- **No banner today.** The site uses no optional cookies, and asking consent for cookies that don't exist would be inaccurate. The banner appears automatically when the first tracker, embed or map is registered.
+- **No server ledger yet (G-14),** because there's no database. `check:legal` fails if an optional category is enabled before the ledger exists.
+- **Requests go by email** until a form and backend exist (G-15).
+- **Unknown slugs** return 200 + `noindex` with the not-found UI. This is Cache Components' documented behaviour (G-16).
+- Renumbered my new gaps to G-14 to G-16, because G-12 and G-13 were taken by the brand-kit change made in parallel.
+
+**Threat model:**
+- **Assets:** visitors' trust and consent state; legal accuracy.
+- **Entry points:** the `mm_consent` cookie (attacker-controlled), notice markup, env values.
+- **Abuse cases and the layer that stops each:**
+  - Tampered cookie that pre-grants consent → strict parser drops unknown keys and non-booleans, and old versions are re-asked. Prevent: `consent.ts`, tested.
+  - `javascript:` or protocol-relative links in notice text → href allow-list, no raw HTML. Prevent: `inline.ts`, tested.
+  - A placeholder email becoming a broken mailto → rendered as text. Tested.
+  - A tracker added without consent or ledger → blocked by `check:legal`. Enforce: guard proven by a mutation run, which failed as expected.
+  - Notice text bundled to the client → client imports only `paths.ts`.
+- **Open:** CSP (G-07) and CI wiring of `check:legal` (G-09).
+
+**Verified:**
+- `npx tsc --noEmit` passes; `pnpm lint` passes; `pnpm build` passes with 26 static pages (every legal page and API prerendered); `pnpm audit --prod` finds no vulnerabilities.
+- `pnpm check:legal`: 11/11 checks pass.
+- Headless Chrome (DevTools protocol), 27/27 checks:
+  - home page: no banner, no cookie, no third-party requests;
+  - footer Cookie preferences opens the dialog;
+  - all 7 legal pages render in EN and HI with no third-party requests;
+  - Hindi uses `lang=hi` and Mukta;
+  - Cookie Policy lists `mm_consent`; placeholder emails aren't links;
+  - no overflow at 390 px; API EN + HI; `/api/legal/nope` returns 404.
+- Banner run on a **temporary** build with a fake analytics cookie (registry restored afterwards), 14/14 checks:
+  - Reject and Accept have identical computed styles;
+  - no cookie before a choice; reject persists; ✕ = reject;
+  - Customize starts off; Save stores the choice;
+  - withdrawal deletes the cookie and reloads;
+  - Hindi banner on `/hi`; no overflow at 390 px.
+- Screenshots reviewed: privacy page at 390 and 1440 px, Hindi privacy page, dialog, banner in EN and HI, grievance page in dark mode.
+- Fixed during the check: Devanagari eyebrows had letter-spacing, which breaks conjuncts.
+
+**Not verified:** legal correctness (needs a lawyer); Hindi quality (needs a translator); screen-reader pass; Lighthouse (G-09).
+
+**Docs:** [docs/features/legal-and-consent.md](../docs/features/legal-and-consent.md); gaps G-03 and G-04 updated, G-14 to G-16 added; owner-todo "2026-12-06 — Legal pages and cookie banner".
+
+## 2026-12-06 — Brand identity kit (logo + favicon)
+
+**What:** Made the full brand kit from the owner's supplied logo (lockup + symbol, kept in `docs/brand/source/`) with the brand-identity-kit. Every file uses the logo's own pixels: re-coloured or resized only, never redrawn. Colours detected: forest `#093923`, saffron `#F78D15`.
+- Logo versions: colour, reverse, mono white/dark/black, wordmark, stacked, 1200/600/300 px widths, and symbol versions (`public/brand/logo/`, `public/brand/mark/`).
+- Favicon `app/favicon.ico` (16/32/48, replaces the create-next-app icon), `app/icon.png`, `app/apple-icon.png`, PWA icons (any/maskable/monochrome) and the new `app/manifest.ts`.
+- Link preview: `app/opengraph-image.png` and `app/twitter-image.png` (1200×630, with alt text). Added `metadataBase` from the new `SITE_URL` env, plus siteName, locale and the twitter card.
+- SEO, social, app-store and trademark files; `docs/brand/BRAND.md`, `docs/brand/preview.png`, `public/brand/brand.json`.
+- `components/site/logo.tsx` now shows the real lockup through a `<picture>`: colour, reverse in OS dark mode, reverse always in the footer. Removed the mockup crop `assets/placeholder/logo-mark.png`.
+- DESIGN.md §3.8 updated.
+
+**Threat model (low risk):** static images and metadata only. No new data, processor, tracker or endpoint. `SITE_URL` is a server env var (not `NEXT_PUBLIC_`) and is only used to build URLs.
+
+**Verified:** `npx tsc --noEmit` pass; `pnpm lint` pass (0 warnings); `pnpm build` pass (`/manifest.webmanifest`, `/icon.png`, `/apple-icon.png`, `/opengraph-image.png`, `/twitter-image.png` static). `curl /` shows icon (48×48 ico, 192 png), apple-touch-icon 180, manifest, and og:image / twitter:image 1200×630 with alt. Headless Chrome screenshots: header at 360 px and 1440 px (light), 1440 px (dark), and footer. Logo correct, no horizontal overflow.
+
+**Not verified:** real link-preview debuggers (no public URL yet); Lighthouse (G-09); brand-file unit test (G-13, no test runner).
+
+**Docs:** [docs/features/brand-identity.md](../docs/features/brand-identity.md), [docs/brand/BRAND.md](../docs/brand/BRAND.md), gaps G-02 (now 🟡, raster master), G-12, G-13; owner-todo "2026-12-06 — Brand identity kit".
+
+## 2026-12-06 — Home page built from DESIGN.md
+
+**What:** First real page. Built the home page in DESIGN.md §4 order: header (Discover menu and mobile menu), hero slideshow with search, quick links, the four worlds, interest band, story/calendar/map cards, Plan Your Visit, closing banner and footer. Also added the design tokens (light and dark), the shared components (`ButtonLink`, `Icon`, `Eyebrow`, `Logo`), the not-found page, security headers and the image config.
+
+**Decisions:**
+- Placeholder images are crops of the mockup (`assets/placeholder/`) until real photos arrive (G-01 🔴).
+- The calendar shows "Dates to be announced" because no verified dates exist yet. Day counts are calculated, never typed in.
+- Sign In is hidden behind `FEATURE_ACCOUNTS` (fails closed). The language label is static until Hindi ships.
+- Story card says "Read the story" until a real video exists.
+- Removed the unused create-next-app SVGs from `public/`.
+- Added `@hugeicons/react` 1.1.10 and `@hugeicons/core-free-icons` 4.4.0, as the global icon rule requires (tree-shaken named imports).
+
+**Threat model (low risk, read-only page):** assets = none (no personal data, no writes). Entry points = the search query string (goes to `/search`, which isn't built; it must validate and rate-limit there) and env-configured text (rendered escaped by React). Defences: `maxLength` on search, no `dangerouslySetInnerHTML`, security headers (nosniff, frame DENY, HSTS, referrer, permissions), `images.qualities` allow-list, no third-party requests. Open: CSP (G-07).
+
+**Verified:**
+- `npx tsc --noEmit`: pass. `pnpm lint`: pass. `pnpm build`: pass; `/` prerendered static.
+- Date helper checks (Node): 6/6 pass, including "13 Jan–12 Feb = 31 days", which confirms the mockup's "30 days" was wrong.
+- Headless Chrome with device emulation at 320 / 390 / 768 / 1536 px: no horizontal overflow, 549 DOM nodes, every request same-origin (no trackers). Light and dark screenshots reviewed.
+- `pnpm audit --prod`: no known vulnerabilities.
+
+**Not verified:** Lighthouse scores and LCP/INP numbers (no Lighthouse CI yet, G-09); real-device testing; screen-reader pass.
+
+**Docs:** [docs/features/home-page.md](../docs/features/home-page.md), [docs/known-gaps.md](../docs/known-gaps.md) G-01…G-11, [docs/owner-todo.md](../docs/owner-todo.md).
+
+## 2026-12-06 — Design document v1 (home page)
+
+- Added `docs/design/DESIGN.md`. It covers the brand look, colour, font and spacing tokens, each home-page section, the components, mobile layout, motion, accessibility, the DPDP pieces the design needs (footer, cookie banner, legal pages), the performance budget and the content model.
+- Saved the reference mockup as `docs/design/reference/home-desktop-v1.jpg`.
+- Problems found in the mockup and the decisions taken are in §13. Things only the owner can supply are in §14.
+- No code changed.

@@ -1,26 +1,119 @@
 @import "tailwindcss";
 
+/*
+ * Magh Mela design tokens — see docs/design/DESIGN.md §3.
+ * Contrast pairs were measured (WCAG AA). Bright saffron is decorative only:
+ * use `saffron-text` for text and `saffron-icon` for icons on paper.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #faf4ea;
+  --paper-raised: #fffbf4;
+  --sand: #f3e6d3;
+  --line: #e3d5c1;
+  --ink: #2b1a12;
+  --ink-muted: #5c4535;
+  --ink-subtle: #7a6352;
+  --forest: #1f4d36;
+  --forest-deep: #17402d;
+  --forest-ink: #e8dcc8;
+  --saffron: #d98a2b;
+  --saffron-icon: #b8692a;
+  --saffron-text: #a0561c;
+  --maroon: #4a2a1e;
+  color-scheme: light;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
+/* "Night at the ghats" — follows the OS setting (DESIGN.md §3.3). */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --paper: #14110f;
+    --paper-raised: #1e1916;
+    --sand: #2a221c;
+    --line: #3a2f27;
+    --ink: #f2eadf;
+    --ink-muted: #b7a898;
+    --ink-subtle: #a39383;
+    --forest: #2f6b4c;
+    --forest-deep: #17402d;
+    --saffron-icon: #e9a54a;
+    --saffron-text: #e9a54a;
+    --maroon: #3d2219;
+    color-scheme: dark;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-sand: var(--sand);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-forest-ink: var(--forest-ink);
+  --color-saffron: var(--saffron);
+  --color-saffron-icon: var(--saffron-icon);
+  --color-saffron-text: var(--saffron-text);
+  --color-maroon: var(--maroon);
+
+  --font-serif: var(--font-caslon), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-mukta), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --ease-mela: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+  }
+  :focus-visible {
+    outline: 2px solid var(--saffron-icon);
+    outline-offset: 2px;
+  }
+}
+
+@utility container-mela {
+  width: 100%;
+  max-width: 1400px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) {
+    padding-inline: 2rem;
+  }
+  @media (width >= 80rem) {
+    padding-inline: 3.5rem;
+  }
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+/* Below-the-fold sections skip layout until near the viewport (DESIGN.md §10). */
+@utility defer-render {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

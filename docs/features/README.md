@@ -1,0 +1,8 @@
+# Features
+
+| Feature | What it does | Last updated |
+|---|---|---|
+| [Brand identity](brand-identity.md) | Owner's logo in header/footer, favicon, PWA icons, link-preview image, social/store/trademark files | 2026-12-06 |
+| [Legal pages & cookie consent](legal-and-consent.md) | Versioned Privacy / Terms / Cookie / Rights notices in English and Hindi, `/api/legal`, cookie banner and Cookie preferences driven by one cookie registry | 2026-12-06 |
+| [Home page](home-page.md) | Landing page: hero with search, quick links, the four "worlds", interests, story/calendar/map cards, visit planning | 2026-12-06 |
+| [Visitor guides](visitor-guides.md) | Snan dates (+6 snan pages, countdown, calendar), Kalpvas, how to reach, dos & don'ts, Help & SOS with share-location, guides index, sitemap/robots | 2026-12-06 |

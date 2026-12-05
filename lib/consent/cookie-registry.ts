@@ -1,0 +1,84 @@
+/**
+ * Every cookie / storage key the website sets or lets a third party set.
+ * ONE list: the Cookie Policy table and the cookie banner both read it.
+ *
+ * Adding a tracker, embed or SDK = add its items here (category, purpose, lifetime),
+ * bump COOKIE_POLICY_VERSION (visitors are asked again) and update the Privacy Notice
+ * processors list in the same change. The banner appears automatically as soon as any
+ * optional category has items. scripts/check-legal.ts fails while an optional category
+ * has items but the server consent ledger is not ready (gap G-14).
+ */
+import type { Lang } from "../legal/types.ts";
+
+export type StorageItem = {
+  name: string;
+  provider: string;
+  kind: "cookie" | "localStorage" | "sessionStorage";
+  purpose: Record<Lang, string>;
+  lifetime: Record<Lang, string>;
+};
+
+export type CookieCategory = {
+  id: "necessary" | "analytics" | "media";
+  required: boolean;
+  label: Record<Lang, string>;
+  description: Record<Lang, string>;
+  items: StorageItem[];
+};
+
+/** Bump when items or categories change, so stored choices are asked again. */
+export const COOKIE_POLICY_VERSION = "2026-12-06";
+
+export const CONSENT_COOKIE = "mm_consent";
+
+/** Flip to true only when POST /api/consent writes to the append-only ledger (G-14). */
+export const CONSENT_LEDGER_READY = false;
+
+export const cookieCategories: CookieCategory[] = [
+  {
+    id: "necessary",
+    required: true,
+    label: { en: "Strictly necessary", hi: "अनिवार्य" },
+    description: {
+      en: "Needed for the website to work and to remember your cookie choices. These cannot be switched off.",
+      hi: "वेबसाइट चलाने और आपकी कुकी पसंद याद रखने के लिए ज़रूरी। इन्हें बंद नहीं किया जा सकता।",
+    },
+    items: [
+      {
+        name: CONSENT_COOKIE,
+        provider: "This website",
+        kind: "cookie",
+        purpose: {
+          en: "Remembers your cookie choices (which optional categories you allowed) and the policy version you saw. Set only after you make a choice.",
+          hi: "आपकी कुकी पसंद (कौन-सी वैकल्पिक श्रेणियाँ आपने अनुमति दीं) और आपने कौन-सा नीति संस्करण देखा, यह याद रखती है। आपके चुनाव करने के बाद ही लगती है।",
+        },
+        lifetime: { en: "12 months", hi: "12 महीने" },
+      },
+    ],
+  },
+  {
+    id: "analytics",
+    required: false,
+    label: { en: "Analytics", hi: "एनालिटिक्स" },
+    description: {
+      en: "Help us understand how the guide is used so we can improve it.",
+      hi: "यह समझने में मदद करती हैं कि गाइड का उपयोग कैसे होता है, ताकि हम इसे बेहतर बना सकें।",
+    },
+    items: [],
+  },
+  {
+    id: "media",
+    required: false,
+    label: { en: "Embedded media and maps", hi: "एम्बेडेड मीडिया और मानचित्र" },
+    description: {
+      en: "Videos and maps served by other companies, which may set their own cookies.",
+      hi: "दूसरी कंपनियों द्वारा दिखाए जाने वाले वीडियो और मानचित्र, जो अपनी कुकी लगा सकते हैं।",
+    },
+    items: [],
+  },
+];
+
+/** Optional categories that are actually in use (have at least one item). */
+export const activeOptionalCategories = cookieCategories.filter(
+  (c) => !c.required && c.items.length > 0,
+);

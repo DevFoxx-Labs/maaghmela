@@ -1,0 +1,36 @@
+import Image from "next/image";
+import Link from "next/link";
+import { interests } from "@/lib/content/home";
+
+/** Full-bleed green band with six interest chips (DESIGN.md §4.5). */
+export function InterestBand() {
+  return (
+    <section aria-labelledby="interests-title" className="bg-forest-deep text-white dark:bg-forest-deep">
+      <div className="container-mela flex flex-col gap-5 py-6 xl:flex-row xl:items-center xl:gap-8 xl:py-5">
+        <h2
+          id="interests-title"
+          className="shrink-0 font-serif text-[1.75rem] leading-[1.1] font-bold xl:w-44 xl:border-r xl:border-white/30 xl:pr-6"
+        >
+          <span className="whitespace-nowrap xl:block">Explore by</span> Interest
+        </h2>
+        <ul className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain px-5 pb-1 [scrollbar-width:thin] *:shrink-0 *:snap-start xl:mx-0 xl:grid xl:flex-1 xl:grid-cols-6 xl:overflow-visible xl:px-0 xl:pb-0">
+          {interests.map((item) => (
+            <li key={item.slug} className="w-56 xl:w-auto">
+              <Link
+                href={`/interests/${item.slug}`}
+                className="flex h-14 items-center gap-3 overflow-hidden rounded-lg border border-white/40 bg-white/5 pr-3 transition-colors duration-150 hover:border-white hover:bg-white/12"
+              >
+                <span className="relative h-full w-[5.25rem] shrink-0 xl:w-16">
+                  <Image src={item.image} alt="" fill sizes="84px" className="object-cover" />
+                </span>
+                <span className="min-w-0 text-[0.9375rem] leading-tight break-words xl:text-sm">
+                  {item.label}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}

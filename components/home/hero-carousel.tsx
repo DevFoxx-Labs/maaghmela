@@ -1,0 +1,169 @@
+"use client";
+
+import Image, { type StaticImageData } from "next/image";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import {
+  ArrowLeft02Icon,
+  ArrowRight02Icon,
+  Location01Icon,
+  PauseIcon,
+  PlayIcon,
+} from "@hugeicons/core-free-icons";
+import { Icon } from "@/components/ui/icon";
+
+type Slide = { image: StaticImageData; alt: string; location: string };
+
+const INTERVAL_MS = 7000;
+
+/**
+ * Hero carousel (DESIGN.md §4.2).
+ * - Slide 1 is server-rendered and preloaded: it is the LCP element.
+ * - Slides 2..n are only rendered after the window `load` event, so they never
+ *   compete with the LCP image.
+ * - Autoplay every 7 s; pauses on hover/focus, has a pause button, and is off
+ *   with prefers-reduced-motion. Cross-fade uses opacity only.
+ */
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+
+function subscribeReducedMotion(onChange: () => void) {
+  const mq = window.matchMedia(REDUCED_MOTION);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+}
+
+function subscribeLoad(onChange: () => void) {
+  window.addEventListener("load", onChange);
+  return () => window.removeEventListener("load", onChange);
+}
+
+export function HeroCarousel({ slides, children }: { slides: Slide[]; children: React.ReactNode }) {
+  const [index, setIndex] = useState(0);
+  /** null = user hasn't chosen; then autoplay follows the reduced-motion setting. */
+  const [userPaused, setUserPaused] = useState<boolean | null>(null);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const total = slides.length;
+
+  const reducedMotion = useSyncExternalStore(
+    subscribeReducedMotion,
+    () => window.matchMedia(REDUCED_MOTION).matches,
+    () => true, // server: assume no autoplay
+  );
+  const restReady = useSyncExternalStore(
+    subscribeLoad,
+    () => document.readyState === "complete",
+    () => false,
+  );
+  const playing = userPaused === null ? !reducedMotion : !userPaused;
+
+  const go = useCallback((delta: number) => setIndex((i) => (i + delta + total) % total), [total]);
+
+  const autoplay = playing && !hovered && !focused && restReady && total > 1;
+  useEffect(() => {
+    if (!autoplay) return;
+    const id = window.setTimeout(() => go(1), INTERVAL_MS);
+    return () => window.clearTimeout(id);
+  }, [autoplay, index, go]);
+
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const current = slides[index];
+
+  return (
+    <section
+      aria-roledescription="carousel"
+      aria-label="Magh Mela highlights"
+      className="relative isolate flex min-h-[max(34rem,78svh)] overflow-hidden bg-maroon text-white md:min-h-[clamp(27.5rem,42vw,35rem)]"
+      onPointerEnter={() => setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node)) setFocused(false);
+      }}
+    >
+      <div className="absolute inset-0 -z-10" aria-live={autoplay ? "off" : "polite"}>
+        {slides.map((slide, i) => {
+          const active = i === index;
+          if (i > 0 && !restReady) return null;
+          return (
+            <div
+              key={slide.location}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`${i + 1} of ${total}: ${slide.location}`}
+              aria-hidden={!active}
+              className={`absolute inset-0 transition-opacity duration-700 ease-mela ${active ? "opacity-100" : "opacity-0"}`}
+            >
+              <Image
+                src={slide.image}
+                alt={slide.alt}
+                fill
+                sizes="100vw"
+                preload={i === 0}
+                loading={i === 0 ? "eager" : "lazy"}
+                className="object-cover object-[35%_50%] md:object-center"
+              />
+            </div>
+          );
+        })}
+        {/* Scrims keep white text above 4.5:1 on the brightest slide. */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[linear-gradient(to_top,rgb(20_12_6/0.88)_0%,rgb(20_12_6/0.45)_55%,rgb(20_12_6/0.2)_100%)] md:bg-[linear-gradient(90deg,rgb(20_12_6/0.78)_0%,rgb(20_12_6/0.45)_42%,rgb(20_12_6/0)_72%)]"
+        />
+      </div>
+
+      <div className="container-mela flex flex-col justify-end pt-16 pb-6 md:justify-center md:py-12">
+        <div className="max-w-xl">{children}</div>
+
+        <div className="mt-8 flex items-center justify-between gap-4 md:absolute md:right-[max(3.5rem,calc((100vw-1400px)/2+3.5rem))] md:bottom-8 md:mt-0 md:flex-col md:items-end md:justify-end">
+          <p className="flex items-center gap-1.5 text-sm text-white/90">
+            <Icon icon={Location01Icon} size={18} />
+            <span>{current.location}</span>
+          </p>
+
+          {total > 1 && (
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                aria-label={playing ? "Pause slideshow" : "Play slideshow"}
+                onClick={() => setUserPaused(playing)}
+                className="grid size-11 place-items-center rounded-full hover:bg-white/15"
+              >
+                <Icon icon={playing ? PauseIcon : PlayIcon} size={18} />
+              </button>
+              <button
+                type="button"
+                aria-label="Previous slide"
+                onClick={() => go(-1)}
+                className="grid size-11 place-items-center rounded-full hover:bg-white/15"
+              >
+                <Icon icon={ArrowLeft02Icon} size={22} />
+              </button>
+              <div className="flex w-14 flex-col items-center gap-1.5">
+                <span className="text-xs tabular-nums">
+                  <span className="sr-only">Slide </span>
+                  {pad(index + 1)} <span aria-hidden="true">/</span>
+                  <span className="sr-only">of</span> {pad(total)}
+                </span>
+                <span aria-hidden="true" className="h-0.5 w-full overflow-hidden rounded-full bg-white/30">
+                  <span
+                    className="block h-full w-full origin-left bg-white transition-transform duration-500 ease-mela"
+                    style={{ transform: `scaleX(${(index + 1) / total})` }}
+                  />
+                </span>
+              </div>
+              <button
+                type="button"
+                aria-label="Next slide"
+                onClick={() => go(1)}
+                className="grid size-11 place-items-center rounded-full hover:bg-white/15"
+              >
+                <Icon icon={ArrowRight02Icon} size={22} />
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
