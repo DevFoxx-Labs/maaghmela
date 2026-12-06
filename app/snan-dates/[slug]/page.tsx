@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { GuideArticle } from "@/components/guide/guide-article";
 import { snanDayGuide } from "@/lib/content/snan-day-guide";
-import { getSnanDay, getSnanDays } from "@/lib/content/snan";
+import { getSnanDay, getSnanDays, snanDatesProvisional } from "@/lib/content/snan";
 import { snanEventJsonLd } from "@/lib/snan-calendar";
 import { guideMetadata } from "@/lib/seo";
 import { SnanDateCard } from "@/components/snan/snan-date-card";
@@ -27,7 +27,7 @@ export default async function SnanDayPage({ params }: PageProps<"/snan-dates/[sl
     <GuideArticle
       guide={guide}
       slots={{ "snan-date": <SnanDateCard day={day} /> }}
-      structuredData={day.date ? [snanEventJsonLd({ ...day, date: day.date })] : []}
+      structuredData={day.date && !snanDatesProvisional() ? [snanEventJsonLd({ ...day, date: day.date })] : []}
     />
   );
 }

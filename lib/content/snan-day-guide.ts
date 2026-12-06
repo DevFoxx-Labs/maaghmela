@@ -1,6 +1,6 @@
 /** Builds the guide page for one snan day from its content (one template for all six). */
 import { melaEdition } from "./edition.ts";
-import { getSnanDays, snanFactCheck, type SnanDay } from "./snan.ts";
+import { getSnanDays, snanDatesProvisional, snanFactCheck, type SnanDay } from "./snan.ts";
 import type { Guide, Section } from "./types.ts";
 
 const year = melaEdition.year;
@@ -43,7 +43,7 @@ export function snanDayGuide(day: SnanDay): Guide {
       ? `${day.name} ${year}: Magh Mela Snan on ${dateText}`
       : `${day.name} ${year}: Magh Mela Snan Date and Meaning`,
     description: `${day.summary} ${dateText ? `Date: ${dateText}.` : "Date, meaning, customs and crowd tips"} for the Magh Mela at the Sangam, Prayagraj.`.slice(0, 200),
-    lead: `**${day.name}** (${day.nameHi}) ${dateText ? `falls on **${dateText}** in ${year}.` : `is one of the six main snan days of Magh Mela ${year}; its date will be shown here once the official notice confirms it.`} ${day.summary}`,
+    lead: `**${day.name}** (${day.nameHi}) ${dateText ? `falls on **${dateText}** in ${year}${snanDatesProvisional() ? " (provisional, by the Hindu panchang)" : ""}.` : `is one of the six main snan days of Magh Mela ${year}; its date will be shown here once the official notice confirms it.`} ${day.summary}`,
     updated: "2026-12-06",
     factCheck: snanFactCheck(),
     sections,
@@ -51,7 +51,9 @@ export function snanDayGuide(day: SnanDay): Guide {
       {
         q: `When is ${day.name} ${year}?`,
         a: dateText
-          ? `${day.name} falls on ${dateText}, according to the official Mela notice.`
+          ? snanDatesProvisional()
+            ? `By the Hindu panchang, ${day.name} falls on ${dateText}. This date is provisional until the Mela administration publishes its official notice.`
+            : `${day.name} falls on ${dateText}, according to the official Mela notice.`
           : "The date will be shown on this page once the Mela administration publishes the official notice. See the [snan dates page](/snan-dates) for all six days.",
       },
       ...day.faqs,

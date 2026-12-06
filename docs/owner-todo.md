@@ -19,9 +19,14 @@ Full steps: [docs/features/seo-and-search-console.md](features/seo-and-search-co
 - [ ] After 1 week: check the Pages, Enhancements (Breadcrumbs, FAQ, Events), Core Web Vitals and HTTPS reports, and send me any errors.
 - [ ] Decide on the home-page H1. It reads "Discover Magh Mela". **"Discover Magh Mela, Prayagraj"** or **"Magh Mela 2027 at Prayagraj"** would match searches better. It's design copy, so I haven't changed it.
 
+## 2026-12-06 — Snan dates 2027 added (provisional)
+
+- [ ] Watch for the Prayagraj Mela Pradhikaran / district notice with the 2027 snan days (usually December–early January). Send me the link or PDF: I compare the six dates, switch them to "official", and the "Provisional" labels and the search-engine Events turn on/off accordingly.
+- [ ] Mela helplines (police control room, Khoya-Paya kendra, central hospital) from the same notice (still G-17).
+
 ## 2026-12-06 — Phase 1 visitor guides (snan dates, Kalpvas, how to reach, help)
 
-- [ ] **Most urgent (G-17):** send the official Magh Mela 2027 notice (link or PDF). It should give the start/end dates, the six snan dates, and the Mela helplines: police control room, lost & found (Khoya-Paya) centre, central hospital. They go into `lib/content/edition.ts` and `lib/content/help.ts`, then rebuild. The pages target "snan dates" searches, so the sooner the dates are in, the better they rank before 15 Jan. _Note: maghmela.com lists dates, but it is a private company, so we must not copy them; see `docs/research/maghmela-com-analysis.md`._
+- [ ] **Most urgent (G-17):** send the official Magh Mela 2027 notice (link or PDF). It should give the start/end dates, the six snan dates, and the Mela helplines: police control room, lost & found (Khoya-Paya) centre, central hospital. They go into `lib/content/edition.ts` and `lib/content/help.ts`, then rebuild. The pages target "snan dates" searches, so the sooner the dates are in, the better they rank before 15 Jan. _Note: maghmela.com lists dates, but it is a private company, so we must not copy them; see `docs/research/maghmela-com-analysis.md`._ _2026-12-06: start/end in from Incredible India; snan days in as provisional (panchang) by owner decision. Official snan notice + helplines still needed (see the section above)._
 - [ ] Check the guide facts (G-18): station names/codes, airports, bus stations (Civil Lines, Zero Road), and the national helplines (112, 108, 102, 101, 1090, 181, 1098, 14567, 139, 1930). Then tell me which pages to mark "Checked on …".
 - [ ] Ask someone who knows the tradition (e.g. a teerth purohit) to read the Kalpvas page and the six snan-day pages.
 - [ ] Set `SITE_URL` in production. Until then `sitemap.xml`, `robots.txt` and the canonical links point to `http://localhost:3000`. _2026-12-06: now also the indexing switch; see "SEO & Search Console" above._
@@ -34,7 +39,7 @@ Full steps: [docs/features/seo-and-search-console.md](features/seo-and-search-co
 
 - [ ] Logo as SVG: colour, reverse (white) and mono versions (G-02). _2026-12-06: PNG logo received and brand kit made. A vector master is still wanted for print._
 - [ ] Real, licensed photographs, at least 1920 px wide for the hero, with consent/release for every identifiable person (G-01).
-- [ ] Official Magh Mela 2027 dates and main bathing days, plus the official notice they come from. Until then the calendar card shows "Dates to be announced".
+- [ ] Official Magh Mela 2027 dates and main bathing days, plus the official notice they come from. Until then the calendar card shows "Dates to be announced". _2026-12-06: card now shows 15 Jan – 6 Mar 2027 (official); snan notice still pending._
 - [ ] Organisation name (`SITE_ORG_NAME`), address, Grievance Officer name/email/phone and support email. Needed for the footer and the legal pages (G-03).
 - [ ] Is this an **official** Mela site? If yes, set `SITE_IS_OFFICIAL=true`; otherwise the footer says "independent visitor guide".
 - [ ] Is Sign In in v1, and what is it for? It stays hidden (`FEATURE_ACCOUNTS` unset) until decided.

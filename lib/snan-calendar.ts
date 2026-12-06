@@ -1,6 +1,6 @@
 /** Turns snan days into calendar events and schema.org Events. Only dated days qualify. */
 import type { CalendarEvent } from "./calendar.ts";
-import { melaEdition } from "./content/edition.ts";
+import { bathingDatesOfficial, melaEdition } from "./content/edition.ts";
 import type { SnanDay } from "./content/snan.ts";
 import { absoluteUrl } from "./seo.ts";
 
@@ -10,7 +10,9 @@ export function snanCalendarEvent(day: Pick<SnanDay, "slug" | "name" | "summary"
   return {
     uid: `${day.slug}-${melaEdition.year}@maghmela-snan`,
     title: `${day.name}: Magh Mela snan`,
-    description: day.summary,
+    description: bathingDatesOfficial()
+      ? day.summary
+      : `${day.summary} Date is provisional (Hindu panchang); check the official Mela notice before you travel.`,
     location: LOCATION,
     date: day.date,
     url: absoluteUrl(day.path),

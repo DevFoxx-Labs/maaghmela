@@ -157,8 +157,12 @@ _Read on 2026-12-06: home page plus 12 inner pages (`/stay`, `/snan-dates`, `/ka
 | A13 Dos & don'ts + packing list | ✅ Built (`/guides/guidelines`) |
 | F2 SEO (titles, canonical, sitemap, robots) | ✅ Built |
 | F4 Trust details | 🟡 Partly. The fact-check stamp is in; company details wait for the owner's env values |
-| D1 Call / WhatsApp button | ⏳ Waiting for a support number |
-| B2 Place pages, B3 Places near me, F3 bottom tab bar | ⏳ Next batch |
+| D1 Call / WhatsApp button | ✅ Built, hidden until the owner sets `SUPPORT_PHONE` / `SUPPORT_WHATSAPP` |
+| B2 Place pages | ✅ `/places` + 8 places (Sangam, ghats, temples), directions by name |
+| B3 Places near me | ✅ On `/places`; location stays on the phone; distances approximate (G-20) |
+| F3 Mobile bottom tab bar | ✅ Home · Snan dates · Places · Guides · Help |
+
+**Phase 1 is complete in code.** What's left is owner input: the official notice (dates and Mela helplines), the support number, `SITE_URL`, and a person to check the facts.
 
 Details: `docs/features/visitor-guides.md`.
 

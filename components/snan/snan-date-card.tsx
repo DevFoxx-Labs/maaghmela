@@ -4,7 +4,7 @@ import { Icon } from "@/components/ui/icon";
 import { NextSnanCountdown } from "./next-snan-countdown";
 import { googleCalendarUrl } from "@/lib/calendar";
 import { snanCalendarEvent } from "@/lib/snan-calendar";
-import { getSnanDays, type SnanDay } from "@/lib/content/snan";
+import { getSnanDays, PROVISIONAL_NOTE, snanDatesProvisional, type SnanDay } from "@/lib/content/snan";
 
 const longDate = new Intl.DateTimeFormat("en-IN", {
   weekday: "long",
@@ -22,9 +22,12 @@ export function SnanDateCard({ day }: { day: SnanDay }) {
         <Icon icon={Calendar03Icon} size={28} className="text-saffron-icon" />
         <div className="min-w-0 flex-1">
           {day.date ? (
-            <time dateTime={day.date} className="font-serif text-2xl font-bold text-ink">
-              {longDate.format(new Date(`${day.date}T00:00:00Z`))}
-            </time>
+            <>
+              <time dateTime={day.date} className="font-serif text-2xl font-bold text-ink">
+                {longDate.format(new Date(`${day.date}T00:00:00Z`))}
+              </time>
+              {snanDatesProvisional() && <p className="mt-1 text-sm">{PROVISIONAL_NOTE}</p>}
+            </>
           ) : (
             <>
               <p className="font-serif text-2xl font-bold text-ink">Date to be confirmed</p>

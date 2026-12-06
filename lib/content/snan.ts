@@ -1,9 +1,9 @@
 /**
  * Snan (holy bathing) days: what each one means, customs, and practical tips.
- * Dates are NOT here: they come from ./edition.ts (official notice only).
- * Text describes widely known tradition in general terms; customs vary by family and region.
+ * Dates are NOT here: they come from ./edition.ts (panchang dates, marked provisional until
+ * the official notice). Text describes widely known tradition in general terms; customs vary.
  */
-import { melaEdition, SNAN_SLUGS, type SnanSlug } from "./edition.ts";
+import { bathingDatesOfficial, melaEdition, SNAN_SLUGS, type SnanSlug } from "./edition.ts";
 import type { Faq, FactCheck, Guide, Source } from "./types.ts";
 
 export type SnanDayContent = {
@@ -215,19 +215,53 @@ export function getSnanDay(slug: string): SnanDay | undefined {
   return getSnanDays().find((d) => d.slug === slug);
 }
 
-/** Fact-check stamp for date pages: verified only when the official notice is recorded. */
+/** Short note shown next to provisional snan dates. Null once the official notice is recorded. */
+export const PROVISIONAL_NOTE =
+  "Provisional: worked out from the Hindu panchang. The Mela administration has not published its official snan notice yet; we will check every date against it as soon as it is out.";
+
+export function snanDatesProvisional(): boolean {
+  return !bathingDatesOfficial();
+}
+
+/**
+ * Fact-check stamp for date pages. "Checked against official sources" appears only once the
+ * snan days themselves come from the official notice — never for provisional panchang dates.
+ */
 export function snanFactCheck(): FactCheck {
   const sources: Source[] = [...officialSources];
   if (melaEdition.sourceUrl && melaEdition.sourceNotice) {
-    sources.unshift({ label: melaEdition.sourceNotice, href: melaEdition.sourceUrl });
+    sources.unshift({ label: `${melaEdition.sourceNotice} (Mela start and end dates)`, href: melaEdition.sourceUrl });
+  }
+  if (bathingDatesOfficial() && melaEdition.bathingSourceNotice && melaEdition.bathingSourceUrl) {
+    sources.unshift({ label: melaEdition.bathingSourceNotice, href: melaEdition.bathingSourceUrl });
   }
   return {
-    checkedOn: melaEdition.sourceUrl ? melaEdition.checkedOn : null,
+    checkedOn: bathingDatesOfficial() ? melaEdition.checkedOn : null,
     sources,
   };
 }
 
 const year = melaEdition.year;
+const dayMonth = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "long", timeZone: "UTC" });
+const fmtDayMonth = (iso: string) => dayMonth.format(new Date(`${iso}T00:00:00Z`));
+
+/** "Magh Mela 2027 runs from 15 January to 6 March 2027 at the Sangam, Prayagraj. " or "". */
+function melaRangeSentence(): string {
+  const { startDate, endDate } = melaEdition;
+  if (!startDate || !endDate) return "";
+  return `Magh Mela ${year} runs from **${fmtDayMonth(startDate)} to ${fmtDayMonth(endDate)} ${endDate.slice(0, 4)}** at the Sangam, Prayagraj. `;
+}
+
+function snanDatesAnswer(): string {
+  const days = getSnanDays();
+  if (days.some((d) => !d.date)) {
+    return "The six main snan days are Makar Sankranti, Paush Purnima, Mauni Amavasya, Basant Panchami, Maghi Purnima and Maha Shivratri. The table on this page shows each date once it is known.";
+  }
+  const list = days.map((d) => `${d.name} (${fmtDayMonth(d.date!)})`).join(", ");
+  return snanDatesProvisional()
+    ? `By the Hindu panchang: ${list}. These dates are provisional until the Mela administration publishes its official notice.`
+    : `According to the official Mela notice: ${list}.`;
+}
 
 /** The /snan-dates page. Dates come from getSnanDays(); this holds the words around them. */
 export const snanDatesGuide: Guide = {
@@ -237,7 +271,7 @@ export const snanDatesGuide: Guide = {
   title: `Magh Mela ${year} snan dates`,
   metaTitle: `Magh Mela ${year} Snan Dates: Bathing Calendar, Prayagraj`,
   description: `The main snan (holy bathing) days of Magh Mela ${year} at the Sangam, Prayagraj: what each day means, crowd tips, and add-to-calendar links.`,
-  lead: `Magh Mela has six main snan (holy bathing) days: Makar Sankranti, Paush Purnima, Mauni Amavasya, Basant Panchami, Maghi Purnima and Maha Shivratri. Their dates follow the Hindu calendar and are announced by the Mela administration each year. Mauni Amavasya is traditionally the biggest.`,
+  lead: `${melaRangeSentence()}Magh Mela has six main snan (holy bathing) days: Makar Sankranti, Paush Purnima, Mauni Amavasya, Basant Panchami, Maghi Purnima and Maha Shivratri. Their dates follow the Hindu calendar and are announced by the Mela administration each year. Mauni Amavasya is traditionally the biggest.`,
   updated: "2026-12-06",
   factCheck: snanFactCheck(),
   sections: [
@@ -286,7 +320,7 @@ export const snanDatesGuide: Guide = {
   faqs: [
     {
       q: `What are the snan dates of Magh Mela ${year}?`,
-      a: "The six main snan days are Makar Sankranti, Paush Purnima, Mauni Amavasya, Basant Panchami, Maghi Purnima and Maha Shivratri. The table on this page shows each date once it is confirmed by the official Mela notice.",
+      a: snanDatesAnswer(),
     },
     {
       q: "Which is the biggest snan day?",

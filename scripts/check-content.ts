@@ -1,12 +1,12 @@
 /**
  * Visitor-guide content checks — run with `pnpm check:content` (Node 24, no extra packages).
- * Guards: Mela dates only with a recorded official source; no dead internal links; slots
+ * Guards: Mela dates only with a recorded source (snan days labelled provisional until the official notice); no dead internal links; slots
  * wired; SEO lengths; safe JSON-LD; valid .ics; countdown and location helpers.
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { melaEdition, SNAN_SLUGS } from "../lib/content/edition.ts";
-import { getSnanDays, sortSnanDays } from "../lib/content/snan.ts";
+import { getSnanDays, snanFactCheck, sortSnanDays } from "../lib/content/snan.ts";
 import { snanDayGuide } from "../lib/content/snan-day-guide.ts";
 import { guideIndex, guides, publicPaths } from "../lib/content/guides.ts";
 import { melaHelplines, nationalHelplines, telHref } from "../lib/content/help.ts";
@@ -70,10 +70,26 @@ test("Mela dates are ISO or null, and any date needs the official notice recorde
     assert.match(melaEdition.checkedOn ?? "", ISO, "checkedOn is required once any date is filled in");
   }
   if (melaEdition.startDate && melaEdition.endDate) {
+    assert.ok(melaEdition.startDate <= melaEdition.endDate, "startDate is after endDate");
     for (const d of Object.values(melaEdition.bathingDates)) {
       if (d) assert.ok(d >= melaEdition.startDate && d <= melaEdition.endDate, `${d} lies outside the Mela dates`);
     }
   }
+});
+
+test("snan days: 'official' needs the official notice; provisional dates are labelled and never stamped as checked", () => {
+  assert.ok(["provisional", "official"].includes(melaEdition.bathingDatesStatus));
+  if (melaEdition.bathingDatesStatus === "official") {
+    assert.ok(melaEdition.bathingSourceNotice, "bathingSourceNotice is required for official snan dates");
+    assert.match(melaEdition.bathingSourceUrl ?? "", /^https:\/\//, "bathingSourceUrl (https) is required for official snan dates");
+  } else {
+    assert.equal(snanFactCheck().checkedOn, null, "provisional snan dates must not show 'checked against official sources'");
+    const dated = getSnanDays().filter((d) => d.date);
+    for (const d of dated) assert.match(snanDayGuide(d).lead, /provisional/i, `${d.slug} lead must say the date is provisional`);
+  }
+  // Snan dates must be in order of the calendar as traditionally observed.
+  const order = SNAN_SLUGS.map((s) => melaEdition.bathingDates[s]).filter((d): d is string => d !== null);
+  assert.deepEqual([...order].sort(), order, "snan dates are out of their traditional order");
 });
 
 test("Mela-specific helplines stay empty until supplied; numbers are digits only", () => {

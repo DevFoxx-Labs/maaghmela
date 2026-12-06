@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { CalendarAdd01Icon, Download04Icon } from "@hugeicons/core-free-icons";
+import { CalendarAdd01Icon, Download04Icon, InformationCircleIcon } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
 import { NextSnanCountdown } from "./next-snan-countdown";
 import { googleCalendarUrl } from "@/lib/calendar";
 import { snanCalendarEvent } from "@/lib/snan-calendar";
-import type { SnanDay } from "@/lib/content/snan";
+import { PROVISIONAL_NOTE, snanDatesProvisional, type SnanDay } from "@/lib/content/snan";
 
 const dateFmt = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 const dayFmt = new Intl.DateTimeFormat("en-IN", { weekday: "long", timeZone: "UTC" });
@@ -14,6 +14,7 @@ const asDate = (iso: string) => new Date(`${iso}T00:00:00Z`);
 export function SnanTable({ days }: { days: SnanDay[] }) {
   const dated = days.filter((d): d is SnanDay & { date: string } => Boolean(d.date));
   const allConfirmed = dated.length === days.length;
+  const provisional = snanDatesProvisional();
 
   return (
     <div className="space-y-4">
@@ -23,6 +24,13 @@ export function SnanTable({ days }: { days: SnanDay[] }) {
         <p role="note" className="rounded-lg border border-line bg-sand px-4 py-3 text-sm">
           {dated.length === 0 ? "The dates" : "Some dates"} will appear here once the Mela administration publishes the
           official notice. Until then, check with the official sources linked at the top of this page.
+        </p>
+      )}
+
+      {dated.length > 0 && provisional && (
+        <p role="note" className="flex gap-2 rounded-lg border border-line bg-sand px-4 py-3 text-sm text-ink">
+          <Icon icon={InformationCircleIcon} size={18} className="mt-0.5 shrink-0 text-saffron-icon" />
+          <span>{PROVISIONAL_NOTE}</span>
         </p>
       )}
 
@@ -52,9 +60,12 @@ export function SnanTable({ days }: { days: SnanDay[] }) {
                 </th>
                 <td className="px-4 py-3 text-ink">
                   {d.date ? (
-                    <time dateTime={d.date} className="font-medium">
-                      {dateFmt.format(asDate(d.date))}
-                    </time>
+                    <>
+                      <time dateTime={d.date} className="font-medium">
+                        {dateFmt.format(asDate(d.date))}
+                      </time>
+                      {provisional && <span className="block text-xs text-ink-subtle">Provisional</span>}
+                    </>
                   ) : (
                     <span className="text-sm text-ink-subtle">To be confirmed</span>
                   )}

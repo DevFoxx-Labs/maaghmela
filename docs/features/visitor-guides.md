@@ -46,12 +46,16 @@ flowchart LR
 
 **Snan dates page:**
 1. The visitor sees the six snan days in a table.
-2. While dates are missing, each row says **"To be confirmed"** and a note explains that dates come from the official notice.
-3. Once dates are filled in:
-   - each row shows date, weekday and **Add to Google Calendar**;
-   - a **countdown** shows "Next main snan: Mauni Amavasya, in 12 days" (worked out in the browser, in Indian time);
-   - **Add all dates to your calendar (.ics)** downloads one file for Apple/Outlook/Google;
-   - each snan becomes a schema.org `Event` for search engines.
+2. The intro says when the Mela runs (**15 Jan – 6 Mar 2027**, from the official Incredible India page, built from `edition.ts`, never typed into text).
+3. Each row shows date, weekday and **Add to Google Calendar**. A **countdown** shows "Next main snan: Mauni Amavasya, in 12 days" (worked out in the browser, in Indian time). **Add all dates to your calendar (.ics)** downloads one file for Apple/Outlook/Google.
+4. **Provisional snan dates (current state, since 2026-12-06):** the six dates follow the Hindu panchang; the Mela administration has not published its notice yet. While `bathingDatesStatus` is `"provisional"`:
+   - each date says **"Provisional"**, and a note above the table and on each snan page explains why;
+   - the page FAQ and each snan page's lead say "by the Hindu panchang … provisional";
+   - calendar entries carry "Date is provisional; check the official Mela notice before you travel";
+   - the fact-check stamp stays "still being checked" (never "checked against official sources");
+   - **no snan-day `Event` schema** is sent to search engines. Only the whole-Mela `Event` (official start/end) is.
+5. When the official notice is out, set `bathingDatesStatus: "official"` plus `bathingSourceNotice`/`bathingSourceUrl`: the labels disappear, the notice is listed first under Sources, the "Checked on …" stamp and the snan-day Events turn on.
+6. If a date is missing (`null`), its row says **"To be confirmed"**.
 
 **Help page:**
 1. A large **Call 112** button sits near the top (tap to call on phones), then the other national helplines.
@@ -88,8 +92,9 @@ On phones, "On this page" is collapsed so the first section (e.g. Call 112) stay
 
 | What | Where | Until filled | After |
 |---|---|---|---|
-| Snan dates, Mela start/end | `lib/content/edition.ts` (`bathingDates`, `startDate`, `endDate`) | "To be confirmed" everywhere; no countdown, calendar links or `.ics` | Dates, weekday, countdown, calendar links, Event schema |
-| Official notice | `edition.ts` `sourceNotice`, `sourceUrl`, `checkedOn` | **Required** as soon as any date is set; `pnpm check:content` fails otherwise | Notice listed first under "Sources"; snan pages show "Checked on …" |
+| Snan dates, Mela start/end | `lib/content/edition.ts` (`bathingDates`, `startDate`, `endDate`) | "To be confirmed"; no countdown, calendar links or `.ics` | Dates, weekday, countdown, calendar links. **Now filled:** start/end official, snan days provisional |
+| Source of start/end | `edition.ts` `sourceNotice`, `sourceUrl`, `checkedOn` | **Required** as soon as any date is set; `pnpm check:content` fails otherwise | Listed under "Sources" as "(Mela start and end dates)"; whole-Mela Event schema. Now: Incredible India page, checked 2026-12-06 |
+| Snan-day status | `edition.ts` `bathingDatesStatus`, `bathingSourceNotice`, `bathingSourceUrl` | `"provisional"`: "Provisional" labels, no snan Event schema, no "Checked on" | `"official"` (needs both source fields, checked): labels gone, notice first under Sources, "Checked on …", snan Events |
 | Mela helplines | `lib/content/help.ts` `melaHelplines[].number` | "To be added from the official Mela notice" | Tap-to-call number |
 | Per-page fact check | each guide's `factCheck.checkedOn` | "We are still checking these details…" | "Checked on <date> against official sources" |
 | Site origin for sitemap/canonical | env `SITE_URL` | URLs use `http://localhost:3000` | Real URLs |
@@ -100,7 +105,8 @@ Pages are static: **rebuild and redeploy after changing any of these.**
 
 ## Rules and limits
 
-- **Facts come only from official sources.** Never copy dates, numbers, fares or distances from other private websites. We publish no distances or fares at all for now.
+- **Facts come only from official sources.** Never copy numbers, fares or distances from other private websites. We publish no distances or fares at all for now.
+- **One owner-approved exception (2026-12-06):** the six snan dates follow the Hindu panchang (the same calculation the official notice uses), cross-checked against the moon phases and a private site's list, and are shown **only with the "Provisional" label** until the official notice is published. We cite the panchang, not the private site.
 - Text uses the safe inline syntax only (`**bold**`, `[label](/path)` or `https://`), never HTML. Unsafe links render as plain text.
 - JSON-LD is escaped so no content can close the `<script>` tag.
 - Every internal link in guide content must point to a built page; `pnpm check:content` fails on a dead link.
@@ -120,8 +126,10 @@ Web only. Content lives in `lib/content/*.ts` as typed data, so a future app or 
 
 ## How to test it by hand
 
-- [ ] `/snan-dates` shows 6 rows marked "To be confirmed", no countdown and no `.ics` button; `/snan-dates/calendar.ics` returns 404.
-- [ ] Temporarily set one date in `edition.ts` without a source: `pnpm check:content` fails. Add `sourceNotice`, `sourceUrl` and `checkedOn`, rebuild: the date, weekday, countdown, Google Calendar link and `.ics` download appear.
+- [ ] `/snan-dates` shows 6 dated rows each marked "Provisional", the provisional note, the countdown and the `.ics` button; the intro says 15 January to 6 March 2027. View source: one `Event` (the Mela), no snan-day Events. The fact-check stamp says "still being checked".
+- [ ] `/snan-dates/mauni-amavasya`: date card shows Saturday, 6 February 2027 with the provisional note; the lead says "(provisional, by the Hindu panchang)".
+- [ ] Home calendar card shows "15 Jan – 6 Mar, 2027" and the day count.
+- [ ] Temporarily set `bathingDatesStatus: "official"` without `bathingSourceUrl`: `pnpm check:content` fails. Remove the start/end `sourceUrl`: it fails too.
 - [ ] `/help` on a phone: tapping **Call 112** opens the dialler; **Share my location** asks permission, then opens the share sheet or shows the message.
 - [ ] FAQ items open and close with the keyboard (Enter/Space) and without JavaScript.
 - [ ] 320 px wide: no sideways scrolling on any guide page; the "Day" column is hidden on small screens.
@@ -135,7 +143,7 @@ Web only. Content lives in `lib/content/*.ts` as typed data, so a future app or 
 
 ## Known limits / open gaps
 
-- **G-17** 🔴: official 2027 dates and Mela helpline numbers not yet supplied.
+- **G-17** 🟠: Mela start/end are official; the six snan dates are provisional (panchang) until the official notice, and the Mela helpline numbers are still missing.
 - **G-18** 🟠: facts on these pages are not yet checked by a person.
 - **G-19** 🟠: guide pages are English only.
 - **G-04**: the Hindi version of the site is still to come.

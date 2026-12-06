@@ -1,5 +1,93 @@
 # Change log
 
+## 2026-12-06 — Magh Mela 2027 dates: official start/end, provisional snan days
+
+**What:**
+- **Mela start/end: 15 Jan – 6 Mar 2027.** Taken from the official Incredible India (Ministry of Tourism) Magh Mela 2027 page (its HTML and JSON-LD give `2027-01-15` / `2027-03-06`, source "Uttarpradesh Tourism"). Checked 2026-12-06. The home calendar card now shows the range and day count, the snan page intro states it, and the whole-Mela `Event` schema turns on.
+- **Six snan days, provisional:** Makar Sankranti 15 Jan, Paush Purnima 22 Jan, Mauni Amavasya 6 Feb, Basant Panchami 11 Feb, Maghi Purnima 20 Feb, Maha Shivratri 6 Mar 2027.
+  - Owner decision: use the panchang dates now, because the official notice follows the same calculation. The dates match the list on maghmela.com and the 2027 moon phases (full moon 22 Jan / 20 Feb, new moon 6 Feb, Shivratri on Phalguna Krishna Chaturdashi before the 8 Mar new moon). We cite the panchang, not the private site.
+  - New `edition.ts` fields: `bathingDatesStatus` (`"provisional"` | `"official"`), `bathingSourceNotice`, `bathingSourceUrl`, and the helper `bathingDatesOfficial()`.
+  - While provisional: a "Provisional" label under every date, a note above the table and on each snan page, the lead and FAQ say "by the Hindu panchang … provisional", and calendar entries (Google + `.ics`) carry "check the official notice before you travel". No snan-day `Event` schema. The fact-check stamp stays "still being checked".
+  - The countdown, Google Calendar links and `.ics` download are now live.
+- **Checks:** `pnpm check:content` gained a test: "official" needs an https notice; provisional dates never get a "checked" stamp and every dated snan page says "provisional"; snan days are in their traditional order; start ≤ end.
+- **Rules:** AGENTS.md and the `edition.ts` header now describe the provisional exception.
+
+**Threat model (content integrity):** asset = visitors' travel plans on a crowd-risk day. Abuse/failure = a wrong date presented as official → prevented by the label + no "checked" stamp + no Event schema (layer: prevent), enforced by `check:content` (enforce). Residual: the administration may announce a different day; owner watches for the notice (owner-todo).
+
+**Verified:** `pnpm check:content` 16/16, `pnpm check:seo` 8/8, `pnpm check:legal` 11/11, `tsc --noEmit` clean, `pnpm lint` clean, `pnpm build` OK. Built `/snan-dates` HTML: 6 "Provisional" labels, exactly one `Event` (the Mela); `calendar.ics` has the provisional note. Not checked in a real browser (320 px / dark mode) this time.
+
+**No DPDP impact:** no personal data, tracker or processor added; notices unchanged.
+
+**Docs:** [visitor-guides.md](../docs/features/visitor-guides.md) updated; gap G-17 lowered to 🟠 (official snan notice + helplines still open); owner-todo section added.
+
+## 2026-12-06 — Phase 1 completed: places, places near me, mobile bottom tab bar, Call/WhatsApp (env-gated)
+
+**What:**
+- **Places (B2):**
+  - `/places`, grouped as Sangam / Ghats / Temples, plus 8 place pages: Triveni Sangam, Bade Hanuman Mandir, Akshayvat & Patalpuri, Saraswati Ghat, Mankameshwar, Shankar Viman Mandapam, Alopi Devi, Nagvasuki.
+  - Built with the same `GuideArticle` layout: fact-check note, FAQ, BreadcrumbList / FAQPage / `HinduTemple` or `TouristAttraction` schema.
+  - **Directions in Google Maps** searches by place *name*.
+  - Fixes the header "Places" link (part of G-08).
+- **Places near me (B3):**
+  - The position is read only after a tap and used only in the browser.
+  - Places are sorted by haversine distance and shown rounded ("under 1 km", "about 2.5 km") as approximate straight-line distances.
+  - More than 25 km away, it points to *How to reach*.
+  - On phones the box comes before the list.
+- **Mobile bottom tab bar (F3):**
+  - Home · Snan dates · Places · Guides · Help, below 1024 px. Help is emphasised.
+  - The static shell has no highlight; the active tab fills in via `usePathname` inside `<Suspense>` (Cache Components rule), so there's no layout shift.
+  - Body bottom padding stops the bar covering the footer; the cookie banner is lifted above the bar.
+  - The mobile ☰ menu stays.
+- **Call / WhatsApp us (D1):**
+  - Built but **hidden until the owner sets** `SUPPORT_PHONE` / `SUPPORT_WHATSAPP` / `SUPPORT_HOURS` (added to `.env.example`). It fails closed: only `+91` + 10-digit numbers count.
+  - Shown on `/help` under the helplines (with "call 112 first") and in the footer.
+  - The wa.me link carries a fixed greeting only.
+- **Privacy Notice (EN + HI):**
+  - The location row now also covers "Places near me".
+  - Emails, calls and WhatsApp messages are covered by one row.
+  - WhatsApp (Meta) is listed as a provider, only if the visitor chooses to message us.
+  - Version left at `2026-12-06`: the notice is still an unpublished draft created today, so there is no earlier published version to supersede.
+  - No cookie-registry change: WhatsApp and Google Maps are plain links, not embeds, and set nothing on our site.
+- **Checks:** `pnpm check:content` grows to 15 tests:
+  - place slugs and coordinates inside Prayagraj, with directions by name only;
+  - distance maths and rounding;
+  - support contact fails closed and rejects bad numbers and markup in hours;
+  - tabs point to built pages, active-tab matching stops at path boundaries, Help is present.
+
+**Decisions:**
+- No opening hours, fees or founding years on place pages: none verified.
+- Coordinates are approximate (G-20), so they are never used for directions or in schema `geo` until checked.
+- No map embed or tiles: that would be a third-party processor needing consent (G-14).
+
+**Threat model:**
+- **Assets:** visitor location privacy, visitors' safety (wrong directions), the support channel.
+- **Abuse cases and the layer that stops each:**
+  - Location leaks → Prevent: read on tap only, used in-tab only, no network call; `geolocation=(self)`.
+  - Wrong place order or distance misleads in a crowd → Prevent: rounding, "approximate" label, directions by name; Recover: G-20 check.
+  - A bad env value turns into a link (e.g. `javascript:`) → Prevent: strict `+91` regex; anything else hides the buttons (tested).
+  - Visitor data in the wa.me URL → Prevent: fixed greeting only (tested).
+  - WhatsApp-impersonation fraud → Detect/recover: fraud guidance (1930) on Help and Guidelines; owner to enable 2-step verification on WhatsApp Business (owner-todo).
+
+**Verified:**
+- `npx tsc --noEmit` passes; `pnpm lint` is clean.
+- `pnpm check:content` 15/15; `pnpm check:legal` 11/11.
+- `pnpm build`: 52 static routes. `pnpm audit --prod`: no known vulnerabilities.
+- Headless Chrome, 44 page views (11 pages × 320/390/1440 light + 390 dark):
+  - no overflow, no third-party requests, valid JSON-LD, one H1 each, no JS errors;
+  - the tab bar appears only below 1024 px and highlights the right section;
+  - the footer is never covered at the end of the page;
+  - no support buttons without env.
+- **Build with a test support number** (`+919999999999`, env only, never committed): Call/WhatsApp render on `/help` and in the footer, and the wa.me URL carries only the greeting. Then rebuilt without it and confirmed the number is absent from `.next`.
+- **Fixed during the check:** footer covered by the bar (padding 4 → 4.25 rem); "Places near me" buried under the list on phones (now first); the banner offset at 640–1023 px.
+
+**Not verified:**
+- "Places near me" and "Share my location" with real GPS on a phone.
+- Place facts and coordinates (G-20).
+- A screen-reader pass.
+- Lighthouse (G-09).
+
+**Docs:** [docs/features/visitor-guides.md](../docs/features/visitor-guides.md) updated; G-08 updated and G-20 added; owner-todo updated (support number, place check).
+
 ## 2026-12-06 — SEO and Search Console readiness
 
 **Why:** make the site ready to verify in Google Search Console and Bing on launch day, and fix SEO bugs that would have cost rankings and link previews.
