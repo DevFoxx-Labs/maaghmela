@@ -2,6 +2,7 @@
 import { melaEdition } from "./edition.ts";
 import { getSnanDays, snanDatesProvisional, snanFactCheck, type SnanDay } from "./snan.ts";
 import type { Guide, Section } from "./types.ts";
+import { sections as siteSections } from "./sections.ts";
 
 const year = melaEdition.year;
 const longDate = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -36,7 +37,7 @@ export function snanDayGuide(day: SnanDay): Guide {
 
   return {
     path: day.path,
-    trail: [{ label: "Snan dates", href: "/snan-dates" }],
+    trail: [{ label: siteSections.snan.label, href: siteSections.snan.href }],
     eyebrow: `Magh Mela ${year} · Snan day`,
     title: day.name,
     metaTitle: dateText

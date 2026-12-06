@@ -1,5 +1,23 @@
 # Change log
 
+## 2026-12-06 — Our own voice for navigation, header and footer
+
+**What:** owner request. The site must not read like other Magh Mela websites; same kind of help, our own premium wording.
+- **One source of names:** new `lib/content/sections.ts`. Header, footer, phone menu, bottom bar, breadcrumbs, guide eyebrows, the Handbook index and "Read next" links read from it.
+- **New names:** Sacred Sites, Chronicles, Living Rituals, The Kalpvas Vow, Snan Parva Calendar, Mela Atlas, Journey to Prayagraj, Mela Etiquette & Packing, Pilgrim’s Handbook, Safety Desk, Camps & Stays, On-Ground Essentials. URLs and search titles unchanged.
+- **Header:** new names; a "Snan Parva 2027" pill from 1280 px (our one call to action); slightly tighter spacing at 1024–1279 px so the longer names fit.
+- **Phone menu:** opens with Snan Parva Calendar and Safety Desk cards. **Bottom bar:** Home · Snan Parva · Atlas · Handbook · Safety.
+- **Footer:** columns The Mela / Plan your yatra / Trust & privacy; new mission line; disclaimer "An independent pilgrim’s companion…".
+- **Home:** "Prepare Your Yatra" strip with rewritten items, "Witness the Rituals" quick link, "Open the Mela Atlas", "Begin your yatra". Page H1s: "Sacred sites of the Sangam", "The Snan Parva calendar, Magh Mela 2027", "Mela etiquette, safety and what to pack".
+- **Legal:** Privacy Notice (EN) and the cookie registry call the map "the Mela Atlas (our map page)". Wording only; data and purposes unchanged, so `version` not bumped (same unpublished draft, G-03).
+- DESIGN.md §1.1 records the names, words we use and avoid, and the "never copy" rule.
+
+**Threat model:** wording and links only; no data, inputs or endpoints. Nothing to defend.
+
+**Verified:** `tsc --noEmit`, `pnpm lint`, `check:content`, `check:legal`, `check:seo`, `check:map` all pass. Dev server: `/`, `/guides`, `/map`, `/places`, `/snan-dates`, `/help` return 200; the home HTML has the new names and no "Mela map", "How to reach" or "Help & SOS". **Not verified:** visual check at 1024 / 1440 / 360 px (browser extension not connected).
+
+**Docs:** [site-navigation-and-voice.md](../docs/features/site-navigation-and-voice.md), [home-page.md](../docs/features/home-page.md), DESIGN.md §1.1, §4.1, §4.9.
+
 ## 2026-12-06 — Bottom tab bar: Map replaces Places
 
 **What:** owner decision. The phone bottom bar is now Home · Snan dates · **Map** · Guides · Help.

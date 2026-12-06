@@ -9,6 +9,7 @@ import { Icon } from "@/components/ui/icon";
 import { InlineText } from "@/components/ui/inline-text";
 import { placeKinds, placePath, places, placesFactCheck, placesIntro, type PlaceKind } from "@/lib/content/places";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { sections } from "@/lib/content/sections";
 
 export const metadata: Metadata = pageMetadata({
   title: placesIntro.metaTitle,
@@ -21,14 +22,14 @@ const order: PlaceKind[] = ["sangam", "ghat", "temple"];
 export default function PlacesPage() {
   const crumbs = [
     { label: "Home", href: "/" },
-    { label: "Places", href: "/places" },
+    { label: sections.places.label, href: sections.places.href },
   ];
   return (
     <div className="container-mela py-8 md:py-12">
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <Breadcrumbs crumbs={crumbs} />
       <header className="mt-4 max-w-3xl">
-        <Eyebrow>Places</Eyebrow>
+        <Eyebrow>{sections.places.label}</Eyebrow>
         <h1 className="mt-2 font-serif text-[clamp(2.25rem,4vw,3rem)] leading-[1.1] font-bold text-ink">
           {placesIntro.title}
         </h1>
@@ -37,7 +38,7 @@ export default function PlacesPage() {
         </p>
         <FactCheckNote factCheck={placesFactCheck} />
         <Link href="/map" className="mt-4 inline-flex min-h-11 items-center gap-1.5 font-medium text-ink underline underline-offset-4">
-          See them all on the Mela map
+          See them all in the Mela Atlas
           <Icon icon={ArrowRight01Icon} size={16} />
         </Link>
       </header>

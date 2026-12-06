@@ -5,6 +5,7 @@
  */
 import { bathingDatesOfficial, melaEdition, SNAN_SLUGS, type SnanSlug } from "./edition.ts";
 import type { Faq, FactCheck, Guide, Source } from "./types.ts";
+import { sections } from "./sections.ts";
 
 export type SnanDayContent = {
   slug: SnanSlug;
@@ -105,7 +106,7 @@ const content: Record<SnanSlug, SnanDayContent> = {
     faqs: [
       {
         q: "Is it safe to take children and elders on Mauni Amavasya?",
-        a: "It can be very crowded. If you go, keep children's and elders' hands held, give each a card with a family phone number, fix a meeting point, and avoid the busiest hours around sunrise. See [Help & SOS](/help).",
+        a: "It can be very crowded. If you go, keep children's and elders' hands held, give each a card with a family phone number, fix a meeting point, and avoid the busiest hours around sunrise. See [Safety Desk](/help).",
       },
       {
         q: "Must I keep silence to bathe on Mauni Amavasya?",
@@ -268,7 +269,7 @@ export const snanDatesGuide: Guide = {
   path: "/snan-dates",
   trail: [],
   eyebrow: `Magh Mela ${year}`,
-  title: `Magh Mela ${year} snan dates`,
+  title: `The Snan Parva calendar, Magh Mela ${year}`,
   metaTitle: `Magh Mela ${year} Snan Dates: Bathing Calendar, Prayagraj`,
   description: `The main snan (holy bathing) days of Magh Mela ${year} at the Sangam, Prayagraj: what each day means, crowd tips, and add-to-calendar links.`,
   lead: `${melaRangeSentence()}Magh Mela has six main snan (holy bathing) days: Makar Sankranti, Paush Purnima, Mauni Amavasya, Basant Panchami, Maghi Purnima and Maha Shivratri. Their dates follow the Hindu calendar and are announced by the Mela administration each year. Mauni Amavasya is traditionally the biggest.`,
@@ -340,8 +341,8 @@ export const snanDatesGuide: Guide = {
     },
   ],
   related: [
-    { label: "Kalpvas guide", href: "/discover/kalpvas", description: "The month-long stay between Paush Purnima and Maghi Purnima" },
-    { label: "How to reach Prayagraj", href: "/guides/getting-there", description: "Trains, flights, roads and snan-day traffic" },
-    { label: "Help & SOS", href: "/help", description: "Emergency numbers and what to do if someone is lost" },
+    { label: sections.kalpvas.label, href: sections.kalpvas.href, description: "The month-long stay between Paush Purnima and Maghi Purnima" },
+    { label: sections.reach.label, href: sections.reach.href, description: "Trains, flights, roads and snan-day traffic" },
+    { label: sections.safety.label, href: sections.safety.href, description: "Emergency numbers and what to do if someone is lost" },
   ],
 };

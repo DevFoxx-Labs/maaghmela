@@ -62,7 +62,7 @@ export const cookieCategories: CookieCategory[] = [
         provider: "This website",
         kind: "localStorage",
         purpose: {
-          en: "Remembers the spot you saved as \"My camp\" on the Mela map, so you can find your way back. Set only when you tap \"Save as my camp\". It stays on your device and is never sent to us.",
+          en: "Remembers the spot you saved as \"My camp\" in the Mela Atlas (our map page), so you can find your way back. Set only when you tap \"Save as my camp\". It stays on your device and is never sent to us.",
           hi: "मेला मानचित्र पर आपके द्वारा \"मेरा कैंप\" के रूप में सहेजी गई जगह याद रखती है, ताकि आप वापस रास्ता ढूँढ सकें। केवल तब लगती है जब आप \"मेरे कैंप के रूप में सहेजें\" दबाते हैं। यह आपके डिवाइस पर रहती है और हमें कभी नहीं भेजी जाती।",
         },
         lifetime: {

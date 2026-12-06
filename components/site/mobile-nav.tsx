@@ -8,7 +8,16 @@ import { Icon } from "@/components/ui/icon";
 type NavItem = { label: string; href: string };
 
 /** Full-height menu for < 1024 px, built on the native modal <dialog> (focus trap + Esc for free). */
-export function MobileNav({ items, discover }: { items: NavItem[]; discover: NavItem[] }) {
+export function MobileNav({
+  items,
+  discover,
+  essentials,
+}: {
+  items: NavItem[];
+  discover: NavItem[];
+  /** Pinned first: the links a pilgrim needs fastest (snan calendar, safety desk). */
+  essentials: NavItem[];
+}) {
   const ref = useRef<HTMLDialogElement>(null);
   const close = () => ref.current?.close();
 
@@ -45,6 +54,19 @@ export function MobileNav({ items, discover }: { items: NavItem[]; discover: Nav
             </button>
           </div>
           <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-5 py-4">
+            <ul className="mb-6 grid grid-cols-2 gap-2">
+              {essentials.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    onClick={close}
+                    className="flex min-h-12 items-center rounded-xl border border-line bg-paper-raised px-3 py-2 text-sm font-semibold leading-snug hover:bg-sand"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
             <p className="eyebrow mb-2 text-saffron-text">Discover</p>
             <ul className="mb-6 space-y-0.5">
               {discover.map((item) => (

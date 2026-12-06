@@ -5,13 +5,14 @@
 import { melaEdition } from "./edition.ts";
 import { officialSources } from "./snan.ts";
 import type { Guide } from "./types.ts";
+import { sections } from "./sections.ts";
 
 const year = melaEdition.year;
 
 export const kalpvasGuide: Guide = {
   path: "/discover/kalpvas",
   // Breadcrumb parent is Guides until /discover exists (G-08): never link to a missing page.
-  trail: [{ label: "Guides", href: "/guides" }],
+  trail: [{ label: sections.handbook.label, href: sections.handbook.href }],
   eyebrow: "Living traditions",
   title: "Kalpvas: a month by the Sangam",
   metaTitle: `Kalpvas (Kalpavas) at Magh Mela ${year}: Meaning, Rules, Daily Life`,
@@ -166,8 +167,8 @@ export const kalpvasGuide: Guide = {
     },
   ],
   related: [
-    { label: "Snan dates", href: "/snan-dates", description: "The main bathing days, including the start and end of Kalpvas" },
-    { label: "Dos, don'ts and packing list", href: "/guides/guidelines", description: "Practical advice for the Mela" },
-    { label: "Help & SOS", href: "/help", description: "Emergency numbers and lost-and-found steps" },
+    { label: sections.snan.label, href: sections.snan.href, description: "The main bathing days, including the start and end of Kalpvas" },
+    { label: sections.etiquette.label, href: sections.etiquette.href, description: "Practical advice for the Mela" },
+    { label: sections.safety.label, href: sections.safety.href, description: "Emergency numbers and lost-and-found steps" },
   ],
 };

@@ -5,6 +5,7 @@
  */
 import { melaEdition } from "./edition.ts";
 import type { Guide } from "./types.ts";
+import { sections } from "./sections.ts";
 
 export type Helpline = {
   /** Digits only (plus an optional leading +): used for the tel: link. */
@@ -47,7 +48,7 @@ export function telHref(number: string): string {
 export const helpGuide: Guide = {
   path: "/help",
   trail: [],
-  eyebrow: "Help & SOS",
+  eyebrow: sections.safety.label,
   title: "Help and emergency numbers",
   metaTitle: `Magh Mela ${melaEdition.year} Help: Emergency Numbers, Lost & Found`,
   description:
@@ -155,8 +156,8 @@ export const helpGuide: Guide = {
     },
   ],
   related: [
-    { label: "Dos, don'ts and packing list", href: "/guides/guidelines", description: "Crowd safety and what to carry" },
-    { label: "Snan dates", href: "/snan-dates", description: "When the biggest crowds come" },
-    { label: "How to reach", href: "/guides/getting-there", description: "Trains, flights and snan-day traffic" },
+    { label: sections.etiquette.label, href: sections.etiquette.href, description: "Crowd safety and what to carry" },
+    { label: sections.snan.label, href: sections.snan.href, description: "When the biggest crowds come" },
+    { label: sections.reach.label, href: sections.reach.href, description: "Trains, flights and snan-day traffic" },
   ],
 };

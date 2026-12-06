@@ -445,7 +445,7 @@ export function MelaMapExplorer({ points, rivers }: { points: MapPoint[]; rivers
                     Directions
                   </a>
                   <Link href={selected.href} className="inline-flex min-h-11 items-center gap-1 px-2 font-medium text-ink underline underline-offset-4">
-                    {isTransport(selected.category) ? "How to reach" : "About this place"}
+                    {isTransport(selected.category) ? "Getting there" : "About this place"}
                     <Icon icon={ArrowRight01Icon} size={16} />
                   </Link>
                 </div>

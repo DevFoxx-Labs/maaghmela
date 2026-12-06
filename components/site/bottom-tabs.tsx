@@ -8,6 +8,7 @@ import {
 } from "@hugeicons/core-free-icons";
 import { BottomTabsLive } from "./bottom-tabs-live";
 import { BottomTabsView, type Tab } from "./bottom-tabs-view";
+import { sections } from "@/lib/content/sections";
 
 /**
  * One list for the mobile bottom bar. Only built pages; Help is always reachable in one tap.
@@ -16,10 +17,10 @@ import { BottomTabsView, type Tab } from "./bottom-tabs-view";
  */
 export const bottomTabs: Tab[] = [
   { label: "Home", href: "/", icon: Home01Icon },
-  { label: "Snan dates", href: "/snan-dates", icon: Calendar03Icon },
-  { label: "Map", href: "/map", icon: MapsLocation01Icon, also: ["/places"] },
-  { label: "Guides", href: "/guides", icon: BookOpen01Icon },
-  { label: "Help", href: "/help", icon: AlertCircleIcon, emphasis: true },
+  { label: sections.snan.short, href: "/snan-dates", icon: Calendar03Icon },
+  { label: sections.map.short, href: "/map", icon: MapsLocation01Icon, also: ["/places"] },
+  { label: sections.handbook.short, href: "/guides", icon: BookOpen01Icon },
+  { label: sections.safety.short, href: "/help", icon: AlertCircleIcon, emphasis: true },
 ];
 
 /**

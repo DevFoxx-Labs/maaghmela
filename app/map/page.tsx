@@ -10,6 +10,7 @@ import { melaEdition } from "@/lib/content/edition";
 import { MAP_PAGE as mapPage, MAP_TILES } from "@/lib/map/config";
 import { mapPoints, riverLabels } from "@/lib/map/points";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { sections } from "@/lib/content/sections";
 
 const year = melaEdition.year;
 
@@ -22,7 +23,7 @@ export const metadata: Metadata = pageMetadata({
 export default function MapPage() {
   const crumbs = [
     { label: "Home", href: "/" },
-    { label: "Mela map", href: "/map" },
+    { label: sections.map.label, href: sections.map.href },
   ];
   return (
     <div className="container-mela py-8 md:py-12">
@@ -30,7 +31,7 @@ export default function MapPage() {
       <Breadcrumbs crumbs={crumbs} />
       <header className="mt-4 max-w-3xl">
         <Eyebrow>Magh Mela {year}</Eyebrow>
-        <h1 className="mt-2 font-serif text-[clamp(2.25rem,4vw,3rem)] leading-[1.1] font-bold text-ink">Mela map</h1>
+        <h1 className="mt-2 font-serif text-[clamp(2.25rem,4vw,3rem)] leading-[1.1] font-bold text-ink">{sections.map.label}</h1>
         <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink-muted">
           The Sangam, ghats, temples, railway and bus stations around the Mela. See where you are, save your camp, and
           find your way back to it, even when the crowd hides every landmark.

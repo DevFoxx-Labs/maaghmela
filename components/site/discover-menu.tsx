@@ -49,7 +49,7 @@ export function DiscoverMenu({ worlds, interests }: DiscoverMenuProps) {
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
-        className="flex h-11 items-center gap-1 text-[0.9375rem] font-medium text-ink hover:text-saffron-text"
+        className="flex h-11 items-center gap-1 text-sm font-medium whitespace-nowrap text-ink hover:text-saffron-text xl:text-[0.9375rem]"
       >
         Discover
         <Icon

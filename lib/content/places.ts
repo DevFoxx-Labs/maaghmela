@@ -224,7 +224,7 @@ export function directionsUrl(place: Pick<Place, "mapsQuery">): string {
 }
 
 export const placesIntro = {
-  title: "Places to visit at the Sangam",
+  title: "Sacred sites of the Sangam",
   metaTitle: `Places to Visit at Magh Mela ${melaEdition.year}, Prayagraj`,
   description:
     "The Triveni Sangam, ghats and temples to visit during the Magh Mela in Prayagraj: what each place is, why pilgrims go, and tips for visiting.",

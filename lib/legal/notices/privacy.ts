@@ -55,12 +55,12 @@ export const privacyNotice: Notice = {
                 "12 months, or until you change them or clear your cookies.",
               ],
               [
-                "**Your location, only if you tap \"Share my location\"** on the Help page, **\"Show places near me\"** on the Places page, or **\"Show where I am\"** on the Mela map. Your browser asks your permission first.",
+                "**Your location, only if you tap \"Share my location\"** on the Help page, **\"Show places near me\"** on the Places page, or **\"Show where I am\"** in the Mela Atlas (our map page). Your browser asks your permission first.",
                 "To write a message with a map link on your own device, which you then send to whoever you choose, to sort the list of places by distance on your device, or to show your position and the way to your saved camp on the map. It is **never sent to us**.",
                 "Not stored by us at all. It stays on your device and in the message you choose to send.",
               ],
               [
-                "**The spot you save as \"My camp\"** on the Mela map (a map position you choose, and an optional label).",
+                "**The spot you save as \"My camp\"** in the Mela Atlas (our map page) (a map position you choose, and an optional label).",
                 "To show you on the map how far and in which direction your camp is, so you can find your way back. It is kept **only in your browser's storage on your device** and is **never sent to us**.",
                 "Until you tap \"Remove my camp\" or clear your browser data. We never have a copy.",
               ],

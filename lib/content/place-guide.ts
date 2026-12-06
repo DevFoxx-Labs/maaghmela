@@ -2,12 +2,13 @@
 import { melaEdition } from "./edition.ts";
 import { placeKinds, placePath, places, placesFactCheck, type Place } from "./places.ts";
 import type { Guide } from "./types.ts";
+import { sections } from "./sections.ts";
 
 export function placeGuide(place: Place): Guide {
   const nearby = places.filter((p) => p.slug !== place.slug).slice(0, 3);
   return {
     path: placePath(place.slug),
-    trail: [{ label: "Places", href: "/places" }],
+    trail: [{ label: sections.places.label, href: sections.places.href }],
     eyebrow: placeKinds[place.kind].label,
     title: place.name,
     metaTitle: `${place.name}, Prayagraj: Magh Mela ${melaEdition.year} Guide`.slice(0, 70),

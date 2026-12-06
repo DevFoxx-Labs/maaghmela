@@ -3,31 +3,21 @@ import { Logo } from "./logo";
 import { siteConfig } from "@/lib/site-config";
 import { CookiePreferencesButton } from "@/components/consent/cookie-preferences-button";
 import { SupportContact } from "./support-contact";
+import { sections, type SectionKey } from "@/lib/content/sections";
+
+const link = (key: SectionKey) => ({ label: sections[key].label, href: sections[key].href });
 
 const columns = [
   {
-    title: "Discover",
-    links: [
-      { label: "Places", href: "/places" },
-      { label: "People", href: "/people" },
-      { label: "Stories", href: "/stories" },
-      { label: "Experiences", href: "/experiences" },
-    ],
+    title: "The Mela",
+    links: [link("places"), link("people"), link("stories"), link("experiences"), link("kalpvas")],
   },
   {
-    title: "Plan",
-    links: [
-      { label: "Snan dates", href: "/snan-dates" },
-      { label: "Mela map", href: "/map" },
-      { label: "How to reach", href: "/guides/getting-there" },
-      { label: "Kalpvas guide", href: "/discover/kalpvas" },
-      { label: "Dos & don'ts", href: "/guides/guidelines" },
-      { label: "All guides", href: "/guides" },
-      { label: "Help & SOS", href: "/help" },
-    ],
+    title: "Plan your yatra",
+    links: [link("snan"), link("map"), link("reach"), link("etiquette"), link("handbook"), link("safety")],
   },
   {
-    title: "Legal & privacy",
+    title: "Trust & privacy",
     links: [
       { label: "Privacy Notice", href: "/legal/privacy" },
       { label: "Terms of Service", href: "/legal/terms" },
@@ -46,7 +36,8 @@ export function SiteFooter() {
         <div>
           <Logo inverse />
           <p className="mt-4 max-w-xs text-sm leading-relaxed">
-            A guide to the places, people, traditions and stories of Magh Mela at Triveni Sangam.
+            A considered companion to Magh Mela at Triveni Sangam: its sacred sites, living traditions and the
+            people who keep them, written for every pilgrim who makes the journey.
           </p>
           <div className="mt-4">
             <SupportContact variant="footer" />
@@ -81,7 +72,7 @@ export function SiteFooter() {
           </div>
           {!siteConfig.isOfficial && (
             <p>
-              An independent visitor guide. For official notices, refer to the Mela administration.
+              An independent pilgrim’s companion. Official notices come only from the Mela administration.
             </p>
           )}
         </div>

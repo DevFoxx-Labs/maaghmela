@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { GlobeIcon, Search01Icon } from "@hugeicons/core-free-icons";
+import { Calendar03Icon, GlobeIcon, Search01Icon } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
 import { Logo } from "./logo";
 import { DiscoverMenu } from "./discover-menu";
 import { MobileNav } from "./mobile-nav";
 import { features, locales } from "@/lib/site-config";
-import { interests, mainNav, worlds } from "@/lib/content/home";
+import { interests, mainNav, melaEdition, worlds } from "@/lib/content/home";
+import { sections } from "@/lib/content/sections";
 
 const worldItems = worlds.map((w) => ({
   label: w.title,
@@ -20,11 +21,11 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line/70 bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/85">
-      <div className="container-mela flex h-16 items-center gap-6">
+      <div className="container-mela flex h-16 items-center gap-4 xl:gap-6">
         <Logo />
 
         <nav aria-label="Main" className="mx-auto hidden lg:block">
-          <ul className="flex items-center gap-8 xl:gap-10">
+          <ul className="flex items-center gap-5 xl:gap-8">
             <li>
               <DiscoverMenu worlds={worldItems} interests={interestItems} />
             </li>
@@ -32,7 +33,7 @@ export function SiteHeader() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="flex h-11 items-center text-[0.9375rem] font-medium text-ink hover:text-saffron-text"
+                  className="flex h-11 items-center text-sm font-medium whitespace-nowrap text-ink hover:text-saffron-text xl:text-[0.9375rem]"
                 >
                   {item.label}
                 </Link>
@@ -61,6 +62,15 @@ export function SiteHeader() {
             </span>
           )}
 
+          {/* Signature call to action: the snan calendar is the first thing a pilgrim plans around. */}
+          <Link
+            href={sections.snan.href}
+            className="hidden h-10 items-center gap-2 rounded-full border border-saffron/60 bg-paper-raised px-4 text-sm font-semibold text-ink shadow-[0_1px_0_rgb(43_26_18/0.04)] hover:border-saffron hover:bg-sand xl:inline-flex"
+          >
+            <Icon icon={Calendar03Icon} size={18} className="text-saffron-icon" />
+            {sections.snan.short} {melaEdition.year}
+          </Link>
+
           {features.accounts && (
             <Link
               href="/sign-in"
@@ -72,7 +82,8 @@ export function SiteHeader() {
 
           <MobileNav
             items={mainNav}
-            discover={[{ label: "Explore the Mela", href: "/discover" }, ...worldItems]}
+            discover={[{ label: "Explore the Mela", href: sections.discover.href }, ...worldItems]}
+            essentials={[sections.snan, sections.safety].map((s) => ({ label: s.label, href: s.href }))}
           />
         </div>
       </div>

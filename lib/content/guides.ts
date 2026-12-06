@@ -12,19 +12,20 @@ import { MAP_PAGE } from "../map/config.ts";
 import { placeGuide } from "./place-guide.ts";
 import { snanDayGuide } from "./snan-day-guide.ts";
 import type { Guide } from "./types.ts";
+import { sections } from "./sections.ts";
 
 export const guides: Guide[] = [snanDatesGuide, kalpvasGuide, gettingThereGuide, guidelinesGuide, helpGuide];
 
 /** Cards on the /guides index, in display order. `available: false` renders as "coming soon", never a dead link. */
 export const guideIndex: { title: string; body: string; href: string; available: boolean }[] = [
-  { title: "Snan dates", body: "The six main bathing days and how to plan them", href: "/snan-dates", available: true },
-  { title: "How to reach", body: "Trains, flights, roads and snan-day traffic", href: "/guides/getting-there", available: true },
-  { title: "Dos, don'ts and packing list", body: "Crowd safety, bathing safety and what to carry", href: "/guides/guidelines", available: true },
-  { title: "Kalpvas", body: "The month-long stay by the Sangam", href: "/discover/kalpvas", available: true },
-  { title: "Help & SOS", body: "Emergency numbers and lost-and-found steps", href: "/help", available: true },
-  { title: "Places to visit", body: "The Sangam, ghats and temples, and what's near you", href: "/places", available: true },
-  { title: "Stay & accommodation", body: "Tents, camps and nearby stays", href: "/guides/stay", available: false },
-  { title: "Facilities & services", body: "Toilets, medical camps, water and help desks", href: "/guides/facilities", available: false },
+  { title: sections.snan.label, body: "The six great bathing days, and how to keep each one", href: "/snan-dates", available: true },
+  { title: sections.reach.label, body: "Rail, air and road, and the snan-day diversions", href: "/guides/getting-there", available: true },
+  { title: sections.etiquette.label, body: "Customs to honour, crowd and river safety, what to carry", href: "/guides/guidelines", available: true },
+  { title: sections.kalpvas.label, body: "A month of austerity and prayer by the Sangam", href: "/discover/kalpvas", available: true },
+  { title: sections.safety.label, body: "Emergency numbers, lost-and-found and sharing your location", href: "/help", available: true },
+  { title: sections.places.label, body: "The Sangam, its ghats and temples, and those nearest you", href: "/places", available: true },
+  { title: sections.stay.label, body: "Kalpvasi tents, camps and stays nearby", href: "/guides/stay", available: false },
+  { title: sections.essentials.label, body: "Medical camps, drinking water, toilets and help points", href: "/guides/facilities", available: false },
 ];
 
 export type PublicPage = {

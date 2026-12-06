@@ -33,6 +33,37 @@ Mood words: *sunrise, saffron, river, canvas tents, devotion, scale.*
 - *Understand*: Places, Traditions, People, Stories
 - *Participate*: Plan Your Visit, Guides
 
+### 1.1 Our own voice (owner decision 2026-12-06)
+
+The site must never read like other Magh Mela websites (booking portals with labels such as
+"Stay", "Snan dates", "Mela map", "How to reach", "Guides", "Help", "Book a stay"). Same kind of
+facilities, our own names, written as a premium editorial companion, not a shop.
+
+- **Section names live in one file:** `lib/content/sections.ts`. Header, footer, mobile menu, bottom
+  bar, breadcrumbs and "related" links all read from it. Never type a section name in a component.
+
+  | Section | Our name | Short (tabs) | Route |
+  |---|---|---|---|
+  | Places | Sacred Sites | Sites | `/places` |
+  | Stories | Chronicles | Chronicles | `/stories` |
+  | Experiences | Living Rituals | Rituals | `/experiences` |
+  | Kalpvas | The Kalpvas Vow | Kalpvas | `/discover/kalpvas` |
+  | Snan dates | Snan Parva Calendar | Snan Parva | `/snan-dates` |
+  | Map | Mela Atlas | Atlas | `/map` |
+  | How to reach | Journey to Prayagraj | Journey | `/guides/getting-there` |
+  | Dos & don'ts | Mela Etiquette & Packing | Etiquette | `/guides/guidelines` |
+  | Guides | Pilgrim’s Handbook | Handbook | `/guides` |
+  | Help | Safety Desk | Safety | `/help` |
+  | Stay | Camps & Stays | Stays | `/guides/stay` |
+  | Facilities | On-Ground Essentials | Essentials | `/guides/facilities` |
+
+- **Words we use:** yatra, pilgrim, companion, considered, sacred, parva, atlas, chronicle.
+  **Words we avoid in chrome:** "Book a stay", "Shop", "Help is one tap away", "Plan your Mela visit",
+  "trusted local team", "Questions pilgrims ask", "Today at the Mela".
+- **URLs and meta titles stay plain** (`/snan-dates`, "Magh Mela 2027 Snan Dates…"), because that is
+  what people search for. Only the visible names change.
+- **Never copy** another site's sentences, headings, FAQs or menu order. Write from our own sources.
+
 ---
 
 ## 2. Information architecture
@@ -213,10 +244,11 @@ Order from top to bottom, with the mockup's approximate desktop height.
 
 ### 4.1 Header (64 px; the mockup shows 48 px, raised for touch)
 - **Layout:** logo left · nav centre · actions right. The background is `--paper`. It is sticky, and gets a 1 px bottom border plus `backdrop-blur` after scrolling.
-- **Nav:** Discover ▾ (mega-menu), Places, People, Stories, Experiences, Guides. Labels use sans 500 in `--ink`. The active page gets a 2 px saffron underline.
+- **Nav (§1.1 names):** Discover ▾ (mega-menu), Sacred Sites, Mela Atlas, People, Chronicles, Living Rituals, Handbook. Labels use sans 500 in `--ink`, `text-sm` at `lg` and `0.9375rem` from `xl`, never wrapping. The active page gets a 2 px saffron underline.
+- **Signature pill (≥ 1280 px):** "Snan Parva 2027" (`Calendar03Icon`, saffron hairline border on `--paper-raised`) links to `/snan-dates`. It is our one header call to action; there is no "Book" button.
 - **Actions:** search icon button (opens a full-width search overlay), language switcher (`GlobeIcon` + `EN` + chevron, a menu with English / हिन्दी), and **Sign In** (forest pill, `h-9 px-5`; see the open question in §2.2).
 - **Discover mega-menu:** two columns. "Worlds" has the 4 world cards as small thumbnails; "Interests" has the 6 interest links. Built on Radix NavigationMenu, so it is keyboard and screen-reader accessible.
-- **Mobile (< 1024 px):** logo + search + menu button. The menu opens a full-height sheet with the nav, the language choice and Sign In.
+- **Mobile (< 1024 px):** logo + search + menu button. The menu opens a full-height sheet: two pinned cards (Snan Parva Calendar, Safety Desk), then Discover, then the nav, the language choice and Sign In. The bottom bar reads Home · Snan Parva · Atlas · Handbook · Safety.
 
 ### 4.2 Hero carousel (desktop ~ 240 px tall in the mockup)
 **Decision:** the mockup hero is very short. Use `min-height: clamp(420px, 42vw, 560px)` on desktop and `78svh` on mobile, so the subject and the search box both have room.
@@ -308,7 +340,7 @@ Three cards in a 5 / 4 / 5 column split, all `rounded-xl`.
 
 ### 4.9 Footer (not in the mockup; required)
 On `--forest-deep`, with text in `--forest-ink`.
-- **Row 1:** reverse logo and a one-line mission statement · link columns: Discover, Plan, About (About us, Contact, Press), Legal (Privacy Notice, Terms of Service, Cookie Policy).
+- **Row 1:** reverse logo and the line "A considered companion to Magh Mela at Triveni Sangam…" · link columns: **The Mela** (Sacred Sites, People, Chronicles, Living Rituals, The Kalpvas Vow), **Plan your yatra** (Snan Parva Calendar, Mela Atlas, Journey to Prayagraj, Mela Etiquette & Packing, Pilgrim’s Handbook, Safety Desk), **Trust & privacy** (Privacy Notice, Terms of Service, Cookie Policy, rights & grievances, Hindi notices). About (About us, Contact, Press) joins when those pages exist.
 - **Row 2:** **Cookie preferences** (button; reopens the banner) · **Make a privacy request** · **Grievance Officer** (name and email from config) · language switcher · theme toggle.
 - **Row 3:** © year, organisation name (from config), and the notice versions.
 - Any credit or disclaimer about the official Mela authority goes here as well. Unless the owner confirms the site is official, say plainly that it is an **independent guide**.

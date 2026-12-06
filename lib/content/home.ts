@@ -20,6 +20,8 @@ import {
   UserGroupIcon,
 } from "@hugeicons/core-free-icons";
 
+import { sections } from "./sections.ts";
+
 import heroSangam from "@/assets/placeholder/hero-sangam.png";
 import worldTriveni from "@/assets/placeholder/world-triveni-sangam.png";
 import worldKalpvas from "@/assets/placeholder/world-kalpvas.png";
@@ -79,8 +81,8 @@ export const quickAccess: QuickLink[] = [
   { label: "Meet People", href: "/people", icon: UserGroupIcon },
   { label: "Discover Traditions", href: "/interests/rituals-practices", icon: FlowerIcon },
   { label: "Read Stories", href: "/stories", icon: BookOpen01Icon },
-  { label: "Find Experiences", href: "/experiences", icon: Calendar03Icon },
-  { label: "Plan Your Visit", href: "/plan", icon: Layers01Icon },
+  { label: "Witness the Rituals", href: sections.experiences.href, icon: Calendar03Icon },
+  { label: "Prepare Your Yatra", href: sections.handbook.href, icon: Layers01Icon },
 ];
 
 export type World = {
@@ -157,7 +159,7 @@ export const featuredStory = {
 export { melaEdition, type MelaEdition, type SnanSlug } from "./edition.ts";
 
 export const calendarLinks = [
-  { label: "Key Bathing Dates", href: "/snan-dates" },
+  { label: sections.snan.label, href: sections.snan.href },
   { label: "Events & Discourses", href: "/calendar#events" },
   { label: "Mela Schedule", href: "/calendar#schedule" },
 ];
@@ -165,34 +167,35 @@ export const calendarLinks = [
 export const mapTeaser = {
   title: "Explore the Mela City",
   body: "Sangam, ghats, temples and stations. See where you are and save your camp.",
-  cta: { label: "Open Map", href: "/map" },
+  cta: { label: `Open the ${sections.map.label}`, href: sections.map.href },
   image: mapAerial,
 };
 
 export const planVisit = {
-  title: "Plan Your Visit",
-  body: "Everything you need for a meaningful and safe experience at Magh Mela.",
-  cta: { label: "Complete Visitor Guide", href: "/plan" },
+  title: "Prepare Your Yatra",
+  body: "Considered, practical counsel for a safe and meaningful pilgrimage.",
+  cta: { label: `Open the ${sections.handbook.label}`, href: sections.handbook.href },
   items: [
-    { title: "Stay & Accommodation", body: "Tents, camps and nearby stays", href: "/guides/stay", icon: BedIcon },
-    { title: "Getting There", body: "Routes, transport and access", href: "/guides/getting-there", icon: Bus01Icon },
-    { title: "Facilities & Services", body: "Health, safety and essentials", href: "/guides/facilities", icon: SecurityCheckIcon },
-    { title: "Guidelines & Tips", body: "Do's, don'ts and preparation", href: "/guides/guidelines", icon: InformationCircleIcon },
+    { title: sections.stay.label, body: "Kalpvasi tents, camps and stays nearby", href: sections.stay.href, icon: BedIcon },
+    { title: sections.reach.label, body: "Rail, air and road, and snan-day routes", href: sections.reach.href, icon: Bus01Icon },
+    { title: sections.essentials.label, body: "Medical aid, water and help points", href: sections.essentials.href, icon: SecurityCheckIcon },
+    { title: "Mela Etiquette", body: "Customs to honour and what to carry", href: sections.etiquette.href, icon: InformationCircleIcon },
   ],
 };
 
 export const closingBanner = {
   title: "Experience. Understand. Participate.",
   body: "Be part of one of the world's most remarkable living gatherings.",
-  cta: { label: "Start planning", href: "/plan" },
+  cta: { label: "Begin your yatra", href: sections.handbook.href },
   image: bannerTents,
 };
 
+/** Header and mobile-menu links. Names come from ./sections.ts (our own voice, one source). */
 export const mainNav = [
-  { label: "Places", href: "/places" },
-  { label: "Mela map", href: "/map" },
-  { label: "People", href: "/people" },
-  { label: "Stories", href: "/stories" },
-  { label: "Experiences", href: "/experiences" },
-  { label: "Guides", href: "/guides" },
+  { label: sections.places.label, href: sections.places.href },
+  { label: sections.map.label, href: sections.map.href },
+  { label: sections.people.label, href: sections.people.href },
+  { label: sections.stories.label, href: sections.stories.href },
+  { label: sections.experiences.label, href: sections.experiences.href },
+  { label: sections.handbook.short, href: sections.handbook.href },
 ];

@@ -6,13 +6,14 @@
  */
 import { melaEdition } from "./edition.ts";
 import type { Guide } from "./types.ts";
+import { sections } from "./sections.ts";
 
 const year = melaEdition.year;
 
 export const gettingThereGuide: Guide = {
   path: "/guides/getting-there",
-  trail: [{ label: "Guides", href: "/guides" }],
-  eyebrow: "Plan your visit",
+  trail: [{ label: sections.handbook.label, href: sections.handbook.href }],
+  eyebrow: sections.handbook.label,
   title: "How to reach Magh Mela, Prayagraj",
   metaTitle: `How to Reach Magh Mela ${year}: Train, Flight, Road`,
   description:
@@ -153,8 +154,8 @@ export const gettingThereGuide: Guide = {
     },
   ],
   related: [
-    { label: "Snan dates", href: "/snan-dates", description: "Plan your travel around the main bathing days" },
-    { label: "Dos, don'ts and packing list", href: "/guides/guidelines", description: "What to carry and how to stay safe" },
-    { label: "Help & SOS", href: "/help", description: "Emergency numbers and lost-and-found steps" },
+    { label: sections.snan.label, href: sections.snan.href, description: "Plan your travel around the main bathing days" },
+    { label: sections.etiquette.label, href: sections.etiquette.href, description: "What to carry and how to stay safe" },
+    { label: sections.safety.label, href: sections.safety.href, description: "Emergency numbers and lost-and-found steps" },
   ],
 };

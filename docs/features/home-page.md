@@ -17,7 +17,7 @@ or plan a visit. It is a read-only page. It collects no personal data and sets n
 
 ```mermaid
 flowchart TD
-  H[Header: logo · Discover menu · Places · People · Stories · Experiences · Guides · search · EN] --> Hero
+  H[Header: logo · Discover menu · Sacred Sites · Mela Atlas · People · Chronicles · Living Rituals · Handbook · search · EN · Snan Parva pill] --> Hero
   Hero[Hero slideshow: title, search box, location, slide controls] --> Q[6 quick links]
   Q --> W[The many worlds: intro + 4 cards]
   W --> I[Explore by Interest: green band, 6 chips]

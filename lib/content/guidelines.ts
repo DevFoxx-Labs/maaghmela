@@ -1,14 +1,15 @@
 /** Dos, don'ts and packing list. General safety advice; no facts that need an official source. */
 import { melaEdition } from "./edition.ts";
 import type { Guide } from "./types.ts";
+import { sections } from "./sections.ts";
 
 const year = melaEdition.year;
 
 export const guidelinesGuide: Guide = {
   path: "/guides/guidelines",
-  trail: [{ label: "Guides", href: "/guides" }],
-  eyebrow: "Plan your visit",
-  title: "Dos, don'ts and packing list",
+  trail: [{ label: sections.handbook.label, href: sections.handbook.href }],
+  eyebrow: sections.handbook.label,
+  title: "Mela etiquette, safety and what to pack",
   metaTitle: `Magh Mela ${year} Dos and Don'ts and Packing List`,
   description:
     "What to carry to the Magh Mela, how to bathe safely at the Sangam, crowd safety, respect for sadhus and camps, and how to avoid booking fraud.",
@@ -131,8 +132,8 @@ export const guidelinesGuide: Guide = {
     },
   ],
   related: [
-    { label: "Help & SOS", href: "/help", description: "Emergency numbers and what to do if someone is lost" },
-    { label: "Snan dates", href: "/snan-dates", description: "When the biggest crowds come" },
-    { label: "How to reach", href: "/guides/getting-there", description: "Trains, flights and snan-day traffic" },
+    { label: sections.safety.label, href: sections.safety.href, description: "Emergency numbers and what to do if someone is lost" },
+    { label: sections.snan.label, href: sections.snan.href, description: "When the biggest crowds come" },
+    { label: sections.reach.label, href: sections.reach.href, description: "Trains, flights and snan-day traffic" },
   ],
 };

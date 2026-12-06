@@ -8,12 +8,13 @@ import { Icon } from "@/components/ui/icon";
 import { guideIndex } from "@/lib/content/guides";
 import { melaEdition } from "@/lib/content/edition";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { sections } from "@/lib/content/sections";
 
-const title = "Visitor guides";
+const title = sections.handbook.label;
 const description = `Practical guides for Magh Mela ${melaEdition.year} in Prayagraj: snan dates, how to reach, Kalpvas, safety, packing list and emergency help.`;
 
 export const metadata: Metadata = pageMetadata({
-  title: `Magh Mela ${melaEdition.year} Visitor Guides`,
+  title: `Magh Mela ${melaEdition.year} Visitor Guides: the Pilgrim’s Handbook`,
   description,
   path: "/guides",
 });
@@ -28,10 +29,11 @@ export default function GuidesPage() {
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <Breadcrumbs crumbs={crumbs} />
       <header className="mt-4 max-w-3xl">
-        <Eyebrow>Plan your visit</Eyebrow>
+        <Eyebrow>Magh Mela {melaEdition.year}</Eyebrow>
         <h1 className="mt-2 font-serif text-[clamp(2.25rem,4vw,3rem)] leading-[1.1] font-bold text-ink">{title}</h1>
         <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink-muted">
-          Everything you need for a meaningful and safe visit to the Magh Mela at Triveni Sangam.
+          Considered, practical counsel for a safe and meaningful pilgrimage to the Magh Mela at Triveni Sangam,
+          from the great bathing days to the journey home.
         </p>
       </header>
 
