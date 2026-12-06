@@ -42,3 +42,6 @@ next-env.d.ts
 
 # example env (names only, no secrets) is committed
 !.env.example
+
+# map extraction reports (scripts/map/extract-tiles.ts)
+/scripts/map/out/

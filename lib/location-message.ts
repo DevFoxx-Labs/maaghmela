@@ -8,3 +8,12 @@ export function locationMessage(lat: number, lng: number, accuracyM?: number): s
   const acc = accuracyM && Number.isFinite(accuracyM) ? ` (accurate to about ${Math.round(accuracyM)} m)` : "";
   return `I am here at the Magh Mela${acc}: https://www.google.com/maps?q=${la},${ln}`;
 }
+
+/** "Our camp" text the visitor can send to family. Built on the device from a validated camp. */
+export function campMessage(lat: number, lng: number, label: string): string {
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) {
+    throw new Error("Invalid coordinates");
+  }
+  const where = label ? ` (${label})` : "";
+  return `Our camp at the Magh Mela${where}: https://www.google.com/maps?q=${lat.toFixed(5)},${lng.toFixed(5)}`;
+}

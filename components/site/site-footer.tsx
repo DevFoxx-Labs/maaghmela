@@ -18,6 +18,7 @@ const columns = [
     title: "Plan",
     links: [
       { label: "Snan dates", href: "/snan-dates" },
+      { label: "Mela map", href: "/map" },
       { label: "How to reach", href: "/guides/getting-there" },
       { label: "Kalpvas guide", href: "/discover/kalpvas" },
       { label: "Dos & don'ts", href: "/guides/guidelines" },

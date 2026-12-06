@@ -164,7 +164,7 @@ export const calendarLinks = [
 
 export const mapTeaser = {
   title: "Explore the Mela City",
-  body: "Interactive map, sectors, key places and facilities.",
+  body: "Sangam, ghats, temples and stations. See where you are and save your camp.",
   cta: { label: "Open Map", href: "/map" },
   image: mapAerial,
 };
@@ -190,6 +190,7 @@ export const closingBanner = {
 
 export const mainNav = [
   { label: "Places", href: "/places" },
+  { label: "Mela map", href: "/map" },
   { label: "People", href: "/people" },
   { label: "Stories", href: "/stories" },
   { label: "Experiences", href: "/experiences" },

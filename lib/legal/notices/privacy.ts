@@ -55,9 +55,14 @@ export const privacyNotice: Notice = {
                 "12 months, or until you change them or clear your cookies.",
               ],
               [
-                "**Your location, only if you tap \"Share my location\"** on the Help page **or \"Show places near me\"** on the Places page. Your browser asks your permission first.",
-                "To write a message with a map link on your own device, which you then send to whoever you choose, or to sort the list of places by distance on your device. It is **never sent to us**.",
+                "**Your location, only if you tap \"Share my location\"** on the Help page, **\"Show places near me\"** on the Places page, or **\"Show where I am\"** on the Mela map. Your browser asks your permission first.",
+                "To write a message with a map link on your own device, which you then send to whoever you choose, to sort the list of places by distance on your device, or to show your position and the way to your saved camp on the map. It is **never sent to us**.",
                 "Not stored by us at all. It stays on your device and in the message you choose to send.",
+              ],
+              [
+                "**The spot you save as \"My camp\"** on the Mela map (a map position you choose, and an optional label).",
+                "To show you on the map how far and in which direction your camp is, so you can find your way back. It is kept **only in your browser's storage on your device** and is **never sent to us**.",
+                "Until you tap \"Remove my camp\" or clear your browser data. We never have a copy.",
               ],
               [
                 "**What you send us by email, phone call or WhatsApp**: your name, email address, phone number, and the content of your message or call.",
@@ -282,9 +287,14 @@ export const privacyNotice: Notice = {
                 "12 महीने, या जब तक आप उसे बदल न दें या कुकी साफ़ न कर दें।",
               ],
               [
-                "**आपकी लोकेशन, केवल तब जब आप सहायता पेज पर \"मेरी लोकेशन भेजें\" या स्थान पेज पर \"मेरे पास के स्थान दिखाएँ\" दबाएँ।** आपका ब्राउज़र पहले आपकी अनुमति माँगता है।",
-                "आपके अपने डिवाइस पर मानचित्र लिंक वाला एक संदेश बनाने के लिए, जिसे आप अपनी पसंद के व्यक्ति को भेजते हैं, या अपने डिवाइस पर स्थानों की सूची दूरी के क्रम में लगाने के लिए। यह **हमें कभी नहीं भेजी जाती**।",
+                "**आपकी लोकेशन, केवल तब जब आप सहायता पेज पर \"मेरी लोकेशन भेजें\", स्थान पेज पर \"मेरे पास के स्थान दिखाएँ\" या मेला मानचित्र पर \"मैं कहाँ हूँ, दिखाएँ\" दबाएँ।** आपका ब्राउज़र पहले आपकी अनुमति माँगता है।",
+                "आपके अपने डिवाइस पर मानचित्र लिंक वाला एक संदेश बनाने के लिए, जिसे आप अपनी पसंद के व्यक्ति को भेजते हैं, अपने डिवाइस पर स्थानों की सूची दूरी के क्रम में लगाने के लिए, या मानचित्र पर आपकी जगह और आपके सहेजे कैंप तक की दिशा दिखाने के लिए। यह **हमें कभी नहीं भेजी जाती**।",
                 "हम इसे बिल्कुल नहीं रखते। यह आपके डिवाइस पर और आपके भेजे संदेश में ही रहती है।",
+              ],
+              [
+                "**मेला मानचित्र पर \"मेरा कैंप\" के रूप में सहेजी गई जगह** (आपकी चुनी हुई मानचित्र की जगह और एक वैकल्पिक नाम)।",
+                "मानचित्र पर यह दिखाने के लिए कि आपका कैंप कितनी दूर और किस दिशा में है, ताकि आप वापस रास्ता ढूँढ सकें। यह **केवल आपके डिवाइस पर ब्राउज़र की स्टोरेज में** रहती है और **हमें कभी नहीं भेजी जाती**।",
+                "जब तक आप \"मेरा कैंप हटाएँ\" न दबाएँ या ब्राउज़र डेटा न मिटाएँ। हमारे पास इसकी कोई प्रति नहीं होती।",
               ],
               [
                 "**आप हमें ईमेल, फ़ोन कॉल या WhatsApp पर जो भेजते हैं**: आपका नाम, ईमेल पता, फ़ोन नंबर, और संदेश या कॉल की सामग्री।",

@@ -8,6 +8,7 @@ import { helpGuide } from "./help.ts";
 import { kalpvasGuide } from "./kalpvas.ts";
 import { getSnanDays, snanDatesGuide } from "./snan.ts";
 import { placePath, places } from "./places.ts";
+import { MAP_PAGE } from "../map/config.ts";
 import { placeGuide } from "./place-guide.ts";
 import { snanDayGuide } from "./snan-day-guide.ts";
 import type { Guide } from "./types.ts";
@@ -46,6 +47,7 @@ export function publicPages(): PublicPage[] {
     ...snanPages,
     { path: "/places", updated: latest(placePages.map((p) => p.updated)) },
     ...placePages,
+    { path: MAP_PAGE.path, updated: MAP_PAGE.updated },
   ];
 }
 

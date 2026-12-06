@@ -75,7 +75,8 @@ On phones, "On this page" is collapsed so the first section (e.g. Call 112) stay
    - The list is sorted nearest first, with a rough straight-line distance ("under 1 km", "about 2.5 km").
    - More than 25 km from the Sangam, it suggests *How to reach* instead.
    - The position is used only in the browser tab. **Nothing is sent to us.**
-3. Each place page has About, Visiting during the Mela, FAQs, and **Directions in Google Maps**. That link searches by the place's *name*, never by our approximate coordinates.
+3. A link under the intro opens the [Mela map](mela-map.md) with all places as pins.
+4. Each place page has About, Visiting during the Mela, FAQs, and **Directions in Google Maps**. That link searches by the place's *name*, never by our approximate coordinates.
 
 **Mobile bottom tab bar** (below 1024 px): Home · Snan dates · Places · Guides · Help.
 - **Help** is always one tap away and is shown in maroon.

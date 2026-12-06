@@ -6,7 +6,7 @@ const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "DENY" },
-  // geolocation=(self): only our own pages may ask, and only after a tap on /help "Share my location".
+  // geolocation=(self): only our own pages may ask, and only after a tap (Help, Places near me, Mela map).
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(self), payment=()" },
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
 ];
@@ -25,6 +25,15 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
+      // Mela map: versioned tile folders and worker never change, so cache them for a year.
+      {
+        source: "/map-tiles/:build/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+          { key: "Content-Type", value: "application/x-protobuf" },
+        ],
+      },
+      { source: "/map-assets/:file", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
       // JSON API is for the apps, not search results.
       { source: "/api/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
     ];

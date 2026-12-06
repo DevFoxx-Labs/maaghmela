@@ -43,7 +43,7 @@ flowchart LR
 
 ### A visitor and cookies (today: no optional cookies)
 1. **No banner appears**, and no cookie is set.
-2. **Cookie preferences** (footer, or the button inside the notices) opens a dialog. It says the site uses no optional cookies and lists the one strictly necessary cookie, `mm_consent`.
+2. **Cookie preferences** (footer, or the button inside the notices) opens a dialog. It says the site uses no optional cookies and lists the strictly necessary storage: the `mm_consent` cookie, and `mm_map_camp` (device storage set only when a visitor saves "My camp" on the [Mela map](mela-map.md)).
 
 ### A visitor and cookies (once an optional tracker, video or map is added)
 1. On first visit a banner appears at the bottom, as an overlay so the page doesn't jump. **Reject all** and **Accept all** look exactly the same. **Customize** opens the switches. **✕** counts as reject.
@@ -76,6 +76,7 @@ flowchart LR
 | What | Where | How long |
 |---|---|---|
 | `mm_consent`: policy version, time, and choices per optional category | Visitor's browser (first-party cookie, `SameSite=Lax`, `Secure` on https) | 12 months |
+| `mm_map_camp` (localStorage): the "My camp" position + optional label, only after the visitor taps Save on `/map` | Visitor's browser only; never sent to us | Until the visitor removes it or clears browser data |
 | Nothing on the server yet | — | The ledger is G-14 |
 
 ## Web vs app vs admin
@@ -90,7 +91,7 @@ flowchart LR
 - [ ] Open `/`: no banner. DevTools → Application → Cookies is empty. Network shows only your own site.
 - [ ] Footer → **Cookie preferences**: the dialog says there are no optional cookies; Esc and ✕ close it.
 - [ ] `/legal/privacy`: version, date and draft note show. "हिन्दी में पढ़ें" switches to `/hi/legal/privacy` in Devanagari.
-- [ ] `/legal/cookies`: the table lists `mm_consent`.
+- [ ] `/legal/cookies`: the table lists `mm_consent` and `mm_map_camp`.
 - [ ] `/api/legal` and `/api/legal/privacy` return JSON; `/api/legal/nope` returns 404.
 - [ ] Banner flow: temporarily add an item to the `analytics` category and set `CONSENT_LEDGER_READY = true` on a local branch only. Check the banner shows, Reject/Accept look equal, ✕ rejects, Customize starts off, and switching off later deletes the cookie and reloads. Revert before committing; `check:legal` fails otherwise.
 

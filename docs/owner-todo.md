@@ -19,6 +19,16 @@ Full steps: [docs/features/seo-and-search-console.md](features/seo-and-search-co
 - [ ] After 1 week: check the Pages, Enhancements (Breadcrumbs, FAQ, Events), Core Web Vitals and HTTPS reports, and send me any errors.
 - [ ] Decide on the home-page H1. It reads "Discover Magh Mela". **"Discover Magh Mela, Prayagraj"** or **"Magh Mela 2027 at Prayagraj"** would match searches better. It's design copy, so I haven't changed it.
 
+## 2026-12-06 — Mela map
+
+Full details: [docs/features/mela-map.md](features/mela-map.md).
+
+- [ ] When the Mela administration publishes the **2027 layout map** (sectors, pontoon bridges, toilets, medical camps, police posts, Khoya-Paya kendra, parking), send me the link or PDF. I'll add those layers from it (G-22).
+- [ ] Ask someone in Prayagraj to check the 14 pins on the ground or against an official map, especially the four marked "our estimate" (Saraswati Ghat, Mankameshwar, Alopi Devi, Nagvasuki). Then tell me which to mark as checked (G-20).
+- [ ] Decide: should the phone bottom bar show **Map** instead of **Places**? During the Mela the map is probably the more useful tab; Places stays reachable from the map and the menu.
+- [ ] Lawyer/translator review now also covers the new Privacy Notice row and Cookie Policy item for "My camp" (part of G-03).
+- [ ] Hosting: the map tiles add about 9 MB / ~700 files under `public/map-tiles/`. Make sure your host serves them with the `Cache-Control: immutable` header from `next.config.ts` (or via a CDN).
+
 ## 2026-12-06 — Snan dates 2027 added (provisional)
 
 - [ ] Watch for the Prayagraj Mela Pradhikaran / district notice with the 2027 snan days (usually December–early January). Send me the link or PDF: I compare the six dates, switch them to "official", and the "Provisional" labels and the search-engine Events turn on/off accordingly.

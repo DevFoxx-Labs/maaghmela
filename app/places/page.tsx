@@ -36,6 +36,10 @@ export default function PlacesPage() {
           <InlineText text={placesIntro.lead} />
         </p>
         <FactCheckNote factCheck={placesFactCheck} />
+        <Link href="/map" className="mt-4 inline-flex min-h-11 items-center gap-1.5 font-medium text-ink underline underline-offset-4">
+          See them all on the Mela map
+          <Icon icon={ArrowRight01Icon} size={16} />
+        </Link>
       </header>
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem]">

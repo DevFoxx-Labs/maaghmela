@@ -2,7 +2,8 @@
  * Places around the Sangam. Descriptions are general and widely known; no opening hours,
  * fees or years we haven't verified.
  *
- * COORDINATES ARE APPROXIMATE (`coordsChecked: false`): used only to sort "Places near me"
+ * COORDINATES ARE APPROXIMATE (`coordsChecked: false`; `coordsSource` says whether they come from
+ * OpenStreetMap or our estimate): used only to sort "Places near me"
  * and shown as a rounded straight-line distance labelled "approximate". Directions never use
  * them: they open a Google Maps search by place name. An editor must verify them (G-20).
  */
@@ -29,6 +30,8 @@ export type Place = {
   /** Search text for the Google Maps directions link. */
   mapsQuery: string;
   coords: { lat: number; lng: number };
+  /** "osm" = position taken from OpenStreetMap (map build in lib/map/config.ts); "estimate" = ours. */
+  coordsSource: "osm" | "estimate";
   coordsChecked: boolean;
   faqs: Faq[];
 };
@@ -58,7 +61,8 @@ export const places: Place[] = [
       "Bathe only inside the barricaded area, close to the bank.",
     ],
     mapsQuery: "Triveni Sangam, Prayagraj",
-    coords: { lat: 25.4236, lng: 81.8862 },
+    coords: { lat: 25.4266, lng: 81.88758 },
+    coordsSource: "osm",
     coordsChecked: false,
     faqs: [
       {
@@ -86,7 +90,8 @@ export const places: Place[] = [
       "Keep footwear and bags where the temple asks you to.",
     ],
     mapsQuery: "Bade Hanuman Mandir, Prayagraj",
-    coords: { lat: 25.4312, lng: 81.8782 },
+    coords: { lat: 25.43358, lng: 81.87916 },
+    coordsSource: "osm",
     coordsChecked: false,
     faqs: [
       {
@@ -110,7 +115,8 @@ export const places: Place[] = [
       "Carry ID and keep bags small; security checks are likely.",
     ],
     mapsQuery: "Akshayvat, Prayagraj Fort",
-    coords: { lat: 25.429, lng: 81.88 },
+    coords: { lat: 25.43253, lng: 81.87772 },
+    coordsSource: "osm",
     coordsChecked: false,
     faqs: [
       {
@@ -134,6 +140,7 @@ export const places: Place[] = [
     ],
     mapsQuery: "Saraswati Ghat, Prayagraj",
     coords: { lat: 25.4262, lng: 81.8705 },
+    coordsSource: "estimate",
     coordsChecked: false,
     faqs: [],
   },
@@ -149,6 +156,7 @@ export const places: Place[] = [
     visit: ["On Mondays and Maha Shivratri expect long queues; go early."],
     mapsQuery: "Mankameshwar Mandir, Prayagraj",
     coords: { lat: 25.4265, lng: 81.869 },
+    coordsSource: "estimate",
     coordsChecked: false,
     faqs: [],
   },
@@ -163,7 +171,8 @@ export const places: Place[] = [
     ],
     visit: ["Take off footwear at the entrance. The upper floors are reached by stairs."],
     mapsQuery: "Shankar Viman Mandapam, Prayagraj",
-    coords: { lat: 25.4345, lng: 81.8805 },
+    coords: { lat: 25.43518, lng: 81.87952 },
+    coordsSource: "osm",
     coordsChecked: false,
     faqs: [],
   },
@@ -179,6 +188,7 @@ export const places: Place[] = [
     visit: ["It is in the city at Alopibagh, a short ride from the Mela area."],
     mapsQuery: "Alopi Devi Mandir, Prayagraj",
     coords: { lat: 25.444, lng: 81.866 },
+    coordsSource: "estimate",
     coordsChecked: false,
     faqs: [],
   },
@@ -194,6 +204,7 @@ export const places: Place[] = [
     visit: ["It sits above the Ganga, north of the Mela area. Wear shoes you can slip off easily."],
     mapsQuery: "Nagvasuki Mandir, Daraganj, Prayagraj",
     coords: { lat: 25.45, lng: 81.879 },
+    coordsSource: "estimate",
     coordsChecked: false,
     faqs: [],
   },

@@ -1,5 +1,62 @@
 # Change log
 
+## 2026-12-06 — Mela map (`/map`): self-hosted OSM map, "where am I", My camp
+
+**What:**
+- **New page `/map`** ([feature doc](../docs/features/mela-map.md)):
+  - Interactive MapLibre map of the Mela area with pins for the Sangam, ghats, temples, 3 railway stations, 2 bus stations and the airport.
+  - Filter buttons that work without a reload, a details card over the map (Directions by name, link to our page, where the position came from), and river names.
+  - The same places as a server-rendered list that works without the map.
+- **Where am I:** a blue dot from the browser's location, kept on the device only. It stops on leaving or on tap, and says so when you're far from Prayagraj.
+- **My camp:**
+  - Pick on the map, or "I'm at my camp now", with an optional label (≤ 80 chars, plain text).
+  - Saved in `localStorage` (`mm_map_camp`) only. The camp card shows the straight-line distance and an 8-point direction (EN + HI) with an arrow.
+  - **Share with family** (share sheet / Copy), **Move**, and **Remove**, which asks for confirmation in the page (no `confirm()`).
+- **Self-hosted map data:**
+  - `pnpm map:tiles <build>` extracts the Prayagraj area from the Protomaps OpenStreetMap build `20261205` with HTTP range requests: 707 vector tiles, z10–15, 8.8 MB, in `public/map-tiles/20261205/`.
+  - The maplibre worker is copied to `public/map-assets/` (`pnpm map:worker`). Both are served with `Cache-Control: immutable`.
+  - No map company, font host or sprite server is contacted. The browser check showed **zero external requests**.
+  - The style uses the site's tokens (light + dark) and has no text layers, so no glyph files are needed.
+- **Places:** positions for the Sangam nose, Bade Hanuman, Akshayvat and Shankar Viman Mandapam now come from OSM (`coordsSource: "osm"`; they were 100–450 m off). The four others stay estimates. `/places` links to the map.
+- **Nav:** "Mela map" is added to the header and the footer Plan column. The home map card text no longer promises sectors and facilities. `/map` is in the sitemap.
+- **Legal (DPDP):**
+  - Privacy Notice EN + HI: the location row covers the map, and a new row covers "My camp" (device only, never sent to us, kept until removed).
+  - Cookie registry: `mm_map_camp` is listed as strictly necessary device storage (set only on the user's tap). It shows in the Cookie Policy table automatically.
+  - Versions stay `2026-12-06`: the notices are an unpublished draft created today (same reasoning as the earlier entry). Needs the lawyer/translator review (G-03).
+- **New packages (owner OK'd):**
+  - `maplibre-gl` 6.21.0 (BSD-3): about 297 KB gz plus a 147 KB gz worker, loaded only on `/map` after paint. The page's first-load JS grows by about 10 KB.
+  - `pmtiles` 4.5.0 (dev only, for the extraction script).
+  - `pnpm audit --prod`: no known vulnerabilities.
+- **Checks:** new `pnpm check:map` (8 tests):
+  - tiles self-hosted, complete and uncompressed; worker version matches the package;
+  - the style has no third-party sources, fonts or sprites; map files reference only allow-listed hosts;
+  - pins are inside the area, link to real pages, and use directions by name;
+  - camp storage is validated, label cleaning works, and blocked or corrupt storage is handled;
+  - the camp key is in the Cookie Policy and the Privacy Notice (EN + HI);
+  - bearing, compass words, distance text and share text.
+
+**Threat model:**
+- **Assets:** the visitor's location and camp position (personal data, safety-relevant in a crowd).
+- **Actors:** other sites/trackers, anyone with the phone, a tampered `localStorage`.
+- **Leak to third parties:** prevented by self-hosted tiles and worker, and no fonts or sprites (prevent). Enforced by `check:map`'s host allow-list and style test (enforce). The browser check confirmed zero external requests (detect).
+- **Location sent to our server:** there is no endpoint; everything stays in the browser.
+- **Tampered storage:** values are re-validated (inside bounds, finite numbers), and the label is plain text rendered by React (no XSS).
+- **Geolocation:** asked only after a tap, with Permissions-Policy `geolocation=(self)`.
+- **Wrong pin leading someone astray:** "approximate" labels; directions search by name; Mela facilities are not guessed (G-22).
+
+**Verified:**
+- `pnpm check:map` 8/8, `check:content` 16/16, `check:seo` 8/8, `check:legal` 11/11. `tsc --noEmit` and `pnpm lint` clean (the vendored worker is excluded from lint). `pnpm build` OK.
+- Served by `next start`: `/map` 200, tiles `application/x-protobuf` + immutable, worker immutable.
+- Headless Chrome (CDP) screenshots:
+  - 1440 px light: map, pins, scale and attribution render.
+  - 390 px dark, with emulated location: blue dot; camp card "about 2.1 km to the south-east (दक्षिण-पूर्व)" with the arrow.
+  - 390 px: tapping a pin opens the card over the map.
+  - 320 px: no sideways scroll.
+- Not tested on a real phone or with real GPS.
+- **Bug found and fixed while testing:** MapLibre's CSS sets `position: relative` on the container, so `absolute inset-0` collapsed the map to zero height.
+
+**Docs:** new [mela-map.md](../docs/features/mela-map.md), index updated; [visitor-guides.md](../docs/features/visitor-guides.md) and [legal-and-consent.md](../docs/features/legal-and-consent.md) updated. Gaps: G-08 (`/map` now exists), G-20 and G-07 (CSP needs for the map) updated; new G-22 (Mela facilities), G-23 (offline), G-24 (shared JS above budget). Owner to-do section added.
+
 ## 2026-12-06 — Magh Mela 2027 dates: official start/end, provisional snan days
 
 **What:**

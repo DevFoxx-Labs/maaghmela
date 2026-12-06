@@ -31,6 +31,9 @@ export const COOKIE_POLICY_VERSION = "2026-12-06";
 
 export const CONSENT_COOKIE = "mm_consent";
 
+/** localStorage key for the "My camp" spot on the Mela map (device only, user-requested). */
+export const MAP_CAMP_KEY = "mm_map_camp";
+
 /** Flip to true only when POST /api/consent writes to the append-only ledger (G-14). */
 export const CONSENT_LEDGER_READY = false;
 
@@ -53,6 +56,19 @@ export const cookieCategories: CookieCategory[] = [
           hi: "आपकी कुकी पसंद (कौन-सी वैकल्पिक श्रेणियाँ आपने अनुमति दीं) और आपने कौन-सा नीति संस्करण देखा, यह याद रखती है। आपके चुनाव करने के बाद ही लगती है।",
         },
         lifetime: { en: "12 months", hi: "12 महीने" },
+      },
+      {
+        name: MAP_CAMP_KEY,
+        provider: "This website",
+        kind: "localStorage",
+        purpose: {
+          en: "Remembers the spot you saved as \"My camp\" on the Mela map, so you can find your way back. Set only when you tap \"Save as my camp\". It stays on your device and is never sent to us.",
+          hi: "मेला मानचित्र पर आपके द्वारा \"मेरा कैंप\" के रूप में सहेजी गई जगह याद रखती है, ताकि आप वापस रास्ता ढूँढ सकें। केवल तब लगती है जब आप \"मेरे कैंप के रूप में सहेजें\" दबाते हैं। यह आपके डिवाइस पर रहती है और हमें कभी नहीं भेजी जाती।",
+        },
+        lifetime: {
+          en: "Until you tap \"Remove my camp\" or clear your browser data",
+          hi: "जब तक आप \"मेरा कैंप हटाएँ\" न दबाएँ या ब्राउज़र डेटा न मिटाएँ",
+        },
       },
     ],
   },
