@@ -228,4 +228,233 @@ export const sangamPeople: PersonEntry[] = [
       { label: "Safety Desk", href: "/help", description: "Emergency numbers and river safety" },
     ],
   },
+  // ── Ghat barbers ──────────────────────────────────────────────────────────
+  {
+    slug: "ghat-barbers",
+    kind: "community",
+    group: "keepers-of-sangam",
+    name: "Ghat Barbers",
+    nameHi: "घाट के नाई",
+    summary: "The barbers of the Sangam, who perform the head-shaving and hair offerings that many rites at Prayag begin with.",
+    lead: "The **barbers of the ghats** (नाई, nai) sit with their razors and mirrors along the sands of the Sangam. Shaving the head (**mundan**) is part of many rites at Prayag: before rites for the ancestors, as a child's first haircut, as a vow, and before a sanyasi's initiation. The barbers are as much a part of the Sangam's rituals as the priests, and many come from families who have worked at the ghats for generations.",
+    glance: {
+      alsoKnownAs: "Nai, Nayi, Napit, Hajjam",
+      tradition: "A hereditary service community; many families have worked at the Sangam for generations",
+      whereAtMela: "Along the bathing ghats and near the Prayagwals' platforms",
+      whenPresent: "Year-round; busiest on the main snan days",
+      recognise: "A low stool or mat, a mirror, a razor and a bowl of water at the water's edge",
+    },
+    sections: [
+      {
+        id: "rites",
+        heading: "Rites they serve",
+        blocks: [
+          {
+            type: "ul",
+            items: [
+              "**Mundan** (first haircut) of a child, a rite many families keep at a tirtha.",
+              "**Tonsure before rites for the ancestors** (pind daan, shraddh), especially by sons after a parent's death.",
+              "**Vows**: pilgrims who promised to offer their hair if a wish was granted.",
+              "**Veni daan**: a married couple's offering of a lock of the wife's braid at the Sangam (see below).",
+            ],
+          },
+          {
+            type: "p",
+            text: "The hair is offered to the river, which is why hair is traditionally not thrown into the Ganga elsewhere: at Prayag, the offering itself is the rite. Most rites are done under the guidance of the family's [purohit](/people/prayagwals), who tells the barber what is needed.",
+          },
+        ],
+      },
+      {
+        id: "veni-daan",
+        heading: "Veni daan",
+        blocks: [
+          {
+            type: "p",
+            text: "**Veni daan** (वेणी दान, \"gift of the braid\") is a rite said to be unique to the Triveni Sangam. A married couple repeats the rites of their wedding; the husband combs and braids his wife's hair, and the tip of the braid is cut and offered to the river, with prayers for a long marriage and to be together in all lives to come. Couples from Maharashtra and south India are especially devoted to it. The symbolism is in the name: *Triveni* itself means \"three braids\", the three rivers braided together.",
+          },
+        ],
+      },
+    ],
+    etiquette: [
+      "**Agree the charge before the barber starts**, and pay what was agreed.",
+      "**Ask for a fresh blade.** Reputable barbers use a new blade for each person.",
+      "**Don't photograph** people being tonsured; it is often a time of grief.",
+    ],
+    faqs: [
+      {
+        q: "Why do people shave their heads at the Sangam?",
+        a: "Head-shaving (mundan) is part of many rites at Prayag: a child's first haircut, rites for the ancestors, vows and initiation. The hair is offered to the river.",
+      },
+      {
+        q: "What is veni daan?",
+        a: "A rite at the Triveni Sangam in which a married couple renews their wedding vows and the tip of the wife's braid is offered to the river.",
+      },
+    ],
+    sources: [
+      { label: "Couples perform the venee daan ritual at Prayagraj (The Sentinel)", href: "https://www.sentinelassam.com/more-news/national-news/couples-perform-sacred-venee-daan-ritual-at-prayagraj-mahakumbh-for-strengthens-marital-bonds" },
+      { label: "Veni Daan, Allahabad (INTACH archive)", href: "https://icharchive.intach.org/Detail/objects/2975" },
+    ],
+    related: [
+      { label: "Prayagwals", href: "/people/prayagwals", description: "The priests who guide the rites" },
+      { label: "Triveni Sangam", href: "/places/triveni-sangam", description: "Where the offerings are made" },
+      { label: "Sangam Traders", href: "/people/sangam-traders", description: "Flowers, diyas and puja items at the ghats" },
+    ],
+  },
+
+  // ── Sangam traders ────────────────────────────────────────────────────────
+  {
+    slug: "sangam-traders",
+    kind: "community",
+    group: "keepers-of-sangam",
+    name: "Sangam Traders",
+    nameHi: "संगम के दुकानदार",
+    summary: "The flower-sellers, diya-makers, tilak painters and stall-keepers whose wares fill the paths to the Sangam.",
+    lead: "Every path to the Sangam is lined with **traders**: women selling marigolds and leaf-cup **diyas**, men painting **tilak** on pilgrims' foreheads, stalls of **sindoor**, bangles, rudraksha and tulsi beads, plastic cans for carrying **Ganga jal** home, and the food stalls of the Mela's markets. For many families from Prayagraj and nearby villages, the weeks of the Mela are the year's main earning season. As Mark Twain noted in 1896, the Mela is \"a fair as well as a religious festival\".",
+    glance: {
+      tradition: "Local families and seasonal traders from nearby districts; stalls in the Mela are allotted by the administration",
+      whereAtMela: "On the paths to the ghats, around the Sangam and in the market streets of each sector",
+      whenPresent: "Through the Mela; most numerous on snan days",
+      recognise: "Baskets of marigolds and diyas, trays of sindoor and beads, cans of Ganga jal",
+    },
+    sections: [
+      {
+        id: "what-they-sell",
+        heading: "What you will find",
+        blocks: [
+          {
+            type: "table",
+            caption: "Common offerings and souvenirs",
+            head: ["Item", "What it is for"],
+            rows: [
+              ["**Marigolds and leaf-cup diyas**", "Floated on the river with a prayer, morning and evening"],
+              ["**Tilak and chandan**", "Painted on the forehead after the bath"],
+              ["**Sindoor and bangles**", "Offerings to the river and to the goddess, especially by married women"],
+              ["**Rudraksha and tulsi beads**", "Prayer beads (mala) for Shiva and Vishnu devotees"],
+              ["**Cans and bottles for Ganga jal**", "To carry Sangam water home for puja"],
+              ["**Prasad**", "Sweets offered at the temples, such as at Bade Hanuman"],
+            ],
+          },
+        ],
+      },
+      {
+        id: "buying-fairly",
+        heading: "Buying fairly, and what to avoid",
+        blocks: [
+          {
+            type: "ul",
+            items: [
+              "**Ask the price first**; most small items are cheap, and bargaining is normal but should be gentle.",
+              "**Be wary of \"special\" items** sold with promises of miracles: \"original\" five-faced rudraksha, gemstones or yantras at high prices.",
+              "**Don't let anyone paint a tilak or tie a thread without asking first**, then demand money.",
+              "**Float only flowers and leaf cups.** Leave plastic, polythene and foil on shore, in the bins.",
+            ],
+          },
+        ],
+      },
+    ],
+    etiquette: [
+      "**Pay small traders in cash or by UPI as they prefer**, and keep small change.",
+      "**Don't block the paths** while shopping on snan days; step aside.",
+    ],
+    faqs: [
+      {
+        q: "Can I take Ganga water home from the Sangam?",
+        a: "Yes. Cans and bottles are sold along the ghats. Fill them away from the crowd and keep the cap closed for the journey.",
+      },
+      {
+        q: "Are rudraksha beads at the Mela genuine?",
+        a: "Ordinary beads are inexpensive and fine for prayer. Be careful with costly 'rare' rudraksha or gemstones sold with promises; buy those only from a trusted shop.",
+      },
+    ],
+    sources: [{ label: "Following the Equator, full text (Project Gutenberg)", href: "https://www.gutenberg.org/ebooks/2895" }],
+    related: [
+      { label: "Ghat Barbers", href: "/people/ghat-barbers", description: "Mundan and veni daan at the Sangam" },
+      { label: "Mela Etiquette & Packing", href: "/guides/guidelines", description: "Keeping the river clean" },
+      { label: "Mark Twain", href: "/people/mark-twain", description: "Who saw the Mela as a fair and a festival" },
+    ],
+  },
+
+  // ── Riverside neighbourhoods ──────────────────────────────────────────────
+  {
+    slug: "riverside-neighbourhoods",
+    kind: "community",
+    group: "keepers-of-sangam",
+    name: "Daraganj, Jhusi and Arail",
+    nameHi: "दारागंज, झूंसी और अरैल",
+    summary: "The old neighbourhoods around the Sangam whose people live with the Mela every year: priests, akharas, boatmen and ashrams.",
+    lead: "The Mela rises on the sands, but it is surrounded by old communities that live with it every year. **Daraganj**, on the Ganga's west bank, is home to Prayagwal families, akharas and temples. **Jhusi**, across the Ganga, is the ancient **Pratishthanpur** and a place of ashrams. **Arail**, across the Yamuna, has temples, boat ghats and, in recent years, a sector of the Mela with a tent city. Their people host pilgrims, run boats and shops, and put up with weeks of crowds and diverted roads.",
+    glance: {
+      tradition: "Old settlements of priests, boatmen, traders and ashrams",
+      whereAtMela: "Daraganj: west bank of the Ganga, north of the Sangam. Jhusi: east bank of the Ganga. Arail: south bank of the Yamuna",
+      whenPresent: "Year-round",
+      recognise: "Narrow lanes of old houses, temples and ashrams leading down to the ghats",
+    },
+    sections: [
+      {
+        id: "daraganj",
+        heading: "Daraganj",
+        blocks: [
+          {
+            type: "p",
+            text: "**Daraganj** (दारागंज), on the bank of the Ganga just north of the Mela area, is a tangle of narrow lanes leading down to the ghats. Its name is usually derived from *dhara*, the stream. Many [Prayagwal](/people/prayagwals) families live here, and the **Niranjani** and **Mahanirvani** akharas have their seats in Daraganj. The ancient [Nagvasuki temple](/places/nagvasuki-mandir) stands at its northern end. Tradition holds that the Maratha king Shivaji sheltered with a purohit in Daraganj in 1666.",
+          },
+        ],
+      },
+      {
+        id: "jhusi",
+        heading: "Jhusi",
+        blocks: [
+          {
+            type: "p",
+            text: "**Jhusi** (झूंसी), on the east bank of the Ganga facing the Sangam, is identified with **Pratishthanpur**, the ancient capital of the lunar dynasty in the Puranas, where King Pururavas ruled. Today it is a town of ashrams and maths, and part of the Mela spreads onto its side of the river, reached by the pontoon bridges.",
+          },
+        ],
+      },
+      {
+        id: "arail",
+        heading: "Arail",
+        blocks: [
+          {
+            type: "p",
+            text: "**Arail** (अरैल), on the south bank of the Yamuna opposite the fort, has temples, ashrams and a boat ghat from which many pilgrims are rowed to the Sangam. In recent Melas it has formed a sector of its own, with a tent city for visitors.",
+          },
+        ],
+      },
+      {
+        id: "living-with-the-mela",
+        heading: "Living with the Mela",
+        blocks: [
+          {
+            type: "p",
+            text: "For residents, the Mela brings income (from rooms, boats, shops and services) and weeks of disruption: roads closed on snan days, crowds in the lanes, and long walks to work. Be patient in the lanes, and remember that people live there.",
+          },
+        ],
+      },
+    ],
+    etiquette: [
+      "**Keep the lanes clear**; don't park or sit in doorways.",
+      "**Keep noise down at night** in residential lanes.",
+      "**Ask before photographing homes and people.**",
+    ],
+    faqs: [
+      {
+        q: "Which neighbourhood is closest to the Sangam?",
+        a: "Daraganj, on the west bank of the Ganga just north of the Mela area. Arail faces the Sangam across the Yamuna, and Jhusi across the Ganga.",
+      },
+      {
+        q: "What was Pratishthanpur?",
+        a: "The ancient capital of the lunar dynasty in the Puranas, identified with Jhusi across the Ganga from the Sangam.",
+      },
+    ],
+    sources: [
+      { label: "Daraganj (Wikipedia)", href: "https://en.wikipedia.org/wiki/Daraganj" },
+      { label: "Jhusi (Wikipedia)", href: "https://en.wikipedia.org/wiki/Jhusi" },
+      { label: "Magh Mela 2026 preparations: seven sectors, tent city (Indian Masterminds)", href: "https://indianmasterminds.com/news/magh-mela-2026-preparations-yogi-adityanath-prayagraj-162497/" },
+    ],
+    related: [
+      { label: "Prayagwals", href: "/people/prayagwals", description: "The priestly families of Daraganj" },
+      { label: "Nagvasuki Mandir", href: "/places/nagvasuki-mandir", description: "The serpent-king's temple in Daraganj" },
+      { label: "Mela Atlas", href: "/map", description: "See the Mela area on the map" },
+    ],
+  },
 ];

@@ -1,6 +1,6 @@
 # People of the Magh Mela (`/people`)
 
-_Last updated: 2026-12-06 · History: [changes/CHANGELOG.md](../../changes/CHANGELOG.md) (entry "2026-12-06 — People section: hub, 10 profiles, glossary") · Plan: [docs/plan/people-section.md](../plan/people-section.md)_
+_Last updated: 2026-12-06 · History: [changes/CHANGELOG.md](../../changes/CHANGELOG.md) (entries "People section: hub, 10 profiles, glossary", "People: Kinnar Akhara and 8 historical figures" and "People: the rest of the plan") · Plan: [docs/plan/people-section.md](../plan/people-section.md)_
 
 ## What it does and why
 
@@ -9,8 +9,9 @@ of the Mela. It answers: **who are all these people at the Sangam, what do they 
 recognise them, and how do I treat them with respect?**
 
 It describes **communities and roles** (Kalpvasis, Dandi Swamis, Prayagwals, boatmen, sanitation
-workers…), not individual living people. That keeps the text true year after year and avoids
-publishing personal data (DPDP).
+workers, pilgrims…) and **figures of the past** who shaped or described the Mela (from Bharadwaj
+and Nishadraj Guh to Akbar, Mark Twain and Malaviya). It never profiles living individuals.
+That keeps the text true year after year and avoids publishing personal data (DPDP).
 
 ## Who uses it
 
@@ -22,23 +23,30 @@ publishing personal data (DPDP).
 
 | Route | What is on it |
 |---|---|
-| `/people` | Hub: intro, lead photo, cards in three groups, **Who's who at a glance** (how to recognise each group), **Who to go to for what**, link to the glossary, "coming to this section" list, corrections/takedown note |
-| `/people/<slug>` | One page per community or role (10 today, list below) |
+| `/people` | Hub: intro, lead photo, cards in five groups, **The Mela through time** (timeline: the historical figures plus dated events such as Birbal's inscription, 1765, c. 1870, 1942, 1954, 2018), **Who's who at a glance**, **Who to go to for what**, link to the glossary, "coming to this section" list, corrections/takedown note |
+| `/people/<slug>` | One page per community, role or historical figure (34 today, list below) |
 | `/people/titles` | Glossary: kinds of holy people, titles and offices, people who serve pilgrims, symbols, how to greet, camps and gatherings |
 
 Profiles today:
 
 | Group | Pages |
 |---|---|
-| Saints, ascetics and vow-keepers | `kalpvasis`, `dandi-sanyasis`, `acharya-bada`, `khak-chowk`, `naga-sadhus`, `shankaracharyas` |
-| Keepers of the Sangam | `prayagwals`, `boatmen` |
-| The people who run the tent city | `sanitation-workers`, `police-and-rescue` |
+| Saints, ascetics and vow-keepers | `kalpvasis`, `dandi-sanyasis`, `acharya-bada`, `khak-chowk`, `naga-sadhus`, `kinnar-akhara`, `women-ascetics`, `udasins`, `kathavachaks`, `shankaracharyas` |
+| Keepers of the Sangam | `prayagwals`, `boatmen`, `ghat-barbers`, `sangam-traders`, `riverside-neighbourhoods` (Daraganj, Jhusi, Arail) |
+| The people who run the tent city | `sanitation-workers`, `police-and-rescue`, `mela-administration`, `tent-and-bridge-builders`, `doctors-and-volunteers` |
+| Pilgrims and visitors | `pilgrims-and-yatris`, `travellers-and-photographers` |
+| Through history (oldest first) | `bharadwaj`, `yajnavalkya`, `nishadraj-guh`, `harshavardhana`, `xuanzang`, `adi-shankaracharya`, `ramananda`, `chaitanya-mahaprabhu`, `tulsidas`, `akbar`, `mark-twain`, `madan-mohan-malaviya` |
 
 Every profile has the same structure: lead (direct answer to "who are they?") → **At a glance**
 table (Hindi name, also known as, tradition, where at the Mela, when there, how to recognise) →
 its own sections → **Meeting them respectfully** → **Corrections and privacy** (link to
 `/legal/grievance`) → FAQ → related links. Sources and the "still being checked" note sit under
 the title.
+
+A **historical** page uses the same template with a different At a glance table (Hindi name, also
+known as, lived, link to Prayag, known from, **how sure we are**) and no etiquette list. "How sure
+we are" is one of *Documented history*, *Scripture and tradition* or *Tradition*; for the last two
+a note under the table says the page describes what the texts say, not historical fact.
 
 ## Flow
 
@@ -70,6 +78,9 @@ No flag: it is static content. To hide a profile, remove its record from `lib/co
 - Legend and disputed history are labelled ("tradition holds", "sources differ").
 - Scams are described as patterns, never by naming anyone.
 - Coming-soon topics are plain text, never links.
+- Historical pages: only people who have died; every one has a certainty level, a reference page
+  and at least one source of its own; timeline events use years only.
+- Quotations only from public-domain texts (Tulsidas, Twain), kept short.
 
 ## Data stored (DPDP)
 
@@ -84,7 +95,9 @@ in English" note and are `noindex` (G-25); English is in the sitemap.
 ## How to test by hand
 
 - [ ] `/people` shows three groups of cards, the two tables and the glossary card; links work.
-- [ ] Each of the 10 profiles opens, shows At a glance, Meeting them respectfully, Corrections and privacy, FAQ.
+- [ ] Each community/role profile opens, shows At a glance, Meeting them respectfully, Corrections and privacy, FAQ.
+- [ ] Each historical page shows "How sure we are"; Bharadwaj also shows the scripture note.
+- [ ] The timeline on `/people` runs oldest first and its names link to their pages.
 - [ ] `/people/titles` opens; the tables scroll sideways on a phone.
 - [ ] At 320 px nothing scrolls sideways (long headings such as "Shankaracharyas" wrap).
 - [ ] Dark mode reads well.
@@ -93,16 +106,16 @@ in English" note and are `noindex` (G-25); English is in the sitemap.
 
 ## Known limits / open gaps
 
-- **G-29**: texts not yet checked by a knowledgeable editor; English only; only 10 profiles.
+- **G-29**: texts not yet checked by a knowledgeable editor; English only; Malaviya's 1924 satyagraha details not yet confirmed (the page says so).
 - **G-16**: unknown slugs (`/people/nope`) show the not-found page with `noindex` but HTTP 200.
 - **G-01**: illustrative AI photos only (hub, Kalpvasis, Prayagwals).
 
 ## Key files
 
-- Content: `lib/content/people.ts` (types, groups, rules), `people-orders.ts`, `people-sangam.ts`,
-  `people-mela-city.ts`, `people-hub.ts`, `people-titles.ts`, `person-guide.ts` (profile template)
+- Content: `lib/content/people.ts` (types, groups, certainty labels, rules), `people-orders.ts`, `people-sangam.ts`,
+  `people-mela-city.ts`, `people-pilgrims.ts`, `people-history.ts`, `people-hub.ts` (incl. timeline events), `people-titles.ts`, `person-guide.ts` (profile template)
 - Pages: `app/[lang]/people/page.tsx`, `app/[lang]/people/[slug]/page.tsx`, `app/[lang]/people/titles/page.tsx`
 - Registry/sitemap: `lib/content/guides.ts` (`peopleGuides`, `publicPages`)
 - Photos: `lib/content/photos.ts` (`/people`, `/people/kalpvasis`, `/people/prayagwals`)
 - Checks: `scripts/check-content.ts` ("people:" tests)
-- Structured data: hub `CollectionPage` + `ItemList`; profiles `Article` + `FAQPage` + breadcrumbs. No `Person` schema.
+- Structured data: hub `CollectionPage` + `ItemList`; profiles `Article` + `FAQPage` + breadcrumbs. `Person` schema (with `sameAs` to the figure's own reference page) only for historical figures of documented history; never for groups, living people or Bharadwaj (scripture).

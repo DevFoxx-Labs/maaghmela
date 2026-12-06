@@ -9,8 +9,8 @@ import { Icon } from "@/components/ui/icon";
 import { InlineText } from "@/components/ui/inline-text";
 import { getLocale } from "@/lib/i18n/server";
 import { guidePhotos } from "@/lib/content/photos";
-import { PEOPLE_GROUP_ORDER, PEOPLE_PATH, PEOPLE_TITLES_PATH, people, peopleGroups, peoplePath } from "@/lib/content/people";
-import { peopleComingSoon, peopleHubFactCheck, peopleIntro, recogniseRows, whoToAskRows } from "@/lib/content/people-hub";
+import { historicalPeople, PEOPLE_GROUP_ORDER, PEOPLE_PATH, PEOPLE_TITLES_PATH, people, peopleGroups, peoplePath } from "@/lib/content/people";
+import { peopleComingSoon, peopleHubFactCheck, peopleIntro, recogniseRows, timelineEvents, whoToAskRows } from "@/lib/content/people-hub";
 import { sections } from "@/lib/content/sections";
 import { absoluteUrl, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
@@ -24,6 +24,20 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const h2 = "font-serif text-[clamp(1.5rem,2.4vw,1.875rem)] leading-tight font-bold text-ink";
+
+type TimelineItem = { sortYear: number; when: string; text: string; href?: string; name?: string };
+
+/** Historical figures (from their pages) and other events, oldest first. */
+function timeline(): TimelineItem[] {
+  const figures: TimelineItem[] = historicalPeople().map((p) => ({
+    sortYear: p.history!.sortYear,
+    when: p.history!.when,
+    text: p.history!.connection,
+    href: peoplePath(p.slug),
+    name: p.name,
+  }));
+  return [...figures, ...timelineEvents].sort((a, b) => a.sortYear - b.sortYear);
+}
 
 export default function PeoplePage() {
   const crumbs = [
@@ -94,6 +108,7 @@ export default function PeoplePage() {
                         </span>
                         <span lang="hi" className="text-sm text-ink-subtle">
                           {p.nameHi}
+                          {p.history && <span lang="en"> · {p.history.when}</span>}
                         </span>
                         <span className="mt-2 text-sm text-ink-muted">{p.summary}</span>
                       </Link>
@@ -103,6 +118,34 @@ export default function PeoplePage() {
               </section>
             );
           })}
+
+          <section aria-labelledby="timeline" className="max-w-4xl">
+            <h2 id="timeline" className={h2}>
+              The Mela through time
+            </h2>
+            <p className="mt-2 mb-5 text-ink-muted">From the sages of Magh to the city of today. Early dates are tradition.</p>
+            <ol className="relative space-y-5 border-s-2 border-line ps-6">
+              {timeline().map((t) => (
+                <li key={`${t.sortYear}-${t.when}-${t.name ?? t.text.slice(0, 12)}`} className="relative">
+                  <span aria-hidden="true" className="absolute top-1.5 -start-[1.95rem] size-3 rounded-full border-2 border-paper bg-saffron-icon" />
+                  <p className="eyebrow text-saffron-text">{t.when}</p>
+                  <p className="mt-1 text-ink-muted">
+                    {t.href ? (
+                      <>
+                        <Link href={t.href} className="font-semibold text-ink underline underline-offset-4">
+                          {t.name}
+                        </Link>
+                        {": "}
+                        {t.text}
+                      </>
+                    ) : (
+                      t.text
+                    )}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </section>
 
           <section aria-labelledby="whos-who" className="max-w-4xl">
             <h2 id="whos-who" className={h2}>
@@ -152,7 +195,7 @@ export default function PeoplePage() {
 
           <section aria-labelledby="coming" className="max-w-4xl border-t border-line pt-8">
             <h2 id="coming" className="eyebrow text-saffron-text">
-              Coming to this section
+              Still to come
             </h2>
             <p className="mt-3 text-ink-muted">{peopleComingSoon.join(" · ")}</p>
             <p className="mt-4 text-sm text-ink-muted">

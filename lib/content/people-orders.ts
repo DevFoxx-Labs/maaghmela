@@ -495,6 +495,351 @@ export const sacredOrderPeople: PersonEntry[] = [
     ],
   },
 
+  // ── Kinnar Akhara ─────────────────────────────────────────────────────────
+  {
+    slug: "kinnar-akhara",
+    kind: "community",
+    group: "sacred-orders",
+    name: "Kinnar Akhara",
+    nameHi: "किन्नर अखाड़ा",
+    summary: "A religious order founded by the transgender (kinnar) community, which takes part in the Mela's processions and baths with Juna Akhara.",
+    lead: "The **Kinnar Akhara** (किन्नर अखाड़ा) is a Hindu religious order founded in **2015** by members of the **kinnar** (transgender, or hijra) community. It first set up its own camp at the **2016 Simhastha Kumbh in Ujjain**, and since the **2019 Kumbh at Prayagraj** it has taken part in the bathing processions together with **Juna Akhara**, the largest of the akharas. Its saints also camp and bathe at the Magh Mela: on Mauni Amavasya at the 2026 Mela, All India Radio reported that saints of the Kinnar Akhara bathed at the Sangam with those of other akharas.",
+    glance: {
+      alsoKnownAs: "Kinnar Akhada",
+      tradition: "Shaiva and Devi worship; associated with Juna Akhara. Not one of the 13 akharas on the Akhil Bharatiya Akhara Parishad's list",
+      whereAtMela: "Its own camp; the location changes each year, so ask at an information point",
+      whenPresent: "Varies by year; most visible at the Kumbh and on the main snan days",
+      recognise: "Saints in saffron or bright robes and rudraksha, a large camp where blessings are given, and the akhara's own flag",
+    },
+    sections: [
+      {
+        id: "who-are-kinnars",
+        heading: "Who the kinnars are",
+        blocks: [
+          {
+            type: "p",
+            text: "**Kinnar** is the respectful Hindi word for India's transgender and hijra communities. The word is old: in Sanskrit literature the kinnaras are celestial musicians, and Tulsidas, in the very verse that describes the Magh Mela, lists **kinnars** among the beings who come to bathe at the Triveni (see [Tulsidas](/people/tulsidas)).",
+          },
+          {
+            type: "p",
+            text: "Kinnar communities have lived in India for centuries, organised in households under a **guru**, with their own customs. They are traditionally invited to bless newborns and newly married couples, and many worship **Bahuchara Mata**, the goddess regarded as their patron, as well as Shiva in his half-male, half-female form, **Ardhanarishvara**.",
+          },
+          {
+            type: "p",
+            text: "In 2014 the Supreme Court of India recognised transgender people as a **third gender** with equal rights under the Constitution (the NALSA judgment), and in 2018 it struck down the part of Section 377 that criminalised same-sex relations. The Kinnar Akhara grew out of the same movement for dignity and acceptance.",
+          },
+        ],
+      },
+      {
+        id: "history",
+        heading: "History of the akhara",
+        blocks: [
+          {
+            type: "ol",
+            items: [
+              "**2015**: founded by a group of kinnar spiritual leaders and activists. Its head carries the title **Acharya Mahamandaleshwar**, as in the older akharas. (Some sources give 2018, the year it became widely known, and accounts of who founded it have been disputed.)",
+              "**2016, Ujjain**: it appears at the Simhastha Kumbh with a camp of its own, the first time the transgender community took part in a Kumbh as an organised order. The Akhara Parishad opposed its recognition.",
+              "**2019, Prayagraj**: it reaches an understanding with **Juna Akhara** and takes part in the Kumbh bathing processions alongside it. Its camp at the Kumbh became one of the most visited, with art, music, dance and theatre as well as worship.",
+              "**Since then**: it camps at the Kumbh and the Magh Mela, and its saints bathe at the Sangam on the main days.",
+            ],
+          },
+          {
+            type: "callout",
+            tone: "info",
+            text: "The Akhil Bharatiya Akhara Parishad's list remains **13 akharas**, and the Kinnar Akhara is not on it; it takes part through its association with Juna Akhara. Some writers call it a fourteenth akhara. We describe the order and don't name its present office-bearers, whose posts have at times been disputed. See [The Akharas](/discover/akharas#how-many).",
+          },
+        ],
+      },
+      {
+        id: "at-the-mela",
+        heading: "At the Mela",
+        blocks: [
+          {
+            type: "p",
+            text: "Many pilgrims visit the Kinnar Akhara's camp for **ashirvad** (blessings), which carry special meaning in popular belief: a kinnar's blessing is thought to be especially powerful. The camp also holds puja, satsang and bhandara, and at the Kumbh it has hosted exhibitions and performances by transgender artists.",
+          },
+          {
+            type: "p",
+            text: "For many kinnars, a place in the Mela's sacred processions means public acceptance after generations on the margins. For visitors, the camp is a chance to meet a community that is often seen only at a distance.",
+          },
+        ],
+      },
+    ],
+    etiquette: [
+      "**Address members as you would any saint**: Maharaj ji, Mata ji or Guru ji, or as they introduce themselves.",
+      "**Don't treat the camp as a spectacle.** Ask before you photograph or film, and accept a no.",
+      "**Avoid slurs and questions about anyone's body.** Use the word *kinnar* or *transgender*.",
+      "**Offer dakshina at the camp's counter** if you wish, not to people collecting on the paths.",
+    ],
+    faqs: [
+      {
+        q: "Is the Kinnar Akhara one of the 13 akharas?",
+        a: "No. The Akhil Bharatiya Akhara Parishad recognises 13 akharas. The Kinnar Akhara takes part in the Kumbh processions together with Juna Akhara, and some writers call it a fourteenth akhara.",
+      },
+      {
+        q: "When was the Kinnar Akhara founded?",
+        a: "In 2015, by members of the transgender community. It first camped at the 2016 Ujjain Kumbh and joined the bathing processions with Juna Akhara at the 2019 Kumbh in Prayagraj. Some sources give 2018.",
+      },
+      {
+        q: "Does the Kinnar Akhara come to the Magh Mela?",
+        a: "Yes. Its saints camp and bathe at the Sangam on the main days; All India Radio reported them bathing on Mauni Amavasya in 2026.",
+      },
+    ],
+    sources: [
+      { label: "Kinnar Akhara (Wikipedia)", href: "https://en.wikipedia.org/wiki/Kinnar_Akhara" },
+      { label: "Mauni Amavasya 2026: Kinnar Akhara at the Sangam (All India Radio News)", href: "https://www.newsonair.gov.in/devotees-take-holy-dip-in-the-rivers-on-mauni-amavasya-in-prayagraj/" },
+      { label: "Transgender spiritual order finds acceptance at the Kumbh (National Geographic)", href: "https://www.nationalgeographic.com/culture/article/transgender-spiritual-order-acceptance-kumbh-mela" },
+      { label: "India's Kumbh Mela features first transgender congregation (CBC News)", href: "https://www.cbc.ca/news/world/transgender-people-participate-in-kumbh-mela-1.5028423" },
+    ],
+    related: [
+      { label: "Juna Akhara", href: "/discover/akharas/juna-akhara", description: "The akhara the Kinnar Akhara bathes with" },
+      { label: "Naga Sadhus", href: "/people/naga-sadhus", description: "Ascetics of the akharas" },
+      { label: "Mauni Amavasya", href: "/snan-dates/mauni-amavasya", description: "The greatest bathing day of the Mela" },
+    ],
+  },
+
+  // ── Women ascetics ────────────────────────────────────────────────────────
+  {
+    slug: "women-ascetics",
+    kind: "community",
+    group: "sacred-orders",
+    name: "Women Ascetics",
+    nameHi: "साध्वी और संन्यासिनी",
+    summary: "Sadhvis and sanyasinis who have renounced the world, including the women's wing of Juna Akhara and women Mahamandaleshwars.",
+    lead: "**Women ascetics**, called **sadhvi** (साध्वी) or **sanyasini** (संन्यासिनी), have walked the path of renunciation in India for centuries, though they have often been less visible than men. At the Mela today they camp, teach, lead satsang and bathe at the Sangam like any saint. Several akharas initiate women, some have installed women as **Mahamandaleshwars**, and **Juna Akhara** has a women's wing of its own, long known as the **Mai Bada**.",
+    glance: {
+      alsoKnownAs: "Sadhvi, Sanyasini, Mata ji, Avadhutani (a woman Naga ascetic)",
+      tradition: "All traditions: Shaiva akharas (Juna most visibly), Vaishnava orders, ashrams and independent teachers",
+      whereAtMela: "Women's camps beside their akharas, and their own ashram camps across the sectors",
+      whenPresent: "Through the Mela",
+      recognise: "Saffron or white cloth, often a single unstitched garment; rudraksha or tulsi beads; some with matted hair or a shaven head",
+    },
+    sections: [
+      {
+        id: "paths",
+        heading: "Paths for women",
+        blocks: [
+          {
+            type: "ul",
+            items: [
+              "**Sanyasinis of the akharas**: women initiated into an akhara, from novice to senior saint. A woman initiated as a Naga is often called an **avadhutani**; she usually wears a single unstitched ochre cloth rather than going unclothed.",
+              "**Women Mahamandaleshwars**: senior women saints installed by an akhara as teachers, with disciples and ashrams of their own.",
+              "**Sadhvis of ashrams and sampradayas**: women renunciants in Vaishnava and other traditions, many of them teachers and kathavachaks.",
+              "**Widows and elderly women** who spend the Mela month in austerity are usually [Kalpvasis](/people/kalpvasis), not ascetics.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "mai-bada",
+        heading: "Juna Akhara's women's wing",
+        blocks: [
+          {
+            type: "p",
+            text: "In [Juna Akhara](/discover/akharas/juna-akhara), women ascetics were long grouped in the **Mai Bada** (\"mothers' enclosure\"), whose camp stands beside Juna's at the Kumbh. At the **2013 Kumbh in Prayagraj**, after the women asked for an identity of their own, Juna gave the Mai Bada the form of a Dashnami sanyasini akhara with its own officers; it is now known as the **Sanyasini Shri Panch Dashnam Juna Akhara**.",
+          },
+          {
+            type: "p",
+            text: "The number of women taking initiation has grown. At the **2025 Maha Kumbh**, more than 7,000 women were reported to have taken guru diksha across the major akharas, and Juna's women's wing reported **246** women initiated as Naga sanyasinis (210 at the 2019 Kumbh).",
+          },
+        ],
+      },
+      {
+        id: "debates",
+        heading: "Old rules and new voices",
+        blocks: [
+          {
+            type: "p",
+            text: "Women's place in the monastic orders is still debated. Some women saints have called for separate women's akharas and titles of their own, and some male saints have objected that this breaks tradition. Practice differs from order to order: ask in the camp rather than assume.",
+          },
+        ],
+      },
+    ],
+    etiquette: [
+      "**Address a woman ascetic as Mata ji or Sadhvi ji.**",
+      "**Men should keep a respectful distance** and not touch a sanyasini; bow with folded hands.",
+      "**Ask before you photograph**, and never photograph women bathing.",
+    ],
+    faqs: [
+      {
+        q: "Can women become Naga sadhus?",
+        a: "Yes. Several akharas give Naga initiation to women, who are often called avadhutani. At the 2025 Maha Kumbh, Juna Akhara's women's wing reported 246 women initiated as Naga sanyasinis.",
+      },
+      {
+        q: "What is the Mai Bada?",
+        a: "The women's wing of Juna Akhara, whose camp stands beside Juna's at the Kumbh. Since 2013 it has had the form of a sanyasini akhara of its own.",
+      },
+    ],
+    sources: [
+      { label: "More than 7,000 women take sanyas initiation at the Maha Kumbh (Deccan Herald)", href: "https://www.deccanherald.com/india/uttar-pradesh/more-than-7000-women-have-taken-sanyas-initiation-during-maha-kumbh-3397573" },
+      { label: "Women saints form their own grouping (Deccan Herald)", href: "https://www.deccanherald.com/content/385863/women-saints-form-their-own.html" },
+    ],
+    related: [
+      { label: "Juna Akhara", href: "/discover/akharas/juna-akhara", description: "The akhara with the largest women's wing" },
+      { label: "Naga Sadhus", href: "/people/naga-sadhus", description: "Who they are and how they are initiated" },
+      { label: "Titles and terms", href: "/people/titles", description: "Sadhvi, Mahamandaleshwar and more" },
+    ],
+  },
+
+  // ── Udasins ───────────────────────────────────────────────────────────────
+  {
+    slug: "udasins",
+    kind: "community",
+    group: "sacred-orders",
+    name: "Udasin Sadhus",
+    nameHi: "उदासीन साधु",
+    summary: "Ascetics of the order traced to Sri Chand, Guru Nanak's son, whose great akhara has its main seat in Prayagraj.",
+    lead: "**Udasin** (उदासीन) sadhus belong to an ascetic order traced to **Sri Chand** (1494–1629, by tradition), the elder son of **Guru Nanak**. The word means \"detached\", \"indifferent to the world\". Udasins stand between the Sikh and wider Hindu traditions: they honour the **Guru Granth Sahib** together with Hindu scriptures and deities. Prayagraj is their home ground: the **Bada Udasin Akhara** has its central seat in Kydganj, near the Mela.",
+    glance: {
+      alsoKnownAs: "Udasi",
+      tradition: "Udasin order of Sri Chand: Bada Udasin and Naya Udasin akharas",
+      whereAtMela: "Udasin camps in the Mela area; the Bada Udasin Akhara's seat is in Kydganj, Prayagraj",
+      whenPresent: "Through the Mela; in full strength at the Kumbh",
+      recognise: "Ochre or saffron cloth, ash, matted hair in some, and the image of Sri Chand (Chandra Dev) in the camp",
+    },
+    sections: [
+      {
+        id: "sri-chand",
+        heading: "Sri Chand and the Udasins",
+        blocks: [
+          {
+            type: "p",
+            text: "Sri Chand chose the life of an ascetic rather than succeeding his father as Guru. His followers, the Udasins, travelled widely and set up centres across north India and beyond, including at **Prayag** and Haridwar. Udasins revere Sri Chand as **Chandra Dev** or **Shri Chandracharya**, and worship him in a way close to Shaiva practice.",
+          },
+          {
+            type: "p",
+            text: "For long periods Udasin mahants also looked after Sikh shrines, until the Gurdwara reform movement of the 1920s. Today they are counted among the Hindu ascetic orders, with two of the 13 recognised akharas.",
+          },
+        ],
+      },
+      {
+        id: "akharas",
+        heading: "The two Udasin akharas",
+        blocks: [
+          {
+            type: "ul",
+            items: [
+              "**[Bada Udasin Akhara](/discover/akharas/bada-udasin-akhara)**: the older of the two, governed by a council of five (Shree Panch). Its central seat is in **Kydganj, Prayagraj**. Its founding is given as 1779 by some sources and 1825 by the akhara itself.",
+              "**[Naya Udasin Akhara](/discover/akharas/naya-udasin-akhara)**: formed in 1846 as a breakaway from the Bada Udasin.",
+            ],
+          },
+          {
+            type: "p",
+            text: "At the Kumbh the Udasin akharas bathe in the last group, before the [Nirmal Akhara](/discover/akharas/nirmal-akhara).",
+          },
+        ],
+      },
+    ],
+    etiquette: [
+      "**Cover your head** in a camp where the Guru Granth Sahib is kept, and take off your shoes.",
+      "**Don't touch the dhuni** or sit with your feet towards it.",
+      "**Ask before photographing.**",
+    ],
+    faqs: [
+      {
+        q: "Are Udasins Sikh or Hindu?",
+        a: "Both traditions meet in them. They follow Sri Chand, son of Guru Nanak, honour the Guru Granth Sahib, and also worship Hindu deities. They are counted among the Hindu ascetic orders.",
+      },
+      {
+        q: "Where is the Bada Udasin Akhara in Prayagraj?",
+        a: "Its central seat is in Kydganj (Krishna Nagar), Prayagraj, not far from the Mela area.",
+      },
+    ],
+    sources: [
+      { label: "Sri Chand (Wikipedia)", href: "https://en.wikipedia.org/wiki/Sri_Chand" },
+      { label: "Udasin Panchayati Bada Akhara (Wikipedia)", href: "https://en.wikipedia.org/wiki/Udasin_Panchayati_Bada_Akhara" },
+      { label: "Udasi (Wikipedia)", href: "https://en.wikipedia.org/wiki/Udasi" },
+    ],
+    related: [
+      { label: "Bada Udasin Akhara", href: "/discover/akharas/bada-udasin-akhara", description: "The akhara seated in Prayagraj" },
+      { label: "The Akharas", href: "/discover/akharas", description: "The 13 orders of ascetics" },
+      { label: "Titles and terms", href: "/people/titles", description: "Udasin, Bairagi, Sanyasi and more" },
+    ],
+  },
+
+  // ── Kathavachaks ──────────────────────────────────────────────────────────
+  {
+    slug: "kathavachaks",
+    kind: "role",
+    group: "sacred-orders",
+    name: "Kathavachaks",
+    nameHi: "कथावाचक",
+    summary: "Storytellers who recite and explain the Ramayana, the Bhagavata and other scriptures in the Mela's pandals, often for days at a stretch.",
+    lead: "A **kathavachak** (कथावाचक) is a storyteller of sacred texts: a teacher who recites the **Ramcharitmanas**, the **Bhagavata Purana**, the **Shiv Puran** or the **Devi Bhagavata** and explains them in everyday language, with song, humour and parables. At the Magh Mela, katha is what fills the afternoons: in hundreds of pandals, Kalpvasis and pilgrims sit on straw and rugs to listen, often to a single story told over seven or nine days.",
+    glance: {
+      alsoKnownAs: "Vyas, Katha vyas, Pravachankar, Maharaj ji",
+      tradition: "Every tradition; many belong to a Vaishnava sampradaya or a saint's lineage. Some are ascetics, many are householders",
+      whereAtMela: "Pandals in the saints' camps, the Acharya Bada, Khak Chowk and organisations' camps; times are posted at the camp gates",
+      whenPresent: "Through the Mela, mostly from late morning to evening",
+      recognise: "A raised seat (vyas peeth) with the text on a stand, a microphone, musicians beside, and an audience on the ground",
+    },
+    sections: [
+      {
+        id: "kinds-of-katha",
+        heading: "Kinds of katha",
+        blocks: [
+          {
+            type: "table",
+            caption: "Common kathas at the Mela",
+            head: ["Katha", "Text", "Usual length"],
+            rows: [
+              ["**Ram katha**", "Tulsidas's Ramcharitmanas", "Often nine days"],
+              ["**Bhagavat katha (Bhagavat saptah)**", "The Bhagavata Purana, the life of Krishna", "Seven days"],
+              ["**Shiv katha**", "The Shiv Puran", "Several days"],
+              ["**Devi katha**", "The Devi Bhagavata", "Nine days, often around Navratri"],
+              ["**Pravachan**", "A discourse on scripture or philosophy (Gita, Upanishads)", "An hour or two"],
+            ],
+          },
+          {
+            type: "p",
+            text: "A katha opens with the installation of the text and closes with a **purnahuti** (final offering) and often a bhandara. Kirtan and bhajan are woven through it. The tradition goes back to the reciters of the epics and Puranas, and in north India it was shaped above all by the [Ramcharitmanas of Tulsidas](/people/tulsidas).",
+          },
+        ],
+      },
+      {
+        id: "attending",
+        heading: "Attending a katha",
+        blocks: [
+          {
+            type: "checklist",
+            items: [
+              "Katha is free and open to all; just walk in.",
+              "Take off your shoes at the pandal's entrance.",
+              "Sit on the ground with the others; men and women often sit on separate sides.",
+              "Switch your phone to silent.",
+              "Come and go quietly from the back.",
+              "Offerings are voluntary; give only at the organisers' counter.",
+            ],
+          },
+        ],
+      },
+    ],
+    etiquette: [
+      "**Don't sit with your feet towards the vyas peeth** or the text.",
+      "**Don't film the katha** without asking the organisers; many stream it themselves.",
+      "**Don't talk during the recitation.**",
+    ],
+    faqs: [
+      {
+        q: "What is a katha at the Magh Mela?",
+        a: "A recitation and explanation of a sacred text, such as the Ramcharitmanas or the Bhagavata, usually spread over several days in a pandal. It is free and open to all.",
+      },
+      {
+        q: "How do I find a katha at the Mela?",
+        a: "Walk through the saints' camps; programmes are posted on banners at the gates. Ask at any camp for the day's timings.",
+      },
+    ],
+    sources: [
+      { label: "Katha (storytelling) (Wikipedia)", href: "https://en.wikipedia.org/wiki/Katha_(storytelling_format)" },
+      { label: "Bhagavata Purana (Wikipedia)", href: "https://en.wikipedia.org/wiki/Bhagavata_Purana" },
+    ],
+    related: [
+      { label: "Kalpvasis", href: "/people/kalpvasis", description: "Who fill the pandals every afternoon" },
+      { label: "Goswami Tulsidas", href: "/people/tulsidas", description: "The poet of the Ramcharitmanas" },
+      { label: "Acharya Bada", href: "/people/acharya-bada", description: "The camps of the Vaishnava acharyas" },
+    ],
+  },
+
   // ── Shankaracharyas ───────────────────────────────────────────────────────
   {
     slug: "shankaracharyas",

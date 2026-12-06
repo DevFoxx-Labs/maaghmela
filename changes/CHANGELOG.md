@@ -1,5 +1,55 @@
 # Change log
 
+## 2026-12-06 — People: the rest of the plan (15 more pages)
+
+**What:** owner request ("build all the remaining pages"). The People plan is now built: 34 profiles in five groups. [Feature doc](../docs/features/people.md).
+- **Saints and vow-keepers (+3):** Women Ascetics (Juna's Mai Bada / sanyasini akhara since 2013; 2025 initiation figures), Udasin Sadhus (Sri Chand; Bada Udasin's seat in Kydganj), Kathavachaks (kinds of katha, how to attend).
+- **Keepers of the Sangam (+3):** Ghat Barbers (mundan, veni daan), Sangam Traders (what's sold, buying fairly, scam patterns), Daraganj, Jhusi and Arail.
+- **Tent city (+3):** The Mela Administration (roles only, land-allotment order, 2026 planned figures), Tent and Bridge Builders (pipa pul, fire risk), Doctors and Volunteers (free care, 112/108, bhandaras, volunteering safely).
+- **New group "Pilgrims and visitors" (+2):** Pilgrims and Yatris, Travellers, Photographers and Researchers (photo ethics, drones, research consent).
+- **Through history (+4):** Yajnavalkya and Nishadraj Guh (scripture), Adi Shankaracharya (tradition: Kumarila at Prayag; "started the Kumbh" marked unproven), Swami Ramananda (tradition: born at Prayag).
+- **Hub:** new rows in "Who's who" and "Who to go to"; "Still to come" now lists only consented individual profiles and oral histories.
+- **Deliberately not built:** 20th-century saints such as Devraha Baba (no source found for a Prayag/Magh Mela link); individual profiles (consent process needed first).
+- **Sources:** each new page has its own; blocked ANI/Statesman links replaced with Indian Masterminds and The Sentinel (content checked). 2026 figures are labelled "as planned".
+- **No new packages, no new images.**
+
+**Threat model:** unchanged from the earlier People entries (static pages, no personal data). New points: the photo-ethics and research-consent advice (protects pilgrims' privacy); no officials named on the administration page; health and emergency numbers only 112/108, which are already in the helpline data.
+
+**Verified:**
+- `pnpm check:content` 20/20, `check:seo` 9/9, `check:legal` 11/11, `check:i18n` 12/12, `check:map` 8/8, `check:theme` 14/14; `tsc --noEmit` and `pnpm lint` clean; `pnpm build` OK (1,967 static pages).
+- `next start`: `/people` and all 15 new pages → 200; sitemap lists 36 People URLs.
+- Chrome (CDP device emulation): no sideways scroll at 320 and 390 px, light and dark, on the hub and the 15 new pages (64 runs).
+- **Not verified:** real phones, screen readers, fact accuracy by a knowledgeable reviewer (G-29).
+
+**Docs:** [people.md](../docs/features/people.md) updated in place; feature index; plan status; G-29 updated.
+
+## 2026-12-06 — People: Kinnar Akhara and 8 historical figures
+
+**What:** owner request ("next pages: Kinnar Akhara and the history ones"). [Feature doc](../docs/features/people.md).
+- **`/people/kinnar-akhara`**: who kinnars are, the order's history (2015 founding, 2016 Ujjain, 2019 with Juna at Prayagraj), at the Mela, etiquette. Not on the Parishad's list of 13, said plainly. No office-bearers named (founding disputed).
+- **"Through history" group, 8 pages:** Rishi Bharadwaj, Harshavardhana, Xuanzang, Chaitanya Mahaprabhu, Goswami Tulsidas, Akbar, Mark Twain, Madan Mohan Malaviya.
+  - Data model: `kind: "historical"`, group `history`, and a `history` block (lived, link to Prayag, known from, **certainty**, sort year, reference) instead of `glance`. The template shows "How sure we are", plus a note for scripture/tradition pages, and no etiquette list.
+  - Facts checked while writing: 1896 was a Magh Mela year (Prayag Kumbh years 1894 and 1906, Wikipedia), so Twain saw the Magh Mela; Twain quotes checked against the Project Gutenberg text; Chaitanya–Rupa Goswami at Prayag checked against Chaitanya Charitamrita Madhya 19; Birbal's c. 1575 Magh inscription on the Ashoka pillar.
+  - **Malaviya 1924:** only what sources confirm (Malaviya Mission chronology; the episode is in Nehru's Autobiography); the usual story about a bathing ban is marked "still being checked".
+- **Hub:** a fourth card group, year labels on history cards, and **"The Mela through time"** timeline (historical figures + six dated events, years only). Coming-soon list updated.
+- **Schema:** `Person` JSON-LD with `sameAs` for the 7 figures of documented history; none for Bharadwaj (scripture), groups or living people.
+- **Checks:** `check:content` now also requires: historical ⇔ group `history` ⇔ `history` block; communities need `glance`; certainty valid; reference https; no etiquette on historical pages; timeline events years only.
+- **No new packages, no new images.**
+
+**Threat model:** static pages, no input, no personal data. Main risks are reputational:
+- **Presenting legend as history**: certainty label and note on every historical page; enforced by `check:content` (prevent + enforce).
+- **Naming living people / disputed office-bearers** (Kinnar Akhara founding dispute): order described, no names (prevent); takedown/correction link on every page (recover).
+- **Copyright**: quotations only from public-domain texts (Tulsidas, Twain 1897), kept short (prevent).
+
+**Verified:**
+- `pnpm check:content` 20/20, `check:seo` 9/9, `check:legal` 11/11, `check:i18n` 12/12, `check:map` 8/8, `check:theme` 14/14; `tsc --noEmit` and `pnpm lint` clean; `pnpm build` OK (1,622 static pages).
+- `next start`: `/people` and all 9 new pages → 200, `/hi/people/tulsidas` → 200; sitemap lists 21 People URLs; `Person` schema on `/people/akbar` and `/people/mark-twain` (with the person's own Wikipedia `sameAs`), none on `/people/bharadwaj`.
+- Every source URL on the new pages answers 200 (one dead academic link replaced with CBC News).
+- Chrome (CDP device emulation): no sideways scroll at 320 and 390 px, light and dark, on the hub, the 9 new pages and `/ur/people` (44 runs). Timeline and a history page checked visually.
+- **Not verified:** real phones, screen readers, the Malaviya and Bharadwaj Ashram details (G-29).
+
+**Docs:** [people.md](../docs/features/people.md) updated in place; feature index; plan status; G-29 updated.
+
 ## 2026-12-06 — People section: hub, 10 profiles, glossary
 
 **What:** owner request ("build the People route end to end"), following [the plan](../docs/plan/people-section.md). [Feature doc](../docs/features/people.md).

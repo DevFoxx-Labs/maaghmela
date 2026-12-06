@@ -1,6 +1,6 @@
 # People section (`/people`): what it should contain
 
-**Status:** MVP built 2026-12-06 (hub, `/people/titles`, 10 profiles); see [docs/features/people.md](../features/people.md). The rest of §7 is still to do. Written 2026-12-06 after a review of the app and web research.
+**Status:** MVP built 2026-12-06 (hub, `/people/titles`, 10 profiles), then Kinnar Akhara, the historical figures, a hub timeline and every remaining community page the same day (34 profiles). Not built, on purpose: individual profiles and oral histories (need a consent process first), and 20th-century saints whose link to the Mela we could not source (e.g. Devraha Baba); see [docs/features/people.md](../features/people.md). The rest of §7 is still to do. Written 2026-12-06 after a review of the app and web research.
 **Goal:** the site is meant to be the *encyclopedia of the Magh Mela*. The People section answers
 **"Who are all these people at the Sangam, what do they do, how do I recognise them, and how do I
 treat them with respect?"**, plus the people who shaped the Mela through history.

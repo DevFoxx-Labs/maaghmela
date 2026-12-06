@@ -10,7 +10,7 @@ import { getSnanDays, snanFactCheck, sortSnanDays } from "../lib/content/snan.ts
 import { snanDayGuide } from "../lib/content/snan-day-guide.ts";
 import { akharaGuides, guideIndex, guides, peopleGuides, publicPaths } from "../lib/content/guides.ts";
 import { PEOPLE_PATH, PEOPLE_TITLES_PATH, people, peoplePath } from "../lib/content/people.ts";
-import { peopleComingSoon, peopleHubFactCheck, peopleIntro, recogniseRows, whoToAskRows } from "../lib/content/people-hub.ts";
+import { peopleComingSoon, peopleHubFactCheck, peopleIntro, recogniseRows, timelineEvents, whoToAskRows } from "../lib/content/people-hub.ts";
 import { akharaPath, akharas } from "../lib/content/akharas.ts";
 import { melaHelplines, nationalHelplines, telHref } from "../lib/content/help.ts";
 import type { Block, Guide } from "../lib/content/types.ts";
@@ -348,8 +348,19 @@ test("people: unique slugs, every page built, hub tables link only to real pages
     assert.match(p.slug, /^[a-z0-9-]+$/, p.slug);
     assert.ok(knownPaths.has(peoplePath(p.slug)), `${p.slug} page missing from publicPaths`);
     assert.ok(p.summary.length <= 150, `${p.slug}: summary ${p.summary.length} chars`);
-    for (const v of Object.values(p.glance)) assert.ok(v && v.trim().length > 0, `${p.slug}: empty glance field`);
-    assert.ok(p.etiquette.length >= 2, `${p.slug}: at least two etiquette points`);
+    const historical = p.kind === "historical";
+    assert.equal(historical, p.group === "history", `${p.slug}: kind "historical" goes with group "history" only`);
+    assert.equal(Boolean(p.history), historical, `${p.slug}: historical figures need \`history\`, others must not have it`);
+    assert.equal(Boolean(p.glance), !historical, `${p.slug}: communities and roles need \`glance\``);
+    for (const v of Object.values(p.glance ?? p.history ?? {})) assert.ok(String(v).trim().length > 0, `${p.slug}: empty glance field`);
+    if (p.history) {
+      assert.ok(["history", "tradition", "scripture"].includes(p.history.certainty), `${p.slug}: certainty`);
+      assert.match(p.history.reference, /^https:\/\//, `${p.slug}: reference must be https`);
+      assert.ok(Number.isInteger(p.history.sortYear), `${p.slug}: sortYear`);
+      assert.equal(p.etiquette.length, 0, `${p.slug}: no etiquette list on a historical page`);
+    } else {
+      assert.ok(p.etiquette.length >= 2, `${p.slug}: at least two etiquette points`);
+    }
     assert.ok(p.faqs.length >= 2, `${p.slug}: at least two FAQs`);
     assert.ok(p.sources.length >= 1, `${p.slug}: needs its own source`);
   }
@@ -362,6 +373,10 @@ test("people: unique slugs, every page built, hub tables link only to real pages
     }
   }
   for (const s of peopleHubFactCheck.sources) assert.match(s.href, /^https:\/\//);
+  for (const e of timelineEvents) {
+    assert.ok(Number.isInteger(e.sortYear) && e.when.length <= 12, `timeline: ${e.when}`);
+    assert.ok(!/(January|February|March|April|May|June|July|August|September|October|November|December)/.test(e.text + e.when), "timeline: years only");
+  }
   for (const c of peopleComingSoon) assert.ok(!/[\[\]/]/.test(c), "coming-soon items are plain text, never links");
 });
 

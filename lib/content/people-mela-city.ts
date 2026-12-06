@@ -176,4 +176,242 @@ export const melaCityPeople: PersonEntry[] = [
       { label: "Boatmen of the Sangam", href: "/people/boatmen", description: "Taking a boat safely to the Sangam" },
     ],
   },
+  // ── Mela administration ───────────────────────────────────────────────────
+  {
+    slug: "mela-administration",
+    kind: "role",
+    group: "mela-city",
+    name: "The Mela Administration",
+    nameHi: "मेला प्रशासन",
+    summary: "The officials and departments who plan the tent city every year: land, sectors, bridges, water, power, health and safety.",
+    lead: "Every year a temporary city is planned, built, run and taken down on the sands of the Sangam, and the **Mela administration** (मेला प्रशासन) is responsible for it. Under the Uttar Pradesh government, the **divisional commissioner** and **district administration** of Prayagraj oversee the Mela, with a **Mela Adhikari** (Mela officer) in day-to-day charge and a **Superintendent of Police (Magh Mela)** for security. For 2026 they planned a Mela of about **800 hectares in seven sectors**.",
+    glance: {
+      alsoKnownAs: "Mela Pradhikaran (Mela Authority), Mela Adhikari's office",
+      tradition: "The Uttar Pradesh government: divisional and district administration, police, and departments such as PWD, irrigation, health, power and sanitation",
+      whereAtMela: "The Mela administration's offices and control rooms in the Mela area; a sector office in each sector",
+      whenPresent: "Planning starts months before the Mela; offices run through it and until the area is cleared",
+      recognise: "Sector offices with signboards, officials' vehicles, and the information and help points across the sectors",
+    },
+    sections: [
+      {
+        id: "what-they-do",
+        heading: "What the administration does",
+        blocks: [
+          {
+            type: "ul",
+            items: [
+              "**Land**: marks out the sectors once the river recedes and allots plots, first to the [akharas](/discover/akharas), then to the [Dandi Bada](/people/dandi-sanyasis), [Acharya Bada](/people/acharya-bada), [Khak Chowk](/people/khak-chowk) and [Prayagwals](/people/prayagwals), then to other institutions.",
+              "**Roads and bridges**: steel-plate roads on the sand and **pontoon bridges** across the Ganga (see [Tent and Bridge Builders](/people/tent-and-bridge-builders)).",
+              "**Water, power and sanitation**: water lines and taps, electricity and street lights, toilets and waste collection (see [Sanitation Workers](/people/sanitation-workers)).",
+              "**River**: barricades and marked bathing areas at the ghats, and the flow of water at the Sangam, with the irrigation department.",
+              "**Health**: hospitals, health centres and ambulances (see [Doctors and Volunteers](/people/doctors-and-volunteers)).",
+              "**Security and crowds**: with the police, the routes, diversions and holding areas on snan days (see [Police and Rescue](/people/police-and-rescue)).",
+              "**Rules and fares**: boat fares, stall allotments, and the dates of the main bathing days, which it publishes.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "in-numbers",
+        heading: "The 2026 Mela in numbers (as planned)",
+        blocks: [
+          {
+            type: "table",
+            caption: "Magh Mela 2026 plan, as reported before the Mela",
+            head: ["Item", "Planned"],
+            rows: [
+              ["Area", "About 800 hectares"],
+              ["Sectors", "7"],
+              ["Pontoon bridges", "7"],
+              ["Parking areas", "42"],
+              ["Toilets", "About 25,000"],
+              ["Hospitals", "Two 20-bed hospitals, plus health centres and ambulances"],
+            ],
+          },
+          {
+            type: "p",
+            text: "These are the figures announced in the weeks before the 2026 Mela. Numbers change each year; for the coming Mela, follow the administration's own announcements.",
+          },
+        ],
+      },
+      {
+        id: "talking-to-them",
+        heading: "When you need the administration",
+        blocks: [
+          {
+            type: "p",
+            text: "For help on the ground, go to the nearest **sector office**, information point or police post. For emergencies, call **112**. The [Safety Desk](/help) lists the Mela's own help numbers once they are published. We are an independent guide, not the Mela administration.",
+          },
+        ],
+      },
+    ],
+    etiquette: [
+      "**Follow the administration's announcements** for bathing days, routes and boat rules; they change from year to year.",
+      "**Report problems at the sector office** rather than on social media alone.",
+    ],
+    faqs: [
+      {
+        q: "Who organises the Magh Mela?",
+        a: "The Uttar Pradesh government, through the divisional and district administration of Prayagraj, with a Mela Adhikari (Mela officer) in day-to-day charge and the police responsible for security.",
+      },
+      {
+        q: "How big is the Magh Mela?",
+        a: "For 2026 the administration planned about 800 hectares in seven sectors, with seven pontoon bridges. The size changes each year with the river and the expected crowds.",
+      },
+    ],
+    sources: [
+      { label: "Magh Mela 2026 preparations (Indian Masterminds)", href: "https://indianmasterminds.com/news/magh-mela-2026-preparations-yogi-adityanath-prayagraj-162497/" },
+      { label: "Magh Mela 2026 to host 12–15 crore pilgrims (The Tribune)", href: "https://www.tribuneindia.com/news/uttar-pradesh/magh-mela-2026-to-host-12-15-crore-pilgrims-says-up-cm-preparation-in-full-swing" },
+      { label: "Magh Mela land allotment (Amrit Vichar)", href: "https://www.amritvichar.com/article/562937/land-allotment-work-continues-for-magh-mela-in-prayagraj" },
+    ],
+    related: [
+      { label: "Police and Rescue", href: "/people/police-and-rescue", description: "Security, river safety and lost-and-found" },
+      { label: "Tent and Bridge Builders", href: "/people/tent-and-bridge-builders", description: "Who build the city on the sand" },
+      { label: "Safety Desk", href: "/help", description: "Emergency numbers and help" },
+    ],
+  },
+
+  // ── Builders ──────────────────────────────────────────────────────────────
+  {
+    slug: "tent-and-bridge-builders",
+    kind: "role",
+    group: "mela-city",
+    name: "Tent and Bridge Builders",
+    nameHi: "टेंट और पुल बनाने वाले",
+    summary: "The workers who raise a city of tents, steel-plate roads and pontoon bridges on the riverbed in a few weeks, and take it down again.",
+    lead: "When the monsoon floods recede in autumn, the sands of the Sangam are empty. Within weeks, thousands of **workers** turn them into a city: they level the sand, lay **steel-plate roads**, float **pontoon bridges** across the Ganga, run water and power lines, and raise tens of thousands of **tents**, pandals and camp gates. After the last snan day they take it all down again before the river rises.",
+    glance: {
+      tradition: "Public Works Department and other government crews, tent contractors, electricians, carpenters and labourers, many from other districts",
+      whereAtMela: "Everywhere; most visible before the Mela opens and after it ends",
+      whenPresent: "From late autumn, when the river recedes, until the area is cleared after the Mela",
+      recognise: "Crews laying steel plates, bamboo and cloth for tents, and floats being joined into bridges",
+    },
+    sections: [
+      {
+        id: "pontoon-bridges",
+        heading: "Pontoon bridges",
+        blocks: [
+          {
+            type: "p",
+            text: "A **pontoon bridge** (पीपा पुल, *pipa pul*) floats on rows of hollow steel drums, called pipas, joined by beams and topped with a deck. They link the Mela's sectors on both banks of the Ganga. The pipas are stored between Melas and floated into place each winter. For 2026 the administration planned **seven** pontoon bridges, and the Public Works Department about **160 km** of steel-plate roads.",
+          },
+          {
+            type: "callout",
+            tone: "warning",
+            text: "On snan days most pontoon bridges are made one-way and some are closed. Follow the police: a crowd stopping on a floating bridge is dangerous.",
+          },
+        ],
+      },
+      {
+        id: "tents-and-camps",
+        heading: "Tents and camps",
+        blocks: [
+          {
+            type: "p",
+            text: "Camps range from a Kalpvasi family's small tent with a straw floor to the vast pandals of the saints and the gated camps of institutions, with their decorated entrances. Tents are built from bamboo poles, cloth and canvas by tent contractors and their crews. In recent years a **tent city** of visitor cottages has also been set up, at Arail and elsewhere.",
+          },
+          {
+            type: "p",
+            text: "Fire is the great risk in a city of cloth in winter: cooking fires, heaters and electric wiring all cause fires. Follow the camp's fire rules, and never leave a heater or a lamp burning in an empty tent.",
+          },
+        ],
+      },
+    ],
+    etiquette: [
+      "**Keep out of work areas** and away from bridges under construction.",
+      "**Don't climb on bridge railings or floats.**",
+      "**Never tamper with wiring or water lines** in the camps; report faults at the sector office.",
+    ],
+    faqs: [
+      {
+        q: "How many pontoon bridges are there at the Magh Mela?",
+        a: "It varies by year. For 2026 the administration planned seven. On snan days most are one-way and some may be closed.",
+      },
+      {
+        q: "What is a pipa pul?",
+        a: "A pontoon bridge that floats on hollow steel drums (pipas). They are floated into place across the Ganga each year for the Mela.",
+      },
+    ],
+    sources: [
+      { label: "Magh Mela 2026: seven pontoon bridges, 160 km of steel-plate roads (Indian Masterminds)", href: "https://indianmasterminds.com/news/magh-mela-2026-preparations-yogi-adityanath-prayagraj-162497/" },
+      { label: "Pontoon bridge (Wikipedia)", href: "https://en.wikipedia.org/wiki/Pontoon_bridge" },
+    ],
+    related: [
+      { label: "The Mela Administration", href: "/people/mela-administration", description: "Who plans the city" },
+      { label: "Mela Atlas", href: "/map", description: "Bridges and sectors on the map" },
+      { label: "Mela Etiquette & Packing", href: "/guides/guidelines", description: "Crowd and fire safety" },
+    ],
+  },
+
+  // ── Doctors and volunteers ────────────────────────────────────────────────
+  {
+    slug: "doctors-and-volunteers",
+    kind: "role",
+    group: "mela-city",
+    name: "Doctors and Volunteers",
+    nameHi: "डॉक्टर और स्वयंसेवक",
+    summary: "The doctors, nurses, ambulance crews, volunteers and bhandara organisers who care for pilgrims through the cold weeks of the Mela.",
+    lead: "Behind the crowds is a network of care: **government hospitals and health centres** in the Mela area, **ambulances**, Ayurvedic and homeopathic clinics, the medical camps of religious and social organisations, and thousands of **volunteers** who guide pilgrims, help the lost and serve free meals at **bhandaras**. For 2026 the administration planned **two 20-bed hospitals, 12 health centres and 50 ambulances**.",
+    glance: {
+      alsoKnownAs: "Mela Hospital, Swasthya Kendra, sevak, swayamsevak",
+      tradition: "Government health services; organisations' medical camps; volunteers from colleges, religious and social groups",
+      whereAtMela: "Hospitals and health centres in the sectors; first-aid posts near the ghats; bhandaras in the camps",
+      whenPresent: "Through the Mela, with extra teams on snan days",
+      recognise: "Red or green medical-cross signs on tents, ambulances, volunteers in jackets or caps with their group's name",
+    },
+    sections: [
+      {
+        id: "health-care",
+        heading: "Health care at the Mela",
+        blocks: [
+          {
+            type: "ul",
+            items: [
+              "**Government hospitals and health centres**: treatment is free. For 2026 the plan was two 20-bed hospitals, 12 health centres, five Ayurvedic and five homeopathic hospitals.",
+              "**Ambulances**: call **112** or **108** in an emergency.",
+              "**Organisations' medical camps**: many religious and social groups run free clinics in their camps.",
+              "**Common problems**: cold and chest infections, high blood pressure, falls, and stomach upsets. Elderly [Kalpvasis](/people/kalpvasis) are most at risk.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "volunteers-and-bhandaras",
+        heading: "Volunteers and bhandaras",
+        blocks: [
+          {
+            type: "p",
+            text: "Volunteers (*sevaks*) from colleges, religious organisations and social groups help with directions, crowds, lost people and first aid. **Bhandaras**, free communal meals, are run by camps and organisations as seva, and by families as an offering. They are open to all.",
+          },
+          {
+            type: "callout",
+            tone: "info",
+            title: "Want to volunteer?",
+            text: "Volunteer through an established organisation or the administration's own programme, not with strangers. Never take charge of a lost child yourself: take the child to the nearest police post or lost-and-found centre.",
+          },
+        ],
+      },
+    ],
+    etiquette: [
+      "**Make way for ambulances** and stretchers, especially on bridges.",
+      "**At a bhandara, eat what you take**, and sit where the servers direct you.",
+      "**Thank volunteers**; most give their time unpaid.",
+    ],
+    faqs: [
+      {
+        q: "Is medical treatment free at the Magh Mela?",
+        a: "Yes, at the government hospitals and health centres in the Mela area. Many organisations also run free medical camps.",
+      },
+      {
+        q: "What number do I call for an ambulance?",
+        a: "112 (all emergencies) or 108 (ambulance). The Safety Desk lists the Mela's own numbers once published.",
+      },
+    ],
+    sources: [{ label: "Magh Mela 2026: hospitals, health centres and ambulances (Indian Masterminds)", href: "https://indianmasterminds.com/news/magh-mela-2026-preparations-yogi-adityanath-prayagraj-162497/" }],
+    related: [
+      { label: "Safety Desk", href: "/help", description: "Emergency numbers and lost-and-found" },
+      { label: "Kalpvasis", href: "/people/kalpvasis", description: "Caring for elderly pilgrims" },
+      { label: "Police and Rescue", href: "/people/police-and-rescue", description: "Safety on the river and in crowds" },
+    ],
+  },
 ];
