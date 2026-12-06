@@ -283,10 +283,15 @@ test("bottom tabs point only to built pages and highlight the right tab", () => 
   assert.ok(hrefs.length >= 4 && hrefs.length <= 5, "4–5 tabs");
   assert.ok(hrefs.includes("/help"), "Help must be one tap away");
   for (const h of hrefs) assert.ok(knownPaths.has(h), `tab ${h} is not a built page`);
-  const tabs = hrefs.map((href) => ({ href }));
+  assert.ok(hrefs.includes("/map"), "Map tab (owner decision 2026-12-06)");
+  const tabs = hrefs.map((href) => ({ href, also: href === "/map" ? ["/places"] : undefined }));
+  assert.match(src, /href: "\/map"[^}]*also: \["\/places"\]/, "Map tab also covers /places");
   assert.equal(activeTabHref(tabs, "/"), "/");
   assert.equal(activeTabHref(tabs, "/snan-dates/mauni-amavasya"), "/snan-dates");
-  assert.equal(activeTabHref(tabs, "/places/triveni-sangam"), "/places");
+  assert.equal(activeTabHref(tabs, "/map"), "/map");
+  assert.equal(activeTabHref(tabs, "/places"), "/map");
+  assert.equal(activeTabHref(tabs, "/places/triveni-sangam"), "/map");
+  assert.equal(activeTabHref(tabs, "/placesx"), null);
   assert.equal(activeTabHref(tabs, "/legal/privacy"), null);
   assert.equal(activeTabHref(tabs, "/helpers"), null, "prefix must end at a path boundary");
   assert.equal(activeTabHref(tabs, null), null);

@@ -35,6 +35,11 @@ export default function MapPage() {
           The Sangam, ghats, temples, railway and bus stations around the Mela. See where you are, save your camp, and
           find your way back to it, even when the crowd hides every landmark.
         </p>
+        <p className="mt-3 text-sm">
+          <Link href="/places" className="font-semibold text-saffron-text underline underline-offset-2">
+            Read about each place and find the ones near you
+          </Link>
+        </p>
       </header>
 
       <div className="mt-8">

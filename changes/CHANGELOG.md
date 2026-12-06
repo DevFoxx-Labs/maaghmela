@@ -1,5 +1,17 @@
 # Change log
 
+## 2026-12-06 — Bottom tab bar: Map replaces Places
+
+**What:** owner decision. The phone bottom bar is now Home · Snan dates · **Map** · Guides · Help.
+- The Map tab (`MapsLocation01Icon`) links to `/map` and is also highlighted on `/places` and every place page. Tabs got an optional `also` list for that, used by `activeTabHref` in `lib/nav.ts` (longest matching prefix wins, still on a path boundary).
+- `/map` now links to `/places` under its intro, so Places stays one tap from the map. It is also linked from the header, footer and every pin card.
+
+**Threat model:** navigation only, no data, no new inputs. Nothing to defend.
+
+**Files:** `components/site/bottom-tabs.tsx`, `components/site/bottom-tabs-view.tsx`, `lib/nav.ts`, `app/map/page.tsx`, `scripts/check-content.ts` (Map tab exists, covers `/places`, `/placesx` does not match).
+
+**Docs:** [visitor-guides.md](../docs/features/visitor-guides.md), [mela-map.md](../docs/features/mela-map.md), owner-todo item ticked with the owner's confirmation.
+
 ## 2026-12-06 — Mela map (`/map`): self-hosted OSM map, "where am I", My camp
 
 **What:**

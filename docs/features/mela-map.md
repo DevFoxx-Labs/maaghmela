@@ -12,6 +12,8 @@ _Last updated: 2026-12-06 · History: [changes/CHANGELOG.md](../../changes/CHANG
 
 The map uses **our own copy of OpenStreetMap data**, served from our website. No map company sees our visitors, no cookie is set, and no consent banner is needed.
 
+**How visitors reach it:** the **Map** tab in the phone bottom bar (it replaced Places on 2026-12-06 and is also highlighted on `/places` pages), "Mela map" in the header and footer, and the link on `/places`. The map page links back to `/places` under its intro.
+
 ## Who uses it
 
 - **Pilgrims and visitors** on phones (main case), before and during the Mela.

@@ -2,7 +2,14 @@ import Link from "next/link";
 import type { IconSvgElement } from "@hugeicons/react";
 import { Icon } from "@/components/ui/icon";
 
-export type Tab = { label: string; href: string; icon: IconSvgElement; emphasis?: boolean };
+export type Tab = {
+  label: string;
+  href: string;
+  icon: IconSvgElement;
+  emphasis?: boolean;
+  /** Other sections this tab is highlighted for. */
+  also?: readonly string[];
+};
 
 /** Presentational bottom bar (< 1024 px). Used by the static fallback and the live version. */
 export function BottomTabsView({ tabs, active }: { tabs: Tab[]; active: string | null }) {

@@ -25,7 +25,7 @@ Full details: [docs/features/mela-map.md](features/mela-map.md).
 
 - [ ] When the Mela administration publishes the **2027 layout map** (sectors, pontoon bridges, toilets, medical camps, police posts, Khoya-Paya kendra, parking), send me the link or PDF. I'll add those layers from it (G-22).
 - [ ] Ask someone in Prayagraj to check the 14 pins on the ground or against an official map, especially the four marked "our estimate" (Saraswati Ghat, Mankameshwar, Alopi Devi, Nagvasuki). Then tell me which to mark as checked (G-20).
-- [ ] Decide: should the phone bottom bar show **Map** instead of **Places**? During the Mela the map is probably the more useful tab; Places stays reachable from the map and the menu.
+- [x] Decide: should the phone bottom bar show **Map** instead of **Places**? _Owner said yes on 2026-12-06; done the same day._
 - [ ] Lawyer/translator review now also covers the new Privacy Notice row and Cookie Policy item for "My camp" (part of G-03).
 - [ ] Hosting: the map tiles add about 9 MB / ~700 files under `public/map-tiles/`. Make sure your host serves them with the `Cache-Control: immutable` header from `next.config.ts` (or via a CDN).
 

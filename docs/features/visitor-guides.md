@@ -30,7 +30,7 @@ They collect **no personal data**, set **no cookies** and make **no third-party 
 | Snan calendar file | `/snan-dates/calendar.ics` | Returns 404 until dates are confirmed |
 | `sitemap.xml`, `robots.txt` | | All built pages + legal pages with lastmod; `/api/` is disallowed; whole site blocked off production. See [seo-and-search-console.md](seo-and-search-console.md) |
 
-Links to these pages: the **mobile bottom tab bar** (Home · Snan dates · Places · Guides · Help, below 1024 px), the footer "Plan" column on every page, the header "Places" link, and the home page calendar card's "Key Bathing Dates".
+Links to these pages: the **mobile bottom tab bar** (Home · Snan dates · Map · Guides · Help, below 1024 px; the Map tab also covers the Places pages), the footer "Plan" column on every page, the header "Places" link, and the home page calendar card's "Key Bathing Dates".
 
 ## How a visitor uses it
 
@@ -78,7 +78,8 @@ On phones, "On this page" is collapsed so the first section (e.g. Call 112) stay
 3. A link under the intro opens the [Mela map](mela-map.md) with all places as pins.
 4. Each place page has About, Visiting during the Mela, FAQs, and **Directions in Google Maps**. That link searches by the place's *name*, never by our approximate coordinates.
 
-**Mobile bottom tab bar** (below 1024 px): Home · Snan dates · Places · Guides · Help.
+**Mobile bottom tab bar** (below 1024 px): Home · Snan dates · Map · Guides · Help.
+- **Map** replaced **Places** on 2026-12-06 (owner decision). The Map tab is highlighted on `/map` and on every `/places` page; Places stays reachable from the map page link, each pin card, the header and the footer.
 - **Help** is always one tap away and is shown in maroon.
 - The current section is highlighted after the page loads; the server-rendered version has no highlight, so nothing shifts.
 - The page has bottom padding so the bar never covers the footer.
