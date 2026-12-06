@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "check:legal": "node --test --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-legal.ts",
-    "check:content": "node --test --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-content.ts"
+    "check:content": "node --test --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-content.ts",
+    "check:seo": "node --test --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-seo.ts"
   },
   "dependencies": {
     "@hugeicons/core-free-icons": "^4.4.0",

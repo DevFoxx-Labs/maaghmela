@@ -55,8 +55,8 @@ export const privacyNotice: Notice = {
                 "12 months, or until you change them or clear your cookies.",
               ],
               [
-                "**Your location, only if you tap \"Share my location\"** on the Help page. Your browser asks your permission first.",
-                "To write a message with a map link on your own device, which you then send to whoever you choose. It is **never sent to us**.",
+                "**Your location, only if you tap \"Share my location\"** on the Help page **or \"Show places near me\"** on the Places page. Your browser asks your permission first.",
+                "To write a message with a map link on your own device, which you then send to whoever you choose, or to sort the list of places by distance on your device. It is **never sent to us**.",
                 "Not stored by us at all. It stays on your device and in the message you choose to send.",
               ],
               [
@@ -282,8 +282,8 @@ export const privacyNotice: Notice = {
                 "12 महीने, या जब तक आप उसे बदल न दें या कुकी साफ़ न कर दें।",
               ],
               [
-                "**आपकी लोकेशन, केवल तब जब आप सहायता पेज पर \"मेरी लोकेशन भेजें\" दबाएँ।** आपका ब्राउज़र पहले आपकी अनुमति माँगता है।",
-                "आपके अपने डिवाइस पर मानचित्र लिंक वाला एक संदेश बनाने के लिए, जिसे आप अपनी पसंद के व्यक्ति को भेजते हैं। यह **हमें कभी नहीं भेजी जाती**।",
+                "**आपकी लोकेशन, केवल तब जब आप सहायता पेज पर \"मेरी लोकेशन भेजें\" या स्थान पेज पर \"मेरे पास के स्थान दिखाएँ\" दबाएँ।** आपका ब्राउज़र पहले आपकी अनुमति माँगता है।",
+                "आपके अपने डिवाइस पर मानचित्र लिंक वाला एक संदेश बनाने के लिए, जिसे आप अपनी पसंद के व्यक्ति को भेजते हैं, या अपने डिवाइस पर स्थानों की सूची दूरी के क्रम में लगाने के लिए। यह **हमें कभी नहीं भेजी जाती**।",
                 "हम इसे बिल्कुल नहीं रखते। यह आपके डिवाइस पर और आपके भेजे संदेश में ही रहती है।",
               ],
               [

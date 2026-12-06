@@ -17,6 +17,12 @@ import { buildIcs, escapeIcsText, googleCalendarUrl, nextDay } from "../lib/cale
 import { daysBetween, istDate, nextEvent } from "../lib/countdown.ts";
 import { serializeJsonLd } from "../lib/seo.ts";
 import { locationMessage } from "../lib/location-message.ts";
+import { directionsUrl, placePath, places } from "../lib/content/places.ts";
+import { placeGuide } from "../lib/content/place-guide.ts";
+import { distanceKm, roughDistance, sortByDistance } from "../lib/geo.ts";
+import { formatIndianPhone, normaliseHours, normalisePhone, supportContact, whatsappUrl } from "../lib/support.ts";
+import { activeTabHref } from "../lib/nav.ts";
+import { readFileSync } from "node:fs";
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -26,8 +32,9 @@ const SLOTS: Record<string, string[]> = {
   "/help": ["helplines", "share-location"],
 };
 const SNAN_DAY_SLOTS = ["snan-date"];
+const PLACE_SLOTS = ["directions"];
 
-const allGuides: Guide[] = [...guides, ...getSnanDays().map(snanDayGuide)];
+const allGuides: Guide[] = [...guides, ...getSnanDays().map(snanDayGuide), ...places.map(placeGuide)];
 const legalPaths = ["/legal", "/hi/legal", ...notices.flatMap((n) => [`/legal/${n.slug}`, `/hi/legal/${n.slug}`])];
 const knownPaths = new Set([...publicPaths(), ...legalPaths]);
 
@@ -108,7 +115,11 @@ test("every internal link in guide content points to a page that exists", () => 
 test("every slot a page uses is provided by that page", () => {
   for (const g of allGuides) {
     const used = g.sections.flatMap((s) => s.blocks.flatMap((b) => (b.type === "slot" ? [b.name] : [])));
-    const provided = g.path.startsWith("/snan-dates/") ? SNAN_DAY_SLOTS : (SLOTS[g.path] ?? []);
+    const provided = g.path.startsWith("/snan-dates/")
+      ? SNAN_DAY_SLOTS
+      : g.path.startsWith("/places/")
+        ? PLACE_SLOTS
+        : (SLOTS[g.path] ?? []);
     for (const name of used) assert.ok(provided.includes(name), `${g.path}: slot "${name}" not provided`);
   }
 });
@@ -198,4 +209,69 @@ test("location message is built from validated coordinates only", () => {
   );
   assert.throws(() => locationMessage(Number.NaN, 0));
   assert.throws(() => locationMessage(91, 0));
+});
+
+// ── Places, near me, support contact, bottom tabs ───────────────────────────
+
+test("places: unique slugs, coordinates inside Prayagraj, directions by name only", () => {
+  const slugs = places.map((p) => p.slug);
+  assert.equal(new Set(slugs).size, slugs.length);
+  for (const p of places) {
+    assert.match(p.slug, /^[a-z0-9-]+$/);
+    assert.ok(p.coords.lat > 25.35 && p.coords.lat < 25.55, `${p.slug} lat outside Prayagraj`);
+    assert.ok(p.coords.lng > 81.75 && p.coords.lng < 82.0, `${p.slug} lng outside Prayagraj`);
+    const url = new URL(directionsUrl(p));
+    assert.equal(url.hostname, "www.google.com");
+    assert.equal(url.searchParams.get("destination"), p.mapsQuery);
+    assert.ok(!/\d+\.\d{3,}/.test(url.search), "directions must not use our approximate coordinates");
+    assert.ok(knownPaths.has(placePath(p.slug)));
+  }
+});
+
+test("near me: haversine distance, rough rounding, nearest first", () => {
+  const sangam = { lat: 25.4236, lng: 81.8862 };
+  const km = distanceKm(sangam, { lat: 25.4436, lng: 81.8862 }); // 0.02° north ≈ 2.22 km
+  assert.ok(km > 2.2 && km < 2.25, String(km));
+  assert.equal(distanceKm(sangam, sangam), 0);
+  assert.equal(roughDistance(0.4), "under 1 km");
+  assert.equal(roughDistance(2.22), "about 2 km");
+  assert.equal(roughDistance(2.3), "about 2.5 km");
+  assert.throws(() => roughDistance(Number.NaN));
+  const sorted = sortByDistance(places, sangam);
+  assert.equal(sorted[0].slug, "triveni-sangam");
+  for (let i = 1; i < sorted.length; i++) assert.ok(sorted[i].km >= sorted[i - 1].km);
+});
+
+test("support contact fails closed and only accepts real Indian numbers", () => {
+  assert.equal(supportContact({}), null);
+  assert.equal(supportContact({ SUPPORT_PHONE: "12345" }), null);
+  assert.equal(supportContact({ SUPPORT_PHONE: "+91 0123456789" }), null, "no leading 0 after +91");
+  assert.equal(normalisePhone("+91 98765-43210"), "+919876543210");
+  assert.equal(normalisePhone("javascript:alert(1)"), null);
+  assert.deepEqual(supportContact({ SUPPORT_WHATSAPP: "+919876543210", SUPPORT_HOURS: "Every day, 5 am – 10 pm" }), {
+    phone: null,
+    whatsapp: "+919876543210",
+    hours: "Every day, 5 am – 10 pm",
+  });
+  assert.equal(normaliseHours("<script>"), null);
+  assert.equal(normaliseHours("x".repeat(81)), null);
+  const wa = new URL(whatsappUrl("+919876543210"));
+  assert.equal(wa.hostname, "wa.me");
+  assert.equal(wa.pathname, "/919876543210");
+  assert.equal(formatIndianPhone("+919876543210"), "+91 98765 43210");
+});
+
+test("bottom tabs point only to built pages and highlight the right tab", () => {
+  const src = readFileSync(new URL("../components/site/bottom-tabs.tsx", import.meta.url), "utf8");
+  const hrefs = [...src.matchAll(/href: "([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(hrefs.length >= 4 && hrefs.length <= 5, "4–5 tabs");
+  assert.ok(hrefs.includes("/help"), "Help must be one tap away");
+  for (const h of hrefs) assert.ok(knownPaths.has(h), `tab ${h} is not a built page`);
+  const tabs = hrefs.map((href) => ({ href }));
+  assert.equal(activeTabHref(tabs, "/"), "/");
+  assert.equal(activeTabHref(tabs, "/snan-dates/mauni-amavasya"), "/snan-dates");
+  assert.equal(activeTabHref(tabs, "/places/triveni-sangam"), "/places");
+  assert.equal(activeTabHref(tabs, "/legal/privacy"), null);
+  assert.equal(activeTabHref(tabs, "/helpers"), null, "prefix must end at a path boundary");
+  assert.equal(activeTabHref(tabs, null), null);
 });

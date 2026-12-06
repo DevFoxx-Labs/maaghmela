@@ -5,7 +5,7 @@ import { GuideArticle } from "@/components/guide/guide-article";
 import { Icon } from "@/components/ui/icon";
 import { placeGuide } from "@/lib/content/place-guide";
 import { directionsUrl, getPlace, places } from "@/lib/content/places";
-import { absoluteUrl } from "@/lib/seo";
+import { absoluteUrl, guideMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return places.map((p) => ({ slug: p.slug }));
@@ -15,13 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/places/[slug]">):
   const { slug } = await params;
   const place = getPlace(slug);
   if (!place) return {};
-  const guide = placeGuide(place);
-  return {
-    title: guide.metaTitle,
-    description: guide.description,
-    alternates: { canonical: guide.path },
-    openGraph: { title: guide.metaTitle, description: guide.description, url: guide.path },
-  };
+  return guideMetadata(placeGuide(place));
 }
 
 export default async function PlacePage({ params }: PageProps<"/places/[slug]">) {

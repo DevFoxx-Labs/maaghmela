@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import { LegalIndex } from "@/components/legal/legal-index";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy & legal",
   description: "Privacy Notice, Terms of Service, Cookie Policy and how to contact our Grievance Officer.",
-  alternates: { languages: { en: "/legal", hi: "/hi/legal" } },
-};
+  path: "/legal",
+  lang: "en",
+  languages: { en: "/legal", hi: "/hi/legal" },
+});
 
 export default function LegalIndexPage() {
   return <LegalIndex lang="en" />;

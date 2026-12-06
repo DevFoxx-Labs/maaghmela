@@ -2,14 +2,32 @@
 
 Items only the owner can do. Never ticked off without the owner's confirmation.
 
+## 2026-12-06 — SEO & Search Console
+
+Full steps: [docs/features/seo-and-search-console.md](features/seo-and-search-console.md#search-console-setup-owner-once-the-domain-is-live).
+
+- [ ] Choose the final domain and **www or no-www**. Set production `SITE_URL=https://<that host>` and rebuild. Indexing stays **off** until `SITE_URL` is https.
+- [ ] Staging/preview server: set `SITE_NOINDEX=true`.
+- [ ] Redirect the other host (www ↔ apex) to the chosen one, either in the hosting/DNS dashboard or by setting `SITE_CANONICAL_REDIRECT=true`.
+- [ ] Google Search Console:
+  - add a **Domain property** and verify with the **DNS TXT record** (preferred; no code);
+  - or a URL-prefix property: put the token in `GOOGLE_SITE_VERIFICATION` and rebuild;
+  - turn on 2-step verification on that Google account and add a second owner so access isn't lost.
+- [ ] Search Console → Sitemaps → submit `sitemap.xml`. URL Inspection → "Request indexing" for `/`, `/snan-dates` and `/guides`.
+- [ ] Bing Webmaster Tools → "Import from Google Search Console" (or `BING_SITE_VERIFICATION`), then submit the sitemap.
+- [ ] Optional: set `SITE_ORG_NAME` (also needed for legal pages) and `SITE_SOCIAL_PROFILES` (your official Instagram/YouTube/X/Facebook URLs). This turns on the Organization schema used for Google's knowledge panel.
+- [ ] After 1 week: check the Pages, Enhancements (Breadcrumbs, FAQ, Events), Core Web Vitals and HTTPS reports, and send me any errors.
+- [ ] Decide on the home-page H1. It reads "Discover Magh Mela". **"Discover Magh Mela, Prayagraj"** or **"Magh Mela 2027 at Prayagraj"** would match searches better. It's design copy, so I haven't changed it.
+
 ## 2026-12-06 — Phase 1 visitor guides (snan dates, Kalpvas, how to reach, help)
 
 - [ ] **Most urgent (G-17):** send the official Magh Mela 2027 notice (link or PDF). It should give the start/end dates, the six snan dates, and the Mela helplines: police control room, lost & found (Khoya-Paya) centre, central hospital. They go into `lib/content/edition.ts` and `lib/content/help.ts`, then rebuild. The pages target "snan dates" searches, so the sooner the dates are in, the better they rank before 15 Jan. _Note: maghmela.com lists dates, but it is a private company, so we must not copy them; see `docs/research/maghmela-com-analysis.md`._
 - [ ] Check the guide facts (G-18): station names/codes, airports, bus stations (Civil Lines, Zero Road), and the national helplines (112, 108, 102, 101, 1090, 181, 1098, 14567, 139, 1930). Then tell me which pages to mark "Checked on …".
 - [ ] Ask someone who knows the tradition (e.g. a teerth purohit) to read the Kalpvas page and the six snan-day pages.
-- [ ] Set `SITE_URL` in production. Until then `sitemap.xml`, `robots.txt` and the canonical links point to `http://localhost:3000`.
-- [ ] After launch: submit `https://<your-domain>/sitemap.xml` in Google Search Console and Bing Webmaster Tools.
-- [ ] Decide on a support phone/WhatsApp number and its hours, for a "Call / WhatsApp us" button (not built: no number yet). Weekend and early-morning cover matters, because 3 of 6 snan days fall on weekends.
+- [ ] Set `SITE_URL` in production. Until then `sitemap.xml`, `robots.txt` and the canonical links point to `http://localhost:3000`. _2026-12-06: now also the indexing switch; see "SEO & Search Console" above._
+- [ ] After launch: submit `https://<your-domain>/sitemap.xml` in Google Search Console and Bing Webmaster Tools. _Detailed in "SEO & Search Console" above._
+- [ ] Support phone/WhatsApp: the button is **built and hidden**. To switch it on, set `SUPPORT_PHONE`, `SUPPORT_WHATSAPP` (+91 and 10 digits) and `SUPPORT_HOURS` in production, then rebuild. Weekend and early-morning cover matters, because 3 of 6 snan days fall on weekends. Keep the WhatsApp Business account protected with two-step verification.
+- [ ] Check the 8 place pages and their map positions (G-20). Ideally someone walks or checks them on an official map. Then tell me which to mark as checked.
 - [ ] Decide: should guide pages also be in Hindi now (G-19)? This doubles the text work but serves the main audience.
 
 ## 2026-12-06 — Home page

@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { canonicalRedirectHost } from "./lib/seo-env";
 
 /** Baseline security headers. A nonce-based CSP is still open (docs/known-gaps.md G-07). */
 const securityHeaders = [
@@ -22,7 +23,25 @@ const nextConfig: NextConfig = {
     deviceSizes: [640, 828, 1080, 1280, 1920],
   },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // JSON API is for the apps, not search results.
+      { source: "/api/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+    ];
+  },
+  async redirects() {
+    // One canonical host for Search Console (www ↔ apex, platform domains). Opt-in via
+    // SITE_CANONICAL_REDIRECT=true; the destination is fixed, so this is no open redirect.
+    const host = canonicalRedirectHost();
+    if (!host) return [];
+    return [
+      {
+        source: "/:path*",
+        missing: [{ type: "host", value: host.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") }],
+        destination: `https://${host}/:path*`,
+        permanent: true,
+      },
+    ];
   },
   turbopack: {
     rules: {

@@ -1,5 +1,64 @@
 # Change log
 
+## 2026-12-06 — SEO and Search Console readiness
+
+**Why:** make the site ready to verify in Google Search Console and Bing on launch day, and fix SEO bugs that would have cost rankings and link previews.
+
+**Bugs fixed:**
+- Guide, place and snan pages had **no `og:image`**. Next merges metadata shallowly, so a page-level `openGraph` dropped the inherited share image, site name and locale.
+- Legal pages had **no canonical**, and their hreflang had no `x-default`.
+- The home page had **no canonical** and a weak title ("Discover Magh Mela — Prayagraj"). It is now "Magh Mela 2027 Prayagraj: Snan Dates, Places & Visitor Guide".
+- Local, staging and preview builds were **indexable**: robots.txt allowed everything on `http://localhost:3000`.
+
+**What:**
+- `lib/seo.ts`:
+  - `pageMetadata()` / `guideMetadata()`: canonical, hreflang with x-default, full Open Graph/Twitter with the 1200×630 image, `article` type and `modifiedTime` for guides. Every `page.tsx` now uses them.
+  - `robotsMetadata()`: `max-image-preview:large` for Discover.
+  - `verificationMetadata()`: Google + Bing tokens from env, allow-listed.
+  - JSON-LD for `WebSite`, `Organization` (only once `SITE_ORG_NAME` is set) and `Article` on every guide page.
+- `lib/seo-env.ts`: `isIndexable()` fails closed (needs an https `SITE_URL`; off with `SITE_NOINDEX=true` or on a Vercel preview). Also `canonicalRedirectHost()`.
+- `app/robots.ts`: `Disallow: /` when not indexable.
+- `app/not-found.tsx`: one clear `noindex`.
+- `lib/sitemap.ts`: real `lastmod` from guide `updated` / notice `lastUpdated`, hreflang alternates for the EN/HI legal pairs. `publicPages()` was added to `lib/content/guides.ts`.
+- `lib/snan-calendar.ts`: `melaEventJsonLd()` for the whole Mela, emitted only when official start/end dates exist (home + `/snan-dates`).
+- `next.config.ts`:
+  - `X-Robots-Tag: noindex` on `/api/*`;
+  - opt-in 308 canonical-host redirect (`SITE_CANONICAL_REDIRECT=true`).
+- `.env.example`: `SITE_NOINDEX`, `SITE_CANONICAL_REDIRECT`, `GOOGLE_SITE_VERIFICATION`, `BING_SITE_VERIFICATION`, `SITE_SOCIAL_PROFILES`.
+- `scripts/check-seo.ts` (`pnpm check:seo`, 8 tests): indexing switch, redirect switch, token allow-list (rejects markup), metadata shape, every page uses the helper, no root canonical, unique titles/descriptions, and sitemap only real pages with absolute URLs and hreflang. It also checks structured data never uses placeholders.
+
+**Threat model (short):**
+- Assets: search reputation, the canonical host.
+- Abuse cases and the layer that stops each:
+  - Env token used to inject markup into `<head>` → regex allow-list (prevent, tested).
+  - Staging copy indexed and outranking live → fail-closed `isIndexable` (prevent, tested).
+  - Host redirect abused as an open redirect → fixed destination, anchored host match (prevent).
+  - `sameAs` with a `javascript:` URL → https-only filter (prevent).
+  - JSON-LD breaking out of `<script>` → `serializeJsonLd` escaping (prevent, tested).
+
+**Verified:**
+- `pnpm check:seo` 8/8, `check:content` 15/15, `check:legal` 11/11.
+- `npx tsc --noEmit` pass; `pnpm lint` pass; `pnpm audit --prod`: no known vulnerabilities.
+- Production build with `SITE_URL=https://example.org` + test tokens, checked with `curl`:
+  - robots.txt allows crawling and has the Sitemap line; the sitemap has 32 https URLs with lastmod and hreflang.
+  - Each of 11 pages has exactly one canonical, `og:image`, `og:site_name`, twitter image and both verification tags.
+  - `/hi/legal/privacy` has `hi_IN` and en/hi/x-default.
+  - Home has `WebSite` JSON-LD; guide pages have `Article`; the place page has `TouristAttraction`.
+  - The 404 returns HTTP 404 with only `noindex`; `/api/legal` sends `X-Robots-Tag`.
+- Default build (no env): robots.txt `Disallow: /` and `noindex, nofollow`.
+
+**Not verified:**
+- Google Rich Results Test and real Search Console (no public domain yet).
+- The canonical-host redirect at runtime (flag off in the test build).
+- Lighthouse SEO score (G-09).
+
+**Docs:** [docs/features/seo-and-search-console.md](../docs/features/seo-and-search-console.md); gap G-21 added; owner-todo "2026-12-06 — SEO & Search Console".
+
+## 2026-12-06 — Solution plan from the problem research
+
+- Added `docs/plan/solution-plan.md`: turns `docs/mela-problems.md` (problem IDs A01–Q12) into 12 systems on one shared knowledge model, an offline-first architecture, phases 0–4 tied to Magh Mela 2027 and 2028, a research plan (problem database, scoring, field work during the Mela), DPDP and threat-model notes per phase, a list of things we won't build, metrics, and the decisions the owner needs to make.
+- Documentation only. No code, data, tracker or processor changed.
+
 ## 2026-12-06 — Phase 1 visitor guides: snan dates, Kalpvas, how to reach, help, dos & don'ts
 
 **Why:** the first phase of the plan in `docs/research/maghmela-com-analysis.md` (also `.docx`): static, no-personal-data pages that can rank for "snan dates", "how to reach" and "Kalpvas" before 15 Jan.

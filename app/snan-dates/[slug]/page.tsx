@@ -4,6 +4,7 @@ import { GuideArticle } from "@/components/guide/guide-article";
 import { snanDayGuide } from "@/lib/content/snan-day-guide";
 import { getSnanDay, getSnanDays } from "@/lib/content/snan";
 import { snanEventJsonLd } from "@/lib/snan-calendar";
+import { guideMetadata } from "@/lib/seo";
 import { SnanDateCard } from "@/components/snan/snan-date-card";
 
 export function generateStaticParams() {
@@ -14,13 +15,7 @@ export async function generateMetadata({ params }: PageProps<"/snan-dates/[slug]
   const { slug } = await params;
   const day = getSnanDay(slug);
   if (!day) return {};
-  const guide = snanDayGuide(day);
-  return {
-    title: guide.metaTitle,
-    description: guide.description,
-    alternates: { canonical: guide.path },
-    openGraph: { title: guide.metaTitle, description: guide.description, url: guide.path },
-  };
+  return guideMetadata(snanDayGuide(day));
 }
 
 export default async function SnanDayPage({ params }: PageProps<"/snan-dates/[slug]">) {

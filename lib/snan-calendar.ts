@@ -17,6 +17,39 @@ export function snanCalendarEvent(day: Pick<SnanDay, "slug" | "name" | "summary"
   };
 }
 
+/**
+ * The Mela itself as a schema.org Event (Google event results for "magh mela 2027").
+ * Null until both official start and end dates are recorded in `edition.ts` — never guessed.
+ */
+export function melaEventJsonLd() {
+  const { year, startDate, endDate, sourceUrl } = melaEdition;
+  if (!startDate || !endDate) return null;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: `Magh Mela ${year}`,
+    alternateName: `माघ मेला ${year}`,
+    description: `The annual Magh Mela at Triveni Sangam, Prayagraj: a month of holy dips, Kalpvas and the main snan days.`,
+    startDate,
+    endDate,
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    isAccessibleForFree: true,
+    url: absoluteUrl("/snan-dates"),
+    ...(sourceUrl ? { sameAs: sourceUrl } : {}),
+    location: {
+      "@type": "Place",
+      name: "Triveni Sangam",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Prayagraj",
+        addressRegion: "Uttar Pradesh",
+        addressCountry: "IN",
+      },
+    },
+  };
+}
+
 export function snanEventJsonLd(day: Pick<SnanDay, "name" | "summary" | "path"> & { date: string }) {
   return {
     "@context": "https://schema.org",

@@ -29,7 +29,7 @@ export function CookieBanner() {
       aria-modal="false"
       aria-labelledby="cookie-banner-title"
       aria-describedby="cookie-banner-body"
-      className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-3xl rounded-xl border border-line bg-paper-raised p-5 text-ink shadow-[0_20px_50px_-20px_rgb(43_26_18/0.5)] sm:inset-x-6 sm:bottom-6"
+      className="fixed inset-x-3 bottom-[calc(4.25rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-3xl lg:bottom-6 rounded-xl border border-line bg-paper-raised p-5 text-ink shadow-[0_20px_50px_-20px_rgb(43_26_18/0.5)] sm:inset-x-6"
     >
       <button
         type="button"

@@ -8,6 +8,8 @@ import { helpGuide } from "./help.ts";
 import { kalpvasGuide } from "./kalpvas.ts";
 import { getSnanDays, snanDatesGuide } from "./snan.ts";
 import { placePath, places } from "./places.ts";
+import { placeGuide } from "./place-guide.ts";
+import { snanDayGuide } from "./snan-day-guide.ts";
 import type { Guide } from "./types.ts";
 
 export const guides: Guide[] = [snanDatesGuide, kalpvasGuide, gettingThereGuide, guidelinesGuide, helpGuide];
@@ -24,14 +26,30 @@ export const guideIndex: { title: string; body: string; href: string; available:
   { title: "Facilities & services", body: "Toilets, medical camps, water and help desks", href: "/guides/facilities", available: false },
 ];
 
+export type PublicPage = {
+  path: string;
+  /** When the page text last changed (ISO). Omitted when unknown — the sitemap never invents a lastmod. */
+  updated?: string;
+};
+
+const latest = (dates: string[]) => dates.reduce<string | undefined>((a, d) => (!a || d > a ? d : a), undefined);
+
+/** Every public content page with its last-edited date (sitemap source). */
+export function publicPages(): PublicPage[] {
+  const guidePages = guides.map((g) => ({ path: g.path, updated: g.updated }));
+  const snanPages = getSnanDays().map((d) => ({ path: d.path, updated: snanDayGuide(d).updated }));
+  const placePages = places.map((p) => ({ path: placePath(p.slug), updated: placeGuide(p).updated }));
+  return [
+    { path: "/" },
+    { path: "/guides", updated: latest(guidePages.map((g) => g.updated)) },
+    ...guidePages,
+    ...snanPages,
+    { path: "/places", updated: latest(placePages.map((p) => p.updated)) },
+    ...placePages,
+  ];
+}
+
 /** Every public path served by a page in this app (used by the sitemap and the dead-link check). */
 export function publicPaths(): string[] {
-  return [
-    "/",
-    "/guides",
-    ...guides.map((g) => g.path),
-    ...getSnanDays().map((d) => d.path),
-    "/places",
-    ...places.map((p) => placePath(p.slug)),
-  ];
+  return publicPages().map((p) => p.path);
 }

@@ -8,14 +8,13 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { Icon } from "@/components/ui/icon";
 import { InlineText } from "@/components/ui/inline-text";
 import { placeKinds, placePath, places, placesFactCheck, placesIntro, type PlaceKind } from "@/lib/content/places";
-import { breadcrumbJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: placesIntro.metaTitle,
   description: placesIntro.description,
-  alternates: { canonical: "/places" },
-  openGraph: { title: placesIntro.metaTitle, description: placesIntro.description, url: "/places" },
-};
+  path: "/places",
+});
 
 const order: PlaceKind[] = ["sangam", "ghat", "temple"];
 
@@ -76,7 +75,7 @@ export default function PlacesPage() {
             );
           })}
         </div>
-        <aside className="lg:sticky lg:top-24 lg:self-start">
+        <aside className="order-first lg:sticky lg:top-24 lg:order-none lg:self-start">
           <PlacesNearMe
             places={places.map((p) => ({
               slug: p.slug,

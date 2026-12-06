@@ -7,16 +7,16 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { Icon } from "@/components/ui/icon";
 import { guideIndex } from "@/lib/content/guides";
 import { melaEdition } from "@/lib/content/edition";
-import { breadcrumbJsonLd } from "@/lib/seo";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
 const title = "Visitor guides";
 const description = `Practical guides for Magh Mela ${melaEdition.year} in Prayagraj: snan dates, how to reach, Kalpvas, safety, packing list and emergency help.`;
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: `Magh Mela ${melaEdition.year} Visitor Guides`,
   description,
-  alternates: { canonical: "/guides" },
-};
+  path: "/guides",
+});
 
 export default function GuidesPage() {
   const crumbs = [

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { guideMetadata } from "@/lib/seo";
 import { GuideArticle } from "@/components/guide/guide-article";
 import { helpGuide } from "@/lib/content/help";
 import { HelplineList } from "@/components/help/helpline-list";
@@ -7,12 +8,7 @@ import { SupportContact } from "@/components/site/support-contact";
 
 const guide = helpGuide;
 
-export const metadata: Metadata = {
-  title: guide.metaTitle,
-  description: guide.description,
-  alternates: { canonical: guide.path },
-  openGraph: { title: guide.metaTitle, description: guide.description, url: guide.path },
-};
+export const metadata: Metadata = guideMetadata(guide);
 
 export default function HelpPage() {
   const slots = {

@@ -10,7 +10,7 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { Icon } from "@/components/ui/icon";
 import { InlineText } from "@/components/ui/inline-text";
 import { JsonLd } from "./json-ld";
-import { breadcrumbJsonLd, faqJsonLd, type Crumb } from "@/lib/seo";
+import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, type Crumb } from "@/lib/seo";
 import type { Block, FactCheck, Guide } from "@/lib/content/types";
 
 const dateFormat = new Intl.DateTimeFormat("en-IN", {
@@ -28,7 +28,7 @@ type GuideArticleProps = {
   guide: Guide;
   /** Components for `{ type: "slot" }` blocks, keyed by slot name. */
   slots?: Record<string, React.ReactNode>;
-  /** Extra JSON-LD objects (e.g. Event). Breadcrumb and FAQ schema are added automatically. */
+  /** Extra JSON-LD objects (e.g. Event). Breadcrumb, Article and FAQ schema are added automatically. */
   structuredData?: unknown[];
 };
 
@@ -47,6 +47,7 @@ export function GuideArticle({ guide, slots = {}, structuredData = [] }: GuideAr
   return (
     <div className="container-mela py-8 md:py-12">
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
+      <JsonLd data={articleJsonLd(guide)} />
       {guide.faqs.length > 0 && <JsonLd data={faqJsonLd(guide.faqs)} />}
       {structuredData.map((d, i) => (
         <JsonLd key={i} data={d} />

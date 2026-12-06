@@ -16,6 +16,13 @@ export const siteConfig = {
   /** Brand colours from the logo (docs/brand/BRAND.md). */
   brandColors: { forest: "#093923", saffron: "#F78D15" },
   organisationName: process.env.SITE_ORG_NAME || placeholder("Organisation name"),
+  /** True once SITE_ORG_NAME is set; structured data never publishes the placeholder. */
+  organisationConfigured: Boolean(process.env.SITE_ORG_NAME),
+  /** Official social profiles (comma-separated https URLs) for schema.org `sameAs`. */
+  socialProfiles: (process.env.SITE_SOCIAL_PROFILES ?? "")
+    .split(",")
+    .map((u) => u.trim())
+    .filter((u) => /^https:\/\/[^\s"'<>]+$/.test(u)),
   /** Set to true only when the owner confirms this is an official Mela site. */
   isOfficial: process.env.SITE_IS_OFFICIAL === "true",
   copyrightYear: 2026,
