@@ -24,118 +24,118 @@ Updated 2026-12-06. Research sources at the end.
 | Planned pages | Stays, Essentials, Living Rituals (6), People (6), Chronicles (2) | 16 | Pages not built yet |
 | **Total** | | **≈ 52** | |
 
-**After generating:** put landing images in `assets/placeholder/` with the exact file name (the imports keep
+**After generating:** put the PNG in `assets/images/`, run `python -I scripts/images/archive-originals.py ../maaghmela-originals-png` (makes a WebP original, moves the PNG out of the repo), add it to `MAP` in `scripts/images/optimise-photos.py` and run `python -I scripts/images/optimise-photos.py` (the imports keep
 working), check text contrast on the brightest hero slide, and update the `alt` text in `lib/content/home.ts`
 if the picture differs from it.
 
 ## 2. Landing page
 #### L01 · Hero slide 1 — desktop
-File: `assets/placeholder/hero-sangam.png` · This is the LCP image, generate at full size.
+File: original in `assets/images/`, mapped in `scripts/images/optimise-photos.py` · This is the LCP image, generate at full size.
 
 ```text
 Wide sunrise view across the Triveni Sangam at Prayagraj. In the left third, an elderly sadhu in a saffron woollen shawl, seen in three-quarter view from behind, stands on the sand looking out over the confluence. Wooden rowing boats with small saffron flags float on calm water, a flock of white gulls wheels low over the river, distant pilgrims bathe at the water's edge, light winter mist, low sun just above the horizon, long warm reflections. Keep the main subject inside the central horizontal band so a very wide 16:5 crop still works, and keep the lower third calm and slightly darker for a headline. Style: photorealistic documentary travel photograph of the Magh Mela at Prayagraj, India, in the January winter. Full-frame camera, 35mm lens, natural light, warm golden-hour colour grade with saffron, marigold, sand-beige and deep maroon tones, soft winter haze, subtle film grain, true-to-life skin and fabric texture, candid and unstaged, editorial magazine quality. Avoid: any text, letters or numbers, signs with writing, flags with writing, watermarks, logos, brand names, the Red Cross symbol, cartoon or illustration look, CGI or 3D-render look, oversaturated colours, HDR halos, plastic skin, extra or deformed fingers, distorted or duplicated faces, nudity, children as the subject, modern high-rise buildings, cars on the sand. Format: 16:9 landscape, 2560×1440 pixels.
 ```
 
 #### L01m · Hero slide 1 — mobile
-File: `assets/placeholder/hero-sangam-mobile.png` (for the 4:5 phone crop).
+File: original in `assets/images/`, mapped in `scripts/images/optimise-photos.py` (for the 4:5 phone crop).
 
 ```text
 Sunrise at the Triveni Sangam at Prayagraj, vertical composition. An elderly sadhu in a saffron woollen shawl, seen in three-quarter view from behind, stands on the sand in the upper-middle of the frame looking over the confluence. Wooden rowing boats with small saffron flags on calm water, a flock of white gulls low over the river, light winter mist, low sun near the horizon. Keep the bottom 40% calm and slightly darker for a headline. Style: photorealistic documentary travel photograph of the Magh Mela at Prayagraj, India, in the January winter. Full-frame camera, 35mm lens, natural light, warm golden-hour colour grade with saffron, marigold, sand-beige and deep maroon tones, soft winter haze, subtle film grain, true-to-life skin and fabric texture, candid and unstaged, editorial magazine quality. Avoid: any text, letters or numbers, signs with writing, flags with writing, watermarks, logos, brand names, the Red Cross symbol, cartoon or illustration look, CGI or 3D-render look, oversaturated colours, HDR halos, plastic skin, extra or deformed fingers, distorted or duplicated faces, nudity, children as the subject, modern high-rise buildings, cars on the sand. Format: 4:5 portrait, 1080×1350 pixels.
 ```
 
 #### L02 · World card — Triveni Sangam
-File: `assets/placeholder/world-triveni-sangam.png`
+File: `assets/images/` (any name; mapped in `scripts/images/optimise-photos.py`)
 
 ```text
 High aerial drone view of the Triveni Sangam at dusk: the greener Yamuna meeting the paler Ganga in a visible colour line, dozens of wooden boats clustered at the confluence, pilgrims along the sandy banks, a steel pontoon bridge crossing the river, soft orange sky reflected in the water. Keep the bottom 40% of the frame calm for a title. Style: photorealistic documentary travel photograph of the Magh Mela at Prayagraj, India, in the January winter. Full-frame camera, 35mm lens, natural light, warm golden-hour colour grade with saffron, marigold, sand-beige and deep maroon tones, soft winter haze, subtle film grain, true-to-life skin and fabric texture, candid and unstaged, editorial magazine quality. Avoid: any text, letters or numbers, signs with writing, flags with writing, watermarks, logos, brand names, the Red Cross symbol, cartoon or illustration look, CGI or 3D-render look, oversaturated colours, HDR halos, plastic skin, extra or deformed fingers, distorted or duplicated faces, nudity, children as the subject, modern high-rise buildings, cars on the sand. Format: 4:3 landscape, 1600×1200 pixels.
 ```
 
 #### L03 · World card — Kalpvas (also hero slide 3)
-File: `assets/placeholder/world-kalpvas.png`
+File: `assets/images/` (any name; mapped in `scripts/images/optimise-photos.py`)
 
 ```text
 Evening in a Kalpvasi camp on the Sangam sandbank: neat rows of white canvas tents with red borders, a small tulsi plant in a clay pot and a patch of sprouting barley in front of one tent, warm lantern light glowing through the canvas, an elderly couple in shawls seen from behind sitting on a straw mat, thin wood smoke, deep blue twilight sky. Keep the bottom 40% of the frame calm for a title. Style: photorealistic documentary travel photograph of the Magh Mela at Prayagraj, India, in the January winter. Full-frame camera, 35mm lens, natural light, warm golden-hour colour grade with saffron, marigold, sand-beige and deep maroon tones, soft winter haze, subtle film grain, true-to-life skin and fabric texture, candid and unstaged, editorial magazine quality. Avoid: any text, letters or numbers, signs with writing, flags with writing, watermarks, logos, brand names, the Red Cross symbol, cartoon or illustration look, CGI or 3D-render look, oversaturated colours, HDR halos, plastic skin, extra or deformed fingers, distorted or duplicated faces, nudity, children as the subject, modern high-rise buildings, cars on the sand. Format: 4:3 landscape, 1600×1200 pixels.
 ```
 
 #### L04 · World card — Akharas (also hero slide 4)
-File: `assets/placeholder/world-akharas.png`
+File: `assets/images/` (any name; mapped in `scripts/images/optimise-photos.py`)
 
 ```text
 Inside an akhara camp at the Magh Mela: a group of sadhus in saffron turbans and saffron woollen shawls, fully clothed, sitting around a smoking dhuni fire, a tall trident and plain saffron flags on bamboo poles behind them, rudraksha beads, ash on foreheads, warm late-afternoon light through dust and smoke. Faces partly turned away or softly out of focus. Keep the bottom 40% of the frame calm for a title. Style: photorealistic documentary travel photograph of the Magh Mela at Prayagraj, India, in the January winter. Full-frame camera, 35mm lens, natural light, warm golden-hour colour grade with saffron, marigold, sand-beige and deep maroon tones, soft winter haze, subtle film grain, true-to-life skin and fabric texture, candid and unstaged, editorial magazine quality. Avoid: any text, letters or numbers, signs with writing, flags with writing, watermarks, logos, brand names, the Red Cross symbol, cartoon or illustration look, CGI or 3D-render look, oversaturated colours, HDR halos, plastic skin, extra or deformed fingers, distorted or duplicated faces, nudity, children as the subject, modern high-rise buildings, cars on the sand. Format: 4:3 landscape, 1600×1200 pixels.
 ```
 
 #### L05 · World card — Mela City (also hero slide 2)
-File: `assets/placeholder/world-mela-city.png`
+File: `assets/images/` (any name; mapped in `scripts/images/optimise-photos.py`)
 
 ```text
 Night aerial view of the Magh Mela tent city on the riverbank at Prayagraj: a vast grid of glowing tents divided by straight sand roads, lines of warm street lights, two illuminated pontoon bridges across the dark river, faint mist, deep indigo sky with the last orange glow on the horizon. Keep the bottom 40% of the frame calm for a title. Style: photorealistic documentary travel photograph of the Magh Mela at Prayagraj, India, in the January winter. Full-frame camera, 35mm lens, natural light, warm golden-hour colour grade with saffron, marigold, sand-beige and deep maroon tones, soft winter haze, subtle film grain, true-to-life skin and fabric texture, candid and unstaged, editorial magazine quality. Avoid: any text, letters or numbers, signs with writing, flags with writing, watermarks, logos, brand names, the Red Cross symbol, cartoon or illustration look, CGI or 3D-render look, oversaturated colours, HDR halos, plastic skin, extra or deformed fingers, distorted or duplicated faces, nudity, children as the subject, modern high-rise buildings, cars on the sand. Format: 4:3 landscape, 1600×1200 pixels.
 ```
 
 #### L06 · Interest — Spiritual Journeys
-File: `assets/placeholder/interest-spiritual-journeys.png`
+File: `assets/images/` (any name; mapped in `scripts/images/optimise-photos.py`)
 
 ```text
 Barefoot pilgrims in shawls walking in a line across the sand toward the river at dawn, one woman carrying a cloth bundle on her head, long shadows, mist over the water. Simple composition with one clear group. Style: photorealistic documentary travel photograph of the Magh Mela at Prayagraj, India, in the January winter. Full-frame camera, 35mm lens, natural light, warm golden-hour colour grade with saffron, marigold, sand-beige and deep maroon tones, soft winter haze, subtle film grain, true-to-life skin and fabric texture, candid and unstaged, editorial magazine quality. Avoid: any text, letters or numbers, signs with writing, flags with writing, watermarks, logos, brand names, the Red Cross symbol, cartoon or illustration look, CGI or 3D-render look, oversaturated colours, HDR halos, plastic skin, extra or deformed fingers, distorted or duplicated faces, nudity, children as the subject, modern high-rise buildings, cars on the sand. Format: 4:3 landscape, 800×600 pixels; one clear subject that still reads at thumbnail size.
 ```
 
 #### L07 · Interest — Rituals & Practices
-File: `assets/placeholder/interest-rituals-practices.png`
+File: `assets/images/` (any name; mapped in `scripts/images/optimise-photos.py`)
 
 ```text
 Close-up of two weathered hands releasing a leaf-bowl diya filled with marigold petals onto the river at dawn, the small flame reflected in rippling water, shallow depth of field. Style: photorealistic documentary travel photograph of the Magh Mela at Prayagraj, India, in the January winter. Full-frame camera, 35mm lens, natural light, warm golden-hour colour grade with saffron, marigold, sand-beige and deep maroon tones, soft winter haze, subtle film grain, true-to-life skin and fabric texture, candid and unstaged, editorial magazine quality. Avoid: any text, letters or numbers, signs with writing, flags with writing, watermarks, logos, brand names, the Red Cross symbol, cartoon or illustration look, CGI or 3D-render look, oversaturated colours, HDR halos, plastic skin, extra or deformed fingers, distorted or duplicated faces, nudity, children as the subject, modern high-rise buildings, cars on the sand. Format: 4:3 landscape, 800×600 pixels; one clear subject that still reads at thumbnail size.
 ```
 
 #### L08 · Interest — Culture & Arts
-File: `assets/placeholder/interest-culture-arts.png`
+File: `assets/images/` (any name; mapped in `scripts/images/optimise-photos.py`)
 
 ```text
 A bhajan group in a canvas pandal at the Magh Mela: an elderly man playing a harmonium, another with a dholak and small cymbals, marigold garlands hanging, warm tungsten light, faces softly lit, candid moment. Style: photorealistic documentary travel photograph of the Magh Mela at Prayagraj, India, in the January winter. Full-frame camera, 35mm lens, natural light, warm golden-hour colour grade with saffron, marigold, sand-beige and deep maroon tones, soft winter haze, subtle film grain, true-to-life skin and fabric texture, candid and unstaged, editorial magazine quality. Avoid: any text, letters or numbers, signs with writing, flags with writing, watermarks, logos, brand names, the Red Cross symbol, cartoon or illustration look, CGI or 3D-render look, oversaturated colours, HDR halos, plastic skin, extra or deformed fingers, distorted or duplicated faces, nudity, children as the subject, modern high-rise buildings, cars on the sand. Format: 4:3 landscape, 800×600 pixels; one clear subject that still reads at thumbnail size.
 ```
 
 #### L09 · Interest — People & Communities
-File: `assets/placeholder/interest-people-communities.png`
+File: `assets/images/` (any name; mapped in `scripts/images/optimise-photos.py`)
 
 ```text
 A community bhandara at the Magh Mela: volunteers in shawls serving khichdi from large brass vessels onto leaf plates for pilgrims seated in long rows on mats, steam rising, warm morning light. Style: photorealistic documentary travel photograph of the Magh Mela at Prayagraj, India, in the January winter. Full-frame camera, 35mm lens, natural light, warm golden-hour colour grade with saffron, marigold, sand-beige and deep maroon tones, soft winter haze, subtle film grain, true-to-life skin and fabric texture, candid and unstaged, editorial magazine quality. Avoid: any text, letters or numbers, signs with writing, flags with writing, watermarks, logos, brand names, the Red Cross symbol, cartoon or illustration look, CGI or 3D-render look, oversaturated colours, HDR halos, plastic skin, extra or deformed fingers, distorted or duplicated faces, nudity, children as the subject, modern high-rise buildings, cars on the sand. Format: 4:3 landscape, 800×600 pixels; one clear subject that still reads at thumbnail size.
 ```
 
 #### L10 · Interest — The Mela City
-File: `assets/placeholder/interest-mela-city.png`
+File: `assets/images/` (any name; mapped in `scripts/images/optimise-photos.py`)
 
 ```text
 Pilgrims in colourful shawls crossing a long steel pontoon bridge over the Ganga with bundles and bags, plain saffron flags along the railings, tents on the far bank, soft morning haze. Style: photorealistic documentary travel photograph of the Magh Mela at Prayagraj, India, in the January winter. Full-frame camera, 35mm lens, natural light, warm golden-hour colour grade with saffron, marigold, sand-beige and deep maroon tones, soft winter haze, subtle film grain, true-to-life skin and fabric texture, candid and unstaged, editorial magazine quality. Avoid: any text, letters or numbers, signs with writing, flags with writing, watermarks, logos, brand names, the Red Cross symbol, cartoon or illustration look, CGI or 3D-render look, oversaturated colours, HDR halos, plastic skin, extra or deformed fingers, distorted or duplicated faces, nudity, children as the subject, modern high-rise buildings, cars on the sand. Format: 4:3 landscape, 800×600 pixels; one clear subject that still reads at thumbnail size.
 ```
 
 #### L11 · Interest — Sacred Geography
-File: `assets/placeholder/interest-sacred-geography.png`
+File: `assets/images/` (any name; mapped in `scripts/images/optimise-photos.py`)
 
 ```text
 Top-down aerial of the confluence where a greener river meets a paler river, forming a sharp curving colour line, a few tiny wooden boats for scale, sandbank texture on one side, clean graphic composition. Style: photorealistic documentary travel photograph of the Magh Mela at Prayagraj, India, in the January winter. Full-frame camera, 35mm lens, natural light, warm golden-hour colour grade with saffron, marigold, sand-beige and deep maroon tones, soft winter haze, subtle film grain, true-to-life skin and fabric texture, candid and unstaged, editorial magazine quality. Avoid: any text, letters or numbers, signs with writing, flags with writing, watermarks, logos, brand names, the Red Cross symbol, cartoon or illustration look, CGI or 3D-render look, oversaturated colours, HDR halos, plastic skin, extra or deformed fingers, distorted or duplicated faces, nudity, children as the subject, modern high-rise buildings, cars on the sand. Format: 4:3 landscape, 800×600 pixels; one clear subject that still reads at thumbnail size.
 ```
 
 #### L12 · Featured story — People of the Mela (illustrative only)
-File: `assets/placeholder/story-people-of-the-mela.png`
+File: `assets/images/` (any name; mapped in `scripts/images/optimise-photos.py`)
 
 ```text
 Intimate portrait of an elderly sadhu with a long white beard, sandalwood tilak and rudraksha mala, wearing a saffron woollen shawl, placed in the right half of the frame, warm side light from the right; the left half falls into deep shadow that fades to dark maroon. Calm gaze past the camera. Style: photorealistic documentary travel photograph of the Magh Mela at Prayagraj, India, in the January winter. Full-frame camera, 35mm lens, natural light, warm golden-hour colour grade with saffron, marigold, sand-beige and deep maroon tones, soft winter haze, subtle film grain, true-to-life skin and fabric texture, candid and unstaged, editorial magazine quality. Avoid: any text, letters or numbers, signs with writing, flags with writing, watermarks, logos, brand names, the Red Cross symbol, cartoon or illustration look, CGI or 3D-render look, oversaturated colours, HDR halos, plastic skin, extra or deformed fingers, distorted or duplicated faces, nudity, children as the subject, modern high-rise buildings, cars on the sand. Format: 4:5 portrait, 1200×1500 pixels.
 ```
 
 #### L13 · Map teaser — Explore the Mela City
-File: `assets/placeholder/map-mela-city.png`
+File: `assets/images/` (any name; mapped in `scripts/images/optimise-photos.py`)
 
 ```text
 Clean top-down aerial photograph of the Magh Mela grounds in daylight: sandy sectors laid out in a grid of tents, straight sand roads, three pontoon bridges crossing the river, the confluence at one edge. Soft even midday light, muted low-contrast colours, no strong shadows, plenty of calm sand area so map pins drawn on top stay readable. Style: photorealistic documentary travel photograph of the Magh Mela at Prayagraj, India, in the January winter. Full-frame camera, 35mm lens, natural light, warm golden-hour colour grade with saffron, marigold, sand-beige and deep maroon tones, soft winter haze, subtle film grain, true-to-life skin and fabric texture, candid and unstaged, editorial magazine quality. Avoid: any text, letters or numbers, signs with writing, flags with writing, watermarks, logos, brand names, the Red Cross symbol, cartoon or illustration look, CGI or 3D-render look, oversaturated colours, HDR halos, plastic skin, extra or deformed fingers, distorted or duplicated faces, nudity, children as the subject, modern high-rise buildings, cars on the sand. Format: 3:2 landscape, 1800×1200 pixels.
 ```
 
 #### L14 · Closing banner + hero slide 5 — Tents at dusk
-File: `assets/placeholder/banner-tents-dusk.png`
+File: `assets/images/` (any name; mapped in `scripts/images/optimise-photos.py`)
 
 ```text
 Panoramic view of the Magh Mela tent city at dusk: rows of tents stretching to the horizon, tall plain saffron flags on bamboo poles silhouetted against an orange-to-violet sky, first lamps glowing in the tents, thin mist over the sand. Keep all the interest in a horizontal band across the middle of the frame so a very wide 16:4 crop works. Style: photorealistic documentary travel photograph of the Magh Mela at Prayagraj, India, in the January winter. Full-frame camera, 35mm lens, natural light, warm golden-hour colour grade with saffron, marigold, sand-beige and deep maroon tones, soft winter haze, subtle film grain, true-to-life skin and fabric texture, candid and unstaged, editorial magazine quality. Avoid: any text, letters or numbers, signs with writing, flags with writing, watermarks, logos, brand names, the Red Cross symbol, cartoon or illustration look, CGI or 3D-render look, oversaturated colours, HDR halos, plastic skin, extra or deformed fingers, distorted or duplicated faces, nudity, children as the subject, modern high-rise buildings, cars on the sand. Format: 16:9 landscape, 2560×1440 pixels.
 ```
 
 #### L15 · Calendar card — Bells (cut-out art)
-File: `assets/placeholder/bells.png` · Remove the magenta background afterwards (transparent PNG).
+File: `assets/images/` (any name; mapped in `scripts/images/optimise-photos.py`) · Remove the magenta background afterwards (transparent PNG).
 
 ```text
 Three hanging brass temple bells of different sizes on a red cotton thread with one marigold flower, centred, isolated on a plain flat pure magenta (#FF00FF) background with no shadow and no gradient, for easy cut-out. Style: photorealistic studio product photograph, soft even light, sharp detail, true-to-life brass and fabric texture. Avoid: any text, letters or numbers, signs with writing, flags with writing, watermarks, logos, brand names, the Red Cross symbol, cartoon or illustration look, CGI or 3D-render look, oversaturated colours, HDR halos, plastic skin, extra or deformed fingers, distorted or duplicated faces, nudity, children as the subject, modern high-rise buildings, cars on the sand. Format: 1:1 square, 1024×1024 pixels.
@@ -145,21 +145,21 @@ Three hanging brass temple bells of different sizes on a red cotton thread with 
 Use these if you want sharper hero slides than the re-cropped 4:3 world cards. Wiring them needs a small code change in `lib/content/home.ts`.
 
 #### H02 · Hero slide 2 — Mela City
-File: `assets/placeholder/hero-mela-city.png`
+File: `assets/images/` (any name; mapped in `scripts/images/optimise-photos.py`)
 
 ```text
 Very wide night aerial of the Magh Mela tent city on the riverbank at Prayagraj: a vast grid of glowing tents and straight sand roads, two illuminated pontoon bridges across the dark river, horizon in the upper third, faint mist, deep indigo sky with a last orange glow. Keep the lower third calm and slightly darker for a headline. Style: photorealistic documentary travel photograph of the Magh Mela at Prayagraj, India, in the January winter. Full-frame camera, 35mm lens, natural light, warm golden-hour colour grade with saffron, marigold, sand-beige and deep maroon tones, soft winter haze, subtle film grain, true-to-life skin and fabric texture, candid and unstaged, editorial magazine quality. Avoid: any text, letters or numbers, signs with writing, flags with writing, watermarks, logos, brand names, the Red Cross symbol, cartoon or illustration look, CGI or 3D-render look, oversaturated colours, HDR halos, plastic skin, extra or deformed fingers, distorted or duplicated faces, nudity, children as the subject, modern high-rise buildings, cars on the sand. Format: 16:9 landscape, 2560×1440 pixels.
 ```
 
 #### H03 · Hero slide 3 — Kalpvasi camps
-File: `assets/placeholder/hero-kalpvas.png`
+File: `assets/images/` (any name; mapped in `scripts/images/optimise-photos.py`)
 
 ```text
 Wide eye-level view down a long sand lane between rows of white canvas Kalpvasi tents with red borders at twilight, tulsi plants and small barley patches outside the tents, lanterns glowing through canvas, an elderly couple in shawls walking away from the camera, thin wood smoke. Keep the lower third calm and slightly darker for a headline. Style: photorealistic documentary travel photograph of the Magh Mela at Prayagraj, India, in the January winter. Full-frame camera, 35mm lens, natural light, warm golden-hour colour grade with saffron, marigold, sand-beige and deep maroon tones, soft winter haze, subtle film grain, true-to-life skin and fabric texture, candid and unstaged, editorial magazine quality. Avoid: any text, letters or numbers, signs with writing, flags with writing, watermarks, logos, brand names, the Red Cross symbol, cartoon or illustration look, CGI or 3D-render look, oversaturated colours, HDR halos, plastic skin, extra or deformed fingers, distorted or duplicated faces, nudity, children as the subject, modern high-rise buildings, cars on the sand. Format: 16:9 landscape, 2560×1440 pixels.
 ```
 
 #### H04 · Hero slide 4 — Akhara camps
-File: `assets/placeholder/hero-akharas.png`
+File: `assets/images/` (any name; mapped in `scripts/images/optimise-photos.py`)
 
 ```text
 Wide view of an akhara camp entrance at the Magh Mela in late-afternoon light: tall plain saffron flags on bamboo poles, a large trident, a line of fully clothed sadhus in saffron shawls and turbans walking away from the camera through dust and smoke. Keep the lower third calm and slightly darker for a headline. Style: photorealistic documentary travel photograph of the Magh Mela at Prayagraj, India, in the January winter. Full-frame camera, 35mm lens, natural light, warm golden-hour colour grade with saffron, marigold, sand-beige and deep maroon tones, soft winter haze, subtle film grain, true-to-life skin and fabric texture, candid and unstaged, editorial magazine quality. Avoid: any text, letters or numbers, signs with writing, flags with writing, watermarks, logos, brand names, the Red Cross symbol, cartoon or illustration look, CGI or 3D-render look, oversaturated colours, HDR halos, plastic skin, extra or deformed fingers, distorted or duplicated faces, nudity, children as the subject, modern high-rise buildings, cars on the sand. Format: 16:9 landscape, 2560×1440 pixels.

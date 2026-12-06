@@ -190,7 +190,7 @@ The Hindi line height is +0.1 on every role because Devanagari matras need the r
 - **Grid:** 12 columns, 24 px gutter on desktop. 4 columns on mobile.
 - **Section rhythm:** `56px` vertical on desktop, `40px` on mobile. Bands (interest band, closing banner) are full-bleed.
 - **Spacing scale:** Tailwind default (4 px base).
-- **Radius:** cards `12px` (`rounded-xl`), chips `8px` (`rounded-lg`), buttons and search `9999px` (pills), circular icon buttons `50%`.
+- **Radius:** cards `12px` (`rounded-xl`); chips, buttons, text links styled as buttons and the search box `8px` (`rounded-lg`). **No pill-shaped buttons or links** (owner decision 2026-12-06). Square icon-only buttons (`size-11`), avatars, map pins, dots and the toggle switch stay circular (`50%`).
 - **Elevation:** almost flat. Image cards use `shadow-[0_8px_24px_-12px_rgb(43_26_18/.35)]`. Paper panels use a 1 px `--line` border instead of a shadow.
 - **Dividers:** 1 px `--line` verticals between quick-access items, calendar stats and plan-visit items. On the green band they are `white/30`.
 
@@ -201,6 +201,7 @@ The Hindi line height is +0.1 on every role because Devanagari matras need the r
 - **Aspect ratios:** hero 16:5 desktop / 4:5 mobile; world cards 4:3 (landscape, as in the mockup); interest thumbnails 4:3; story portrait 4:5; closing banner 16:4 desktop / 4:3 mobile.
 - **People photos are personal data.** Identifiable portraits (saints, Kalpvasis, volunteers) need written consent or a model release, stored with the asset record. No minors' faces without parental consent. See §9.
 - If AI-generated images are used as placeholders, replace them with real, licensed photographs before launch. Never present AI-generated images as real people.
+- **Where photos live:** originals as full-size WebP q92 in `assets/images/` (`scripts/images/archive-originals.py` turns new PNGs into these); web masters as WebP q85 in `assets/photos/<area>/`, built by `scripts/images/optimise-photos.py` (≤ 2× display size). `next/image` serves AVIF, else WebP, at q75 (q60 only under a dark scrim, e.g. the closing banner). Guide/place/snan lead photos and their alt + caption: `lib/content/photos.ts`. Lead photo: 16:9 phone / 21:9 desktop, eager, captioned "Illustrative image." while AI-made.
 
 ### 3.7 Iconography (Hugeicons free, Stroke Rounded)
 
@@ -302,6 +303,12 @@ Order from top to bottom, with the mockup's approximate desktop height.
   - Sacred Geography
 - **Tablet and smaller:** the heading goes on top and the chips scroll horizontally with snap and edge fades.
 
+### 4.5a A day at the Mela (pinned scroll story; added 2026-12-06)
+- A dark band (`maroon` mixed 45 % with black) with an eyebrow, the H2 "From the first dip to the last lamp" and one intro line. It is followed by **five moments**: before sunrise (first dip), morning (boats among the gulls), midday (katha in the camps), sunset (pontoon bridges) and evening (aarti and floating lamps). Each moment has a time label, an `h3` and one sentence. The photos are decorative (`alt=""`), because the caption describes the scene.
+- **With motion:** a 460vh tall section whose stage sticks to the screen (`100dvh`, minus the bottom tab bar below `lg`). Each moment gets 20 % of the scroll. Its photo fades in over the previous one and settles from a 1.12 zoom, its caption rises in and out, and a saffron "sun" line fills along the bottom from dawn to dusk.
+- **Without motion** (reduced motion or no scroll timelines): the same markup is a 1 / 2 / 3-column grid of 16:10 photo cards with captions below. `sizes` follows the same media query.
+- Placed after the interest band, before the feature trio. Text lives in `home.day` in every language file.
+
 ### 4.6 Feature trio (~ 150 px)
 Three cards in a 5 / 4 / 5 column split, all `rounded-xl`.
 
@@ -362,6 +369,8 @@ On `--forest-deep`, with text in `--forest-ink`.
 | `Eyebrow` | Server | Optional trailing rule |
 | `WorldCard` | Server | Image card with scrim and arrow ring |
 | `InterestBand` / `InterestChip` | Server | |
+| `DayAtTheMela` | Server | Pinned scroll story (§4.5a); CSS only, static grid fallback |
+| `MarigoldPetals` | Server markup in the hero | Decorative CSS petals; hidden with reduced motion; pause with the slideshow |
 | `FeaturedStoryCard` + `VideoFacade` | Server + client facade | Video loads on click |
 | `MelaCalendarCard` / `StatItem` | Server | Data-driven dates |
 | `MapTeaserCard` | Server | |
@@ -373,7 +382,7 @@ On `--forest-deep`, with text in `--forest-ink`.
 | `IconButton` | Server | Round; `aria-label` required |
 | `Section`, `Container` | Server | Spacing and container tokens |
 
-**Button spec:** pill shape. `md` is `h-10 px-5`, `label` type and an 8 px icon gap. The focus ring is a 2 px offset in `--saffron-icon`. Disabled is 50 % opacity with no pointer events. The trailing arrow moves 2 px right on hover.
+**Button spec:** rounded rectangle, `rounded-lg` (8 px), never a pill. `md` is `h-10 px-5`, `label` type and an 8 px icon gap. The focus ring is a 2 px offset in `--saffron-icon`. Disabled is 50 % opacity with no pointer events. The trailing arrow moves 2 px right on hover.
 
 Default to Server Components. Only the carousel, menus, search overlay, video facade, language/theme switches and cookie banner ship JavaScript.
 
@@ -396,10 +405,23 @@ It must work at **320 px** with no horizontal scroll on the page. Horizontal row
 
 ## 7. Motion
 
-- **Allowed:** cross-fades, 2–4 % image scale on hover, 2 px arrow nudges, and section reveal (opacity + 12 px translate, once). Only `transform` and `opacity` are animated.
-- **Durations:** 150 ms for hovers and 400–600 ms for reveals and the slide fade, with `cubic-bezier(.2,.7,.2,1)`.
-- **`prefers-reduced-motion`:** no autoplay, no reveal, and no image scaling.
-- Never animate `filter: blur()` on large elements, and never move content that is already on screen.
+**Decision (owner, 2026-12-06):** the landing page is an *animated* page — scroll reveals, parallax and one pinned scroll story — built with **CSS only** (scroll-driven animations, no JS animation library). All of it lives in `app/motion.css` (`mm-*` classes).
+
+- **Allowed:**
+  - Cross-fades, 2–4 % image scale on hover, 2 px arrow nudges.
+  - **Scroll reveals** (rise / slide-in / pop, staggered with `--i`), tied to scroll position.
+  - **Parallax:** hero depth layers (copy rises and fades, photo drifts and zooms slower); photos drifting inside card frames; the closing-banner photo moving slower than the page.
+  - **Pinned scroll story:** "A day at the Mela" (§4.5a), at most one per page.
+  - **Scroll-linked details:** page progress bar, bells swinging, map pins dropping and rippling, section titles rising word by word (`SplitWords`), eyebrow rules drawing out, trio cards tipping up (`rotateX` with perspective), icons hopping in, a light sweep across key buttons.
+  - **Hero load-in:** eyebrow, title, text and search arrive once, staggered (0.8 s).
+  - **Hover:** cards lift 4 px; photos zoom 4–10 % inside a clipping frame (a zooming photo must always sit in an `overflow-hidden` frame).
+  - **Hero ambience:** a slow Ken Burns zoom (1 → 1.06) and drifting marigold petals. These are the only time-based loops and both stop with the slideshow's pause button (WCAG 2.2.2).
+- Only `transform` and `opacity` are animated (hover utilities use the separate `translate`/`scale` properties, so they combine).
+- **Durations:** 150 ms for hovers and 400–700 ms for the slide fade, with `cubic-bezier(.2,.7,.2,1)`. Scroll effects follow the scroll, so they have no duration.
+- **Progressive enhancement:** everything that hides or moves content sits inside `@media (prefers-reduced-motion: no-preference)` **and** `@supports (animation-timeline: view())`. Without them, the page is complete and static: nothing is hidden, the day story is a card grid, and there are no petals.
+- **`prefers-reduced-motion`:** no autoplay, no reveal, no parallax, no pinning, no petals and no image scaling.
+- Never animate `filter: blur()` on large elements, never take over scrolling (no smooth-scroll libraries), and never hide content again once it has been revealed.
+- Never put the hero's LCP image behind opacity: the depth layer transforms it only.
 
 ---
 

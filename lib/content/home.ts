@@ -1,9 +1,12 @@
 /**
  * Home-page content. Kept as data so a CMS can replace it later (DESIGN.md §11).
  *
- * IMAGES: every image under assets/placeholder/ is a crop of the design mockup and
- * a TEMPORARY placeholder. Replace with real, licensed photographs (with consent
- * records for identifiable people) before launch — see docs/known-gaps.md G-01.
+ * IMAGES: assets/photos/home/ holds AI-generated, illustrative photos made from
+ * docs/design/image-prompts.md and sized by scripts/images/optimise-photos.py. They show
+ * no real person. Replace with real, licensed photographs (with consent records for
+ * identifiable people) when available — see docs/known-gaps.md G-01.
+ * The alt texts live in lib/i18n/messages/*.ts (all languages): if a picture changes
+ * what it shows, update its alt there too.
  */
 import type { StaticImageData } from "next/image";
 import type { IconSvgElement } from "@hugeicons/react";
@@ -24,22 +27,33 @@ import { sections, type SectionKey } from "./sections.ts";
 import type { Messages } from "../i18n/messages/en.ts";
 import { format } from "../i18n/format.ts";
 
-import heroSangam from "@/assets/placeholder/hero-sangam.png";
-import worldTriveni from "@/assets/placeholder/world-triveni-sangam.png";
-import worldKalpvas from "@/assets/placeholder/world-kalpvas.png";
-import worldAkharas from "@/assets/placeholder/world-akharas.png";
-import worldMelaCity from "@/assets/placeholder/world-mela-city.png";
-import interestSpiritual from "@/assets/placeholder/interest-spiritual-journeys.png";
-import interestRituals from "@/assets/placeholder/interest-rituals-practices.png";
-import interestCulture from "@/assets/placeholder/interest-culture-arts.png";
-import interestPeople from "@/assets/placeholder/interest-people-communities.png";
-import interestMelaCity from "@/assets/placeholder/interest-mela-city.png";
-import interestGeography from "@/assets/placeholder/interest-sacred-geography.png";
-import storyPortrait from "@/assets/placeholder/story-people-of-the-mela.png";
-import mapAerial from "@/assets/placeholder/map-mela-city.png";
-import bannerTents from "@/assets/placeholder/banner-tents-dusk.png";
+import heroSangam from "@/assets/photos/home/hero-sangam.webp";
+import heroSangamMobile from "@/assets/photos/home/hero-sangam-mobile.webp";
+import heroMelaCity from "@/assets/photos/home/hero-mela-city.webp";
+import heroKalpvas from "@/assets/photos/home/hero-kalpvas.webp";
+import heroAkharas from "@/assets/photos/home/hero-akharas.webp";
+import heroTentsDusk from "@/assets/photos/home/hero-tents-dusk.webp";
+import worldTriveni from "@/assets/photos/home/world-triveni-sangam.webp";
+import worldKalpvas from "@/assets/photos/home/world-kalpvas.webp";
+import worldAkharas from "@/assets/photos/home/world-akharas.webp";
+import worldMelaCity from "@/assets/photos/home/world-mela-city.webp";
+import interestSpiritual from "@/assets/photos/home/interest-spiritual-journeys.webp";
+import interestRituals from "@/assets/photos/home/interest-rituals-practices.webp";
+import interestCulture from "@/assets/photos/home/interest-culture-arts.webp";
+import interestPeople from "@/assets/photos/home/interest-people-communities.webp";
+import interestMelaCity from "@/assets/photos/home/interest-mela-city.webp";
+import interestGeography from "@/assets/photos/home/interest-sacred-geography.webp";
+import storyPortrait from "@/assets/photos/home/story-people-of-the-mela.webp";
+import mapAerial from "@/assets/photos/home/map-mela-city.webp";
+import bannerTentCity from "@/assets/photos/home/banner-tent-city-dawn.webp";
+import dayDawn from "@/assets/photos/home/day-dawn.webp";
+import dayMorning from "@/assets/photos/home/day-morning.webp";
+import dayKatha from "@/assets/photos/home/day-katha.webp";
+import daySunset from "@/assets/photos/home/day-sunset.webp";
+import dayAarti from "@/assets/photos/home/day-aarti.webp";
 
-export type HeroSlide = { image: StaticImageData; alt: string; location: string };
+/** `mobileImage`: a portrait (4:5) crop for phones, shown below 768 px (art direction). */
+export type HeroSlide = { image: StaticImageData; mobileImage?: StaticImageData; alt: string; location: string };
 
 export const hero = {
   eyebrow: "The living gathering at Prayagraj",
@@ -50,26 +64,27 @@ export const hero = {
   slides: [
     {
       image: heroSangam,
+      mobileImage: heroSangamMobile,
       alt: "A sadhu in a saffron shawl looks across the Sangam at sunrise, with boats and crowds on the ghats.",
       location: "Triveni Sangam, Prayagraj",
     },
     {
-      image: worldMelaCity,
+      image: heroMelaCity,
       alt: "The Mela City at dusk, rows of lit tents stretching to the horizon.",
       location: "Mela City, Prayagraj",
     },
     {
-      image: worldKalpvas,
+      image: heroKalpvas,
       alt: "White and red Kalpvasi tents glowing in the evening.",
       location: "Kalpvasi camps",
     },
     {
-      image: worldAkharas,
+      image: heroAkharas,
       alt: "Sadhus in saffron turbans gathered at an Akhara camp.",
       location: "Akhara camps",
     },
     {
-      image: bannerTents,
+      image: heroTentsDusk,
       alt: "Saffron flags flying over the tent city at dusk.",
       location: "The tent city at dusk",
     },
@@ -189,7 +204,50 @@ export const closingBanner = {
   title: "Experience. Understand. Participate.",
   body: "Be part of one of the world's most remarkable living gatherings.",
   cta: { label: "Begin your yatra", href: sections.handbook.href },
-  image: bannerTents,
+  image: bannerTentCity,
+};
+
+/**
+ * "A day at the Mela" — a pinned scroll story (components/home/day-at-the-mela.tsx).
+ * Photos are decorative (alt=""): each moment's caption describes the scene in words.
+ * Same order as `home.day.moments` in lib/i18n/messages/*.ts.
+ */
+export const dayAtTheMela = {
+  eyebrow: "A day at the Mela",
+  title: "From the first dip to the last lamp",
+  intro: "Scroll through one winter day on the sands of the Sangam.",
+  moments: [
+    {
+      time: "Before sunrise",
+      title: "The first dip",
+      body: "Pilgrims walk through the cold mist to bathe at the Sangam and offer water to the rising sun.",
+      image: dayDawn,
+    },
+    {
+      time: "Morning",
+      title: "Boats among the gulls",
+      body: "Boatmen row families out to the confluence while winter gulls circle over the water.",
+      image: dayMorning,
+    },
+    {
+      time: "Midday",
+      title: "Katha in the camps",
+      body: "Saints and teachers give discourses in the tents. Kalpvasis listen, chant and keep their vows.",
+      image: dayKatha,
+    },
+    {
+      time: "Sunset",
+      title: "Across the pontoon bridges",
+      body: "Crowds cross the floating bridges between the sectors as the sun sinks into the haze.",
+      image: daySunset,
+    },
+    {
+      time: "Evening",
+      title: "Aarti and floating lamps",
+      body: "Lamps are raised at the ghats and leaf-cup diyas drift on the river as the tent city lights up.",
+      image: dayAarti,
+    },
+  ],
 };
 
 /** Header and mobile-menu links. Names come from ./sections.ts (our own voice, one source). */
@@ -221,6 +279,11 @@ export function homeContent(t: Messages) {
     worldsIntro: { ...worldsIntro, ...h.worlds, cta: { ...worldsIntro.cta, label: h.worlds.cta } },
     worlds: worlds.map((w, i) => ({ ...w, ...h.worlds.items[i] })),
     interests: interests.map((x, i) => ({ ...x, label: h.interests.items[i] })),
+    day: {
+      ...dayAtTheMela,
+      ...h.day,
+      moments: dayAtTheMela.moments.map((m, i) => ({ ...m, ...h.day.moments[i] })),
+    },
     featuredStory: { ...featuredStory, ...h.story },
     calendarLinks: [
       { label: label("snan"), href: sections.snan.href },

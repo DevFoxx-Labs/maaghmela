@@ -11,10 +11,16 @@ import { placePath, places } from "./places.ts";
 import { MAP_PAGE } from "../map/config.ts";
 import { placeGuide } from "./place-guide.ts";
 import { snanDayGuide } from "./snan-day-guide.ts";
+import { akharasGuide } from "./akharas-guide.ts";
+import { akharaGuide } from "./akhara-guide.ts";
+import { akharas } from "./akharas.ts";
 import type { Guide } from "./types.ts";
 import { sections } from "./sections.ts";
 
-export const guides: Guide[] = [snanDatesGuide, kalpvasGuide, gettingThereGuide, guidelinesGuide, helpGuide];
+export const guides: Guide[] = [snanDatesGuide, kalpvasGuide, akharasGuide, gettingThereGuide, guidelinesGuide, helpGuide];
+
+/** One page per recognised akhara (`/discover/akharas/<slug>`). */
+export const akharaGuides: Guide[] = akharas.map(akharaGuide);
 
 /** Cards on the /guides index, in display order. `available: false` renders as "coming soon", never a dead link. */
 export const guideIndex: { title: string; body: string; href: string; available: boolean }[] = [
@@ -22,6 +28,7 @@ export const guideIndex: { title: string; body: string; href: string; available:
   { title: sections.reach.label, body: "Rail, air and road, and the snan-day diversions", href: "/guides/getting-there", available: true },
   { title: sections.etiquette.label, body: "Customs to honour, crowd and river safety, what to carry", href: "/guides/guidelines", available: true },
   { title: sections.kalpvas.label, body: "A month of austerity and prayer by the Sangam", href: "/discover/kalpvas", available: true },
+  { title: akharasGuide.title, body: "The 13 orders of ascetics: history, Naga sadhus and the Amrit Snan", href: akharasGuide.path, available: true },
   { title: sections.safety.label, body: "Emergency numbers, lost-and-found and sharing your location", href: "/help", available: true },
   { title: sections.places.label, body: "The Sangam, its ghats and temples, and those nearest you", href: "/places", available: true },
   { title: sections.stay.label, body: "Kalpvasi tents, camps and stays nearby", href: "/guides/stay", available: false },
@@ -45,6 +52,7 @@ export function publicPages(): PublicPage[] {
     { path: "/" },
     { path: "/guides", updated: latest(guidePages.map((g) => g.updated)) },
     ...guidePages,
+    ...akharaGuides.map((g) => ({ path: g.path, updated: g.updated })),
     ...snanPages,
     { path: "/places", updated: latest(placePages.map((p) => p.updated)) },
     ...placePages,

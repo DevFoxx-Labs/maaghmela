@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Landing-page motion: scroll-driven CSS, static without support or with reduced motion. */
+@import "./motion.css";
 
 /*
  * Magh Mela design tokens — see docs/design/DESIGN.md §3.

@@ -168,6 +168,7 @@ export const kalpvasGuide: Guide = {
   ],
   related: [
     { label: sections.snan.label, href: sections.snan.href, description: "The main bathing days, including the start and end of Kalpvas" },
+    { label: "The Akharas", href: "/discover/akharas", description: "The orders of ascetics whose camps Kalpvasis visit for katha and satsang" },
     { label: sections.etiquette.label, href: sections.etiquette.href, description: "Practical advice for the Mela" },
     { label: sections.safety.label, href: sections.safety.href, description: "Emergency numbers and lost-and-found steps" },
   ],

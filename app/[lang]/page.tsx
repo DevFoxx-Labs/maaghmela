@@ -3,6 +3,7 @@ import { HeroSection } from "@/components/home/hero-section";
 import { QuickAccess } from "@/components/home/quick-access";
 import { WorldsSection } from "@/components/home/worlds-section";
 import { InterestBand } from "@/components/home/interest-band";
+import { DayAtTheMela } from "@/components/home/day-at-the-mela";
 import { FeatureTrio } from "@/components/home/feature-trio";
 import { PlanVisitStrip } from "@/components/home/plan-visit-strip";
 import { ClosingBanner } from "@/components/home/closing-banner";
@@ -43,6 +44,8 @@ export default async function HomePage() {
         <JsonLd key={i} data={d} />
       ))}
       <TranslationReviewNote />
+      {/* Page scroll progress (CSS scroll timeline; absent without support or with reduced motion). */}
+      <div aria-hidden="true" className="mm-progress" />
       <HeroSection hero={home.hero} />
       <QuickAccess items={home.quickAccess} label={t.home.quickAccessLabel} />
       <WorldsSection intro={home.worldsIntro} worlds={home.worlds} listLabel={t.chrome.worldsOfMela} />
@@ -51,6 +54,7 @@ export default async function HomePage() {
         titleStart={t.home.interests.titleStart}
         titleEnd={t.home.interests.titleEnd}
       />
+      <DayAtTheMela day={home.day} />
       <div className="pt-10 md:pt-14">
         <FeatureTrio home={home} t={t.home} intl={info.intl} />
       </div>

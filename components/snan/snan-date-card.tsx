@@ -40,7 +40,7 @@ export function SnanDateCard({ day }: { day: SnanDay }) {
             href={googleCalendarUrl(snanCalendarEvent({ ...day, date: day.date }))}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-forest px-5 text-sm font-medium text-white hover:bg-forest-deep"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-forest px-5 text-sm font-medium text-white hover:bg-forest-deep"
           >
             <Icon icon={CalendarAdd01Icon} size={18} />
             Add to Google Calendar

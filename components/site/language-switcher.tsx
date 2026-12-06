@@ -50,7 +50,7 @@ export function LanguageSwitcher({
         onClick={open}
         aria-haspopup="dialog"
         aria-label={format(t.button, { language: currentLang.native })}
-        className="flex h-11 items-center gap-1.5 rounded-full px-2 text-sm font-medium text-ink hover:bg-sand"
+        className="flex h-11 items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-ink hover:bg-sand"
       >
         <Icon icon={GlobeIcon} size={20} />
         <span aria-hidden="true" className="hidden max-w-[7rem] truncate sm:inline">

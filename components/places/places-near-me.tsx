@@ -60,7 +60,7 @@ export function PlacesNearMe({ places }: { places: NearPlace[] }) {
         type="button"
         onClick={locate}
         disabled={state.kind === "locating"}
-        className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-full bg-forest px-5 text-sm font-medium text-white hover:bg-forest-deep disabled:opacity-60"
+        className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg bg-forest px-5 text-sm font-medium text-white hover:bg-forest-deep disabled:opacity-60"
       >
         <Icon icon={Location01Icon} size={18} />
         {state.kind === "locating" ? "Finding your location…" : state.kind === "done" ? "Update" : "Show places near me"}

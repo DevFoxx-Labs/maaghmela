@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { guideMetadata } from "@/lib/seo";
 import { getLocale } from "@/lib/i18n/server";
 import { GuideArticle } from "@/components/guide/guide-article";
+import { guidePhotos } from "@/lib/content/photos";
 import { helpGuide } from "@/lib/content/help";
 import { HelplineList } from "@/components/help/helpline-list";
 import { ShareLocationButton } from "@/components/help/share-location-button";
@@ -24,5 +25,5 @@ export default function HelpPage() {
     ),
     "share-location": <ShareLocationButton />,
   };
-  return <GuideArticle guide={guide} slots={slots} />;
+  return <GuideArticle guide={guide} slots={slots} photo={guidePhotos[guide.path]} />;
 }

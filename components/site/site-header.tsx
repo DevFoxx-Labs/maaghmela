@@ -62,7 +62,7 @@ export async function SiteHeader() {
           {/* Signature call to action: the snan calendar is the first thing a pilgrim plans around. */}
           <Link
             href={sections.snan.href}
-            className="hidden h-10 items-center gap-2 rounded-full border border-saffron/60 bg-paper-raised px-4 text-sm font-semibold whitespace-nowrap text-ink shadow-[0_1px_0_rgb(43_26_18/0.04)] hover:border-saffron hover:bg-sand xl:inline-flex"
+            className="hidden h-10 items-center gap-2 rounded-lg border border-saffron/60 bg-paper-raised px-4 text-sm font-semibold whitespace-nowrap text-ink shadow-[0_1px_0_rgb(43_26_18/0.04)] hover:border-saffron hover:bg-sand xl:inline-flex"
           >
             <Icon icon={Calendar03Icon} size={18} className="text-saffron-icon" />
             {format(t.chrome.snanPill, { year: melaEdition.year })}
@@ -71,7 +71,7 @@ export async function SiteHeader() {
           {features.accounts && (
             <Link
               href="/sign-in"
-              className="hidden h-9 items-center rounded-full bg-forest px-5 text-sm font-medium text-white hover:bg-forest-deep lg:inline-flex"
+              className="hidden h-9 items-center rounded-lg bg-forest px-5 text-sm font-medium text-white hover:bg-forest-deep lg:inline-flex"
             >
               {t.chrome.signIn}
             </Link>

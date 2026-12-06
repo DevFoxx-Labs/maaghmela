@@ -106,21 +106,21 @@ export function CookiePreferencesDialog({ ref }: { ref: Ref<PreferencesDialogHan
               <button
                 type="button"
                 onClick={() => commit(allChoices(false))}
-                className="inline-flex h-11 flex-1 items-center justify-center rounded-full bg-forest px-4 text-sm font-medium text-white hover:bg-forest-deep"
+                className="inline-flex h-11 flex-1 items-center justify-center rounded-lg bg-forest px-4 text-sm font-medium text-white hover:bg-forest-deep"
               >
                 {t.rejectAll}
               </button>
               <button
                 type="button"
                 onClick={() => commit(allChoices(true))}
-                className="inline-flex h-11 flex-1 items-center justify-center rounded-full bg-forest px-4 text-sm font-medium text-white hover:bg-forest-deep"
+                className="inline-flex h-11 flex-1 items-center justify-center rounded-lg bg-forest px-4 text-sm font-medium text-white hover:bg-forest-deep"
               >
                 {t.acceptAll}
               </button>
               <button
                 type="button"
                 onClick={() => commit(draft)}
-                className="inline-flex h-11 w-full items-center justify-center rounded-full border border-ink/70 px-4 text-sm font-medium hover:bg-sand"
+                className="inline-flex h-11 w-full items-center justify-center rounded-lg border border-ink/70 px-4 text-sm font-medium hover:bg-sand"
               >
                 {t.save}
               </button>
@@ -129,7 +129,7 @@ export function CookiePreferencesDialog({ ref }: { ref: Ref<PreferencesDialogHan
             <button
               type="button"
               onClick={close}
-              className="ms-auto inline-flex h-11 items-center justify-center rounded-full bg-forest px-6 text-sm font-medium text-white hover:bg-forest-deep"
+              className="ms-auto inline-flex h-11 items-center justify-center rounded-lg bg-forest px-6 text-sm font-medium text-white hover:bg-forest-deep"
             >
               {t.close}
             </button>

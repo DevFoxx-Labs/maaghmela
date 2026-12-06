@@ -9,7 +9,7 @@ export function Eyebrow({ children, rule = false, className = "text-saffron-text
   return (
     <p className={`eyebrow flex items-center gap-3 ${className}`}>
       <span>{children}</span>
-      {rule && <span aria-hidden="true" className="h-px w-10 bg-current" />}
+      {rule && <span aria-hidden="true" className="mm-rule h-px w-10 bg-current" />}
     </p>
   );
 }

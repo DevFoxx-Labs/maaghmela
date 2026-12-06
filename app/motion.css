@@ -1,0 +1,552 @@
+/*
+ * Landing-page motion (DESIGN.md §7) — CSS only, no JavaScript library.
+ *
+ * Rules:
+ * - Only `transform` and `opacity` animate. Hover utilities use the separate `translate`/`scale`
+ *   properties (Tailwind v4), so they combine with these keyframes instead of fighting them.
+ * - The page is complete without any of this: every rule that hides or moves something lives
+ *   inside `prefers-reduced-motion: no-preference` AND `@supports (animation-timeline: view())`.
+ *   Older browsers and reduced-motion users get the static page (and a stacked "day" list).
+ * - Scroll-linked effects are tied to scroll position, so they never play on their own. The only
+ *   time-based loops (hero Ken Burns and marigold petals) stop with the hero's pause button.
+ * - Elements inside a horizontal scroller (mobile rows) get an inactive block timeline, so they
+ *   simply stay visible; the inline "focus card" effect is used there instead.
+ */
+
+:root {
+  --mm-dir: 1;
+}
+[dir="rtl"] {
+  --mm-dir: -1;
+}
+
+/* ───────────── Keyframes ───────────── */
+@keyframes mm-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes mm-depth-copy {
+  to { opacity: 0; transform: translateY(-14vh) scale(0.97); }
+}
+@keyframes mm-depth-bg {
+  to { transform: translateY(10vh) scale(1.1); }
+}
+@keyframes mm-kenburns {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+@keyframes mm-petal-fall {
+  0% { opacity: 0; transform: translate3d(0, 0, 0); }
+  8% { opacity: 0.95; }
+  90% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate3d(0, 112cqh, 0); }
+}
+@keyframes mm-petal-sway {
+  from { transform: translateX(-16px) rotate(-35deg); }
+  to { transform: translateX(16px) rotate(150deg); }
+}
+@keyframes mm-rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes mm-slide-in {
+  from { opacity: 0; transform: translateX(calc(40px * var(--mm-dir))); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes mm-pop {
+  from { opacity: 0; transform: scale(0.5); }
+  70% { opacity: 1; transform: scale(1.08); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes mm-img-parallax {
+  from { transform: translateY(-6%) scale(1.14); }
+  to { transform: translateY(6%) scale(1.14); }
+}
+@keyframes mm-focus-card {
+  0%, 100% { opacity: 0.72; transform: scale(0.92); }
+  50% { opacity: 1; transform: none; }
+}
+@keyframes mm-settle {
+  from { transform: scale(1.18); }
+  to { transform: none; }
+}
+@keyframes mm-bell {
+  0% { transform: rotate(-16deg); }
+  28% { transform: rotate(11deg); }
+  52% { transform: rotate(-6deg); }
+  76% { transform: rotate(3deg); }
+  100% { transform: none; }
+}
+@keyframes mm-pin-drop {
+  0% { opacity: 0; transform: translateY(-36px); }
+  70% { opacity: 1; transform: translateY(4px); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes mm-waves {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-160px * var(--mm-dir))); }
+}
+@keyframes mm-word {
+  from { opacity: 0; transform: translateY(0.7em); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes mm-banner-img {
+  from { transform: translateY(-10%); }
+  to { transform: translateY(10%); }
+}
+@keyframes mm-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes mm-day-zoom {
+  from { transform: scale(1.12); }
+  to { transform: none; }
+}
+@keyframes mm-cap-in-out {
+  0% { opacity: 0; transform: translateY(32px); }
+  18%, 82% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-32px); }
+}
+@keyframes mm-cap-first {
+  0%, 82% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: translateY(-32px); }
+}
+@keyframes mm-cap-last {
+  0% { opacity: 0; transform: translateY(32px); }
+  18%, 100% { opacity: 1; transform: none; }
+}
+@keyframes mm-sun {
+  from { transform: translateX(calc(-100% * var(--mm-dir))); }
+  to { transform: none; }
+}
+
+@keyframes mm-load {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes mm-rule {
+  from { transform: scaleX(0); }
+  to { transform: none; }
+}
+@keyframes mm-tilt {
+  from { opacity: 0; transform: perspective(1100px) translateY(70px) rotateX(16deg) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes mm-icon-hop {
+  0% { opacity: 0; transform: translateY(14px) scale(0.6); }
+  60% { opacity: 1; transform: translateY(-5px) scale(1.08); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes mm-shine {
+  from { transform: translateX(-120%) skewX(-20deg); }
+  to { transform: translateX(260%) skewX(-20deg); }
+}
+@keyframes mm-pulse {
+  0% { opacity: 0.7; transform: scale(1); }
+  100% { opacity: 0; transform: scale(2.4); }
+}
+
+/* ───────────── Static base (always) ───────────── */
+
+/* Button shine sweep: the stripe lives off-button until animated. */
+.mm-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.mm-shine::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  z-index: -1;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.45), transparent);
+  transform: translateX(-120%) skewX(-20deg);
+  pointer-events: none;
+}
+/* Map pins: a soft ring around each pin (static = invisible). */
+.mm-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid rgb(255 255 255 / 0.9);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Scroll progress bar: only exists where it can work. */
+.mm-progress {
+  display: none;
+}
+
+/* Marigold petals over the hero: decorative, hidden unless motion is welcome. */
+.mm-petals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: size;
+  display: none;
+}
+.mm-petal {
+  position: absolute;
+  top: -6%;
+  inset-inline-start: var(--x);
+  width: var(--s);
+  height: calc(var(--s) * 0.62);
+  opacity: 0;
+}
+.mm-petal > i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 0 85% 0 85%;
+  background: radial-gradient(circle at 30% 30%, #ffc94a, #f59a1b 55%, #d2650e);
+  box-shadow: inset -1px -1px 2px rgb(120 40 0 / 0.35);
+}
+.mm-petal.is-deep > i {
+  background: radial-gradient(circle at 30% 30%, #ffae3b, #e8700f 55%, #b8430a);
+}
+
+/* "A day at the Mela": static layout = a list of photo cards (no pinning, no motion). */
+.mm-day-list {
+  display: grid;
+  gap: 1.75rem;
+  list-style: none;
+  width: 100%;
+  max-width: 1400px;
+  margin-inline: auto;
+  padding: 0 1.25rem 3.5rem;
+}
+@media (width >= 48rem) {
+  .mm-day-list { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-inline: 2rem; }
+}
+@media (width >= 80rem) {
+  .mm-day-list { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-inline: 3.5rem; }
+}
+.mm-day-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 0.75rem;
+}
+.mm-day-zoom {
+  position: absolute;
+  inset: 0;
+}
+.mm-day-cap {
+  margin-top: 1rem;
+}
+.mm-day-track {
+  display: none;
+}
+
+/* ───────────── Motion (time-based loops, hero only) ───────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .mm-petals {
+    display: block;
+  }
+  .mm-petal {
+    animation: mm-petal-fall var(--d) linear var(--delay) infinite;
+  }
+  .mm-petal > i {
+    animation: mm-petal-sway calc(var(--d) / 3) ease-in-out var(--delay) infinite alternate;
+  }
+  @media (width < 48rem) {
+    .mm-petal:nth-child(even) { display: none; }
+  }
+  .mm-hero-slide {
+    animation: mm-kenburns 16s ease-in-out infinite alternate;
+  }
+  /* Hero copy arrives once on load, staggered (text is never the LCP element: the photo is). */
+  .mm-load {
+    animation: mm-load 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(0.15s + var(--i, 0) * 0.12s);
+  }
+  /* Quick-access icons bounce once on hover. */
+  .group:hover .mm-icon-hop > svg {
+    animation: mm-icon-hop 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  /* The hero's pause button (and the server render, before JS) stops both loops. */
+  .mm-hero:not([data-playing="true"]) .mm-hero-slide,
+  .mm-hero:not([data-playing="true"]) .mm-petal,
+  .mm-hero:not([data-playing="true"]) .mm-petal > i {
+    animation-play-state: paused;
+  }
+}
+
+/* ───────────── Motion (scroll-driven) ───────────── */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Page scroll progress */
+    .mm-progress {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 50;
+      height: 3px;
+      background: linear-gradient(90deg, var(--saffron), var(--maroon));
+      transform-origin: 0 50%;
+      pointer-events: none;
+      animation: mm-progress linear both;
+      animation-timeline: scroll(root);
+    }
+    [dir="rtl"] .mm-progress {
+      transform-origin: 100% 50%;
+      background: linear-gradient(270deg, var(--saffron), var(--maroon));
+    }
+
+    /* Hero depth: copy rises and fades fastest, the photo drifts and zooms slowest.
+       The LCP image's opacity is never touched (transform only). */
+    .mm-depth-copy,
+    .mm-depth-bg {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 0 80vh;
+    }
+    .mm-depth-copy { animation-name: mm-depth-copy; }
+    .mm-depth-bg { animation-name: mm-depth-bg; transform-origin: 50% 30%; }
+
+    /* Generic reveals, staggered with --i (0, 1, 2…) */
+    .mm-rise,
+    .mm-slide,
+    .mm-pop {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 7%) entry calc(65% + var(--i, 0) * 7%);
+    }
+    .mm-rise { animation-name: mm-rise; }
+    .mm-slide { animation-name: mm-slide-in; }
+    .mm-pop { animation-name: mm-pop; }
+
+    /* Eyebrow rules draw out from the reading side. */
+    .mm-rule {
+      transform-origin: 0 50%;
+      animation: mm-rule linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 40%;
+    }
+    [dir="rtl"] .mm-rule { transform-origin: 100% 50%; }
+
+    /* Feature-trio cards tip up out of the page, one after another. */
+    .mm-tilt {
+      animation: mm-tilt linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 10%) entry calc(85% + var(--i, 0) * 10%);
+    }
+
+    /* Quick-access icons hop in as the strip enters. */
+    .mm-icon-hop {
+      display: inline-block;
+      animation: mm-icon-hop linear both;
+      animation-timeline: view();
+      animation-range: entry calc(10% + var(--i, 0) * 8%) entry calc(80% + var(--i, 0) * 8%);
+    }
+
+    /* A light sweeps across key buttons as they reach the middle of the screen. */
+    .mm-shine::before {
+      animation: mm-shine linear both;
+      animation-timeline: view();
+      animation-range: cover 35% cover 60%;
+    }
+
+    /* Map pins: a ripple spreads from each pin after it lands, tied to scroll like the drop. */
+    .mm-pulse::after {
+      animation: mm-pulse linear both;
+      animation-timeline: view();
+      animation-range: entry calc(95% + var(--i, 0) * 12%) cover calc(60% + var(--i, 0) * 6%);
+    }
+
+    /* World cards: staggered rise on the grid (md+), photo drifts inside its frame. */
+    @media (width >= 48rem) {
+      .mm-card-rise {
+        animation: mm-rise linear both;
+        animation-timeline: view();
+        animation-range: entry calc(var(--i, 0) * 9%) entry calc(60% + var(--i, 0) * 9%);
+      }
+    }
+    .mm-img-parallax {
+      animation: mm-img-parallax linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    /* Mobile horizontal row: the card nearest the middle is full size, the others recede. */
+    @media (width < 48rem) {
+      .mm-focus-card {
+        animation: mm-focus-card linear both;
+        animation-timeline: view(inline);
+        animation-range: cover 0% cover 100%;
+      }
+    }
+
+    /* Interest band: a faint river ripple drifts sideways as you scroll. */
+    .mm-waves::before {
+      content: "";
+      position: absolute;
+      inset: auto -200px 0 -200px;
+      height: 46px;
+      opacity: 0.09;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 100%, transparent 58%, #fff 60%, #fff 66%, transparent 68%) 0 0 / 40px 22px repeat-x,
+        radial-gradient(circle at 50% 100%, transparent 58%, #fff 60%, #fff 66%, transparent 68%) 20px 22px / 40px 22px repeat-x;
+      animation: mm-waves linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    /* Feature trio */
+    .mm-settle {
+      animation: mm-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+    }
+    .mm-bell {
+      transform-origin: 50% 0;
+      animation: mm-bell linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 50%;
+    }
+    .mm-pin {
+      animation: mm-pin-drop linear both;
+      animation-timeline: view();
+      animation-range: entry calc(30% + var(--i, 0) * 12%) entry calc(90% + var(--i, 0) * 12%);
+    }
+
+    /* Closing banner: photo moves slower than the page, words rise one after another. */
+    .mm-banner-img {
+      animation: mm-banner-img linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    .mm-word {
+      display: inline-block;
+      animation: mm-word linear both;
+      animation-timeline: view();
+      animation-range: entry calc(20% + var(--i, 0) * 10%) cover calc(35% + var(--i, 0) * 6%);
+    }
+
+    /* ── "A day at the Mela": pinned scroll story ──
+       The pin is 460vh tall; the stage sticks for 360vh (= `contain` 0–100%), 20% per moment. */
+    .mm-day-pin {
+      view-timeline-name: --mm-day;
+      height: 460vh;
+    }
+    .mm-day-stage {
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+      overflow: hidden;
+    }
+    /* Below lg the fixed bottom tab bar (bottom-tabs-view.tsx) would cover the captions and sun line. */
+    @media (width < 64rem) {
+      .mm-day-stage {
+        height: calc(100dvh - 4.25rem - env(safe-area-inset-bottom));
+      }
+    }
+    .mm-day-list {
+      position: absolute;
+      inset: 0;
+      display: block;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+    .mm-day-moment {
+      position: absolute;
+      inset: 0;
+    }
+    .mm-day-media {
+      position: absolute;
+      inset: 0;
+      aspect-ratio: auto;
+      border-radius: 0;
+    }
+    .mm-day-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgb(20 12 6 / 0.88) 0%, rgb(20 12 6 / 0.45) 38%, rgb(20 12 6 / 0) 65%);
+    }
+    .mm-day-cap {
+      position: absolute;
+      inset-inline: 0;
+      bottom: 4.75rem;
+      z-index: 1;
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      padding-inline: 1.25rem;
+    }
+    @media (width >= 48rem) {
+      .mm-day-cap { padding-inline: 2rem; bottom: 5.5rem; }
+    }
+    @media (width >= 80rem) {
+      .mm-day-cap { padding-inline: 3.5rem; }
+    }
+    .mm-day-media,
+    .mm-day-zoom,
+    .mm-day-cap,
+    .mm-day-sun {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --mm-day;
+    }
+    /* Each photo fades in over the previous one (which stays underneath: no dip to black). */
+    .mm-day-media {
+      animation-name: mm-fade-in;
+      animation-range: contain calc(var(--n) * 20% - 4%) contain calc(var(--n) * 20% + 2%);
+    }
+    .mm-day-moment:first-child .mm-day-media {
+      animation-name: none;
+    }
+    /* …and settles from a slight zoom while it is the current moment. */
+    .mm-day-zoom {
+      animation-name: mm-day-zoom;
+      animation-range: contain calc(var(--n) * 20% - 4%) contain calc(var(--n) * 20% + 20%);
+    }
+    .mm-day-cap {
+      animation-name: mm-cap-in-out;
+      animation-range: contain calc(var(--n) * 20%) contain calc(var(--n) * 20% + 20%);
+    }
+    .mm-day-moment:first-child .mm-day-cap {
+      animation-name: mm-cap-first;
+      animation-range: contain 0% contain 20%;
+    }
+    .mm-day-moment:last-child .mm-day-cap {
+      animation-name: mm-cap-last;
+      animation-range: contain 80% contain 100%;
+    }
+    /* The sun travels along the line from dawn to dusk. */
+    .mm-day-track {
+      display: block;
+      position: absolute;
+      inset-inline: 1.25rem;
+      bottom: 2.25rem;
+      z-index: 1;
+      height: 2px;
+      border-radius: 2px;
+      background: rgb(255 255 255 / 0.25);
+      overflow: hidden;
+    }
+    @media (width >= 48rem) {
+      .mm-day-track { inset-inline: 2rem; bottom: 2.75rem; }
+    }
+    @media (width >= 80rem) {
+      .mm-day-track { inset-inline: max(3.5rem, calc((100vw - 1400px) / 2 + 3.5rem)); }
+    }
+    .mm-day-sun {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, var(--saffron));
+      animation-name: mm-sun;
+      animation-range: contain 0% contain 100%;
+    }
+    [dir="rtl"] .mm-day-sun {
+      background: linear-gradient(270deg, transparent, var(--saffron));
+    }
+  }
+}

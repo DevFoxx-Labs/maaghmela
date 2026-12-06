@@ -24,6 +24,8 @@ type ButtonLinkProps = {
   size?: Size;
   arrow?: boolean;
   className?: string;
+  /** For CSS custom properties, e.g. the motion stagger `--i`. */
+  style?: React.CSSProperties;
 };
 
 /**
@@ -37,11 +39,13 @@ export function ButtonLink({
   size = "md",
   arrow = true,
   className = "",
+  style,
 }: ButtonLinkProps) {
   return (
     <Link
       href={href}
-      className={`group inline-flex min-h-11 items-center justify-center gap-2 max-w-full rounded-full text-center font-medium transition-colors duration-150 ${variants[variant]} ${sizes[size]} ${className}`}
+      style={style}
+      className={`group inline-flex min-h-11 items-center justify-center gap-2 max-w-full rounded-lg text-center font-medium transition-colors duration-150 ${variants[variant]} ${sizes[size]} ${className}`}
     >
       {children}
       {arrow && (

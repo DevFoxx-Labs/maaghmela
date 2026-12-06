@@ -67,7 +67,7 @@ export function ShareLocationButton() {
         type="button"
         onClick={locate}
         disabled={state.kind === "locating"}
-        className="inline-flex min-h-12 items-center gap-2 rounded-full bg-forest px-6 font-medium text-white hover:bg-forest-deep disabled:opacity-60"
+        className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-forest px-6 font-medium text-white hover:bg-forest-deep disabled:opacity-60"
       >
         <Icon icon={state.kind === "ready" ? Share08Icon : Location01Icon} size={20} />
         {state.kind === "locating" ? "Finding your location…" : "Share my location"}
@@ -82,7 +82,7 @@ export function ShareLocationButton() {
             <button
               type="button"
               onClick={() => copy(state.message)}
-              className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/70 px-4 font-medium text-ink hover:bg-ink hover:text-paper"
+              className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-lg border border-ink/70 px-4 font-medium text-ink hover:bg-ink hover:text-paper"
             >
               <Icon icon={Copy01Icon} size={18} />
               {state.copied ? "Copied" : "Copy message"}

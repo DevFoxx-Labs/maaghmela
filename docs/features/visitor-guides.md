@@ -126,6 +126,15 @@ Pages are static: **rebuild and redeploy after changing any of these.**
 
 Web only. Content lives in `lib/content/*.ts` as typed data, so a future app or `/api/guides` can serve the same text.
 
+## Lead photos
+
+Each guide page (Handbook, Sacred Sites, Snan Parva calendar and its 6 days, Kalpvas, Akharas, Journey, Etiquette, Safety Desk) shows a wide photo under its title, with the caption **"Illustrative image."** The photos are AI-generated (G-01). The Handbook's cards show a smaller version of each guide's photo.
+
+- Photo, alt text and caption per page: `lib/content/photos.ts` (keyed by page path or snan/place slug).
+- Places: only the Triveni Sangam and Bade Hanuman Mandir have one. Bade Hanuman's says "not a photograph of this temple". The other six show none until a real, licensed photo exists, because an AI picture of a real temple shows the wrong building.
+- A new guide must get a photo: `pnpm check:content` fails if a live Handbook card, guide or snan day has none.
+- The lead photo loads first (it is usually the largest thing on screen); card photos load lazily.
+
 ## How to test it by hand
 
 - [ ] `/snan-dates` shows 6 dated rows each marked "Provisional", the provisional note, the countdown and the `.ics` button; the intro says 15 January to 6 March 2027. View source: one `Event` (the Mela), no snan-day Events. The fact-check stamp says "still being checked".
@@ -145,6 +154,8 @@ Web only. Content lives in `lib/content/*.ts` as typed data, so a future app or 
 
 ## Known limits / open gaps
 
+- G-01 🟠: photos are AI-generated and illustrative; six places have none.
+
 - **G-17** 🟠: Mela start/end are official; the six snan dates are provisional (panchang) until the official notice, and the Mela helpline numbers are still missing.
 - **G-18** 🟠: facts on these pages are not yet checked by a person.
 - **G-19** 🟠: guide pages are English only.
@@ -153,6 +164,8 @@ Web only. Content lives in `lib/content/*.ts` as typed data, so a future app or 
 - **G-08**: `/search`, `/discover`, `/places` and others still don't exist. The header links to them, so the browser's prefetch logs 404s.
 
 ## Key files
+
+- Lead photos: `lib/content/photos.ts`, `LeadPhoto` in `components/guide/guide-article.tsx`, masters in `assets/photos/{guides,snan,places}/`.
 
 | Area | File |
 |---|---|

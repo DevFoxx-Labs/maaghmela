@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "@/components/i18n/link";
 import {
   Alert02Icon,
@@ -13,6 +14,7 @@ import { JsonLd } from "./json-ld";
 import { ContentInLanguages } from "@/components/i18n/translation-notes";
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, type Crumb } from "@/lib/seo";
 import type { Block, FactCheck, Guide } from "@/lib/content/types";
+import type { Photo } from "@/lib/content/photos";
 
 const dateFormat = new Intl.DateTimeFormat("en-IN", {
   day: "numeric",
@@ -31,14 +33,37 @@ type GuideArticleProps = {
   slots?: Record<string, React.ReactNode>;
   /** Extra JSON-LD objects (e.g. Event). Breadcrumb, Article and FAQ schema are added automatically. */
   structuredData?: unknown[];
+  /** Lead photo under the header (lib/content/photos.ts). Often the LCP element, so it loads eagerly. */
+  photo?: Photo;
 };
+
+/** Full-width lead photo: 16:9 on phones, 21:9 from 768 px, with its caption. */
+export function LeadPhoto({ photo }: { photo: Photo }) {
+  return (
+    <figure className="mt-8">
+      <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-sand md:aspect-[21/9]">
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          fill
+          sizes="(min-width: 1400px) 1360px, calc(100vw - 2.5rem)"
+          loading="eager"
+          fetchPriority="high"
+          placeholder="blur"
+          className="object-cover"
+        />
+      </div>
+      <figcaption className="mt-2 text-xs text-ink-subtle">{photo.caption}</figcaption>
+    </figure>
+  );
+}
 
 /**
  * Editorial reading layout for visitor guides: breadcrumb, title, direct-answer lead,
  * fact-check stamp, sticky table of contents, sections, FAQ and related links.
  * Server Component; ships no JavaScript of its own.
  */
-export function GuideArticle({ guide, slots = {}, structuredData = [] }: GuideArticleProps) {
+export function GuideArticle({ guide, slots = {}, structuredData = [], photo }: GuideArticleProps) {
   const crumbs: Crumb[] = [{ label: "Home", href: "/" }, ...guide.trail, { label: guide.title, href: guide.path }];
   const toc = [
     ...guide.sections.map((s) => ({ id: s.id, heading: s.heading })),
@@ -71,6 +96,8 @@ export function GuideArticle({ guide, slots = {}, structuredData = [] }: GuideAr
         </p>
         <FactCheckNote factCheck={guide.factCheck} />
       </header>
+
+      {photo && <LeadPhoto photo={photo} />}
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[14rem_minmax(0,1fr)] xl:gap-16">
         {/* Mobile: collapsed, so the first section (e.g. Call 112) stays near the top. */}

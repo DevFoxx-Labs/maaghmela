@@ -1,7 +1,8 @@
 "use client";
 
-import Image, { type StaticImageData } from "next/image";
+import Image, { getImageProps, type StaticImageData } from "next/image";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { preload } from "react-dom";
 import {
   ArrowLeft02Icon,
   ArrowRight02Icon,
@@ -10,9 +11,50 @@ import {
   PlayIcon,
 } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
+import { MarigoldPetals } from "./marigold-petals";
 import { format } from "@/lib/i18n/format";
 
-type Slide = { image: StaticImageData; alt: string; location: string };
+type Slide = { image: StaticImageData; mobileImage?: StaticImageData; alt: string; location: string };
+
+const IMAGE_CLASS = "object-cover object-[35%_50%] md:object-center";
+const PHONE = "(max-width: 767px)";
+const WIDER = "(min-width: 768px)";
+
+/**
+ * A slide with a portrait crop for phones and a landscape one from 768 px (art direction).
+ * The LCP slide preloads each source only for its own media query, so a phone never
+ * downloads the desktop picture and vice versa.
+ */
+function ArtDirectedImage({
+  image,
+  mobileImage,
+  alt,
+  lcp,
+}: {
+  image: StaticImageData;
+  mobileImage: StaticImageData;
+  alt: string;
+  lcp: boolean;
+}) {
+  const common = { alt, fill: true, sizes: "100vw" } as const;
+  const { props: phone } = getImageProps({ ...common, src: mobileImage });
+  const { props: wide } = getImageProps({
+    ...common,
+    src: image,
+    loading: lcp ? "eager" : "lazy",
+    fetchPriority: lcp ? "high" : undefined,
+  });
+  if (lcp) {
+    preload(phone.src, { as: "image", imageSrcSet: phone.srcSet, imageSizes: "100vw", media: PHONE, fetchPriority: "high" });
+    preload(wide.src, { as: "image", imageSrcSet: wide.srcSet, imageSizes: "100vw", media: WIDER, fetchPriority: "high" });
+  }
+  return (
+    <picture>
+      <source media={PHONE} srcSet={phone.srcSet} sizes="100vw" />
+      <img {...wide} alt={alt} className={IMAGE_CLASS} />
+    </picture>
+  );
+}
 
 export type CarouselLabels = { carouselLabel: string; previous: string; next: string; pause: string; play: string; slideOf: string };
 
@@ -83,7 +125,8 @@ export function HeroCarousel({
     <section
       aria-roledescription="carousel"
       aria-label={labels.carouselLabel}
-      className="relative isolate flex min-h-[max(34rem,78svh)] overflow-hidden bg-maroon text-white md:min-h-[clamp(27.5rem,42vw,35rem)]"
+      className="mm-hero relative isolate flex min-h-[max(34rem,78svh)] overflow-hidden bg-maroon text-white md:min-h-[clamp(27.5rem,42vw,35rem)]"
+      data-playing={playing}
       onPointerEnter={() => setHovered(true)}
       onPointerLeave={() => setHovered(false)}
       onFocus={() => setFocused(true)}
@@ -91,7 +134,8 @@ export function HeroCarousel({
         if (!e.currentTarget.contains(e.relatedTarget as Node)) setFocused(false);
       }}
     >
-      <div className="absolute inset-0 -z-10" aria-live={autoplay ? "off" : "polite"}>
+      {/* mm-depth-bg: the photo drifts slower than the page as the hero scrolls away (app/motion.css). */}
+      <div className="mm-depth-bg absolute inset-0 -z-10" aria-live={autoplay ? "off" : "polite"}>
         {slides.map((slide, i) => {
           const active = i === index;
           if (i > 0 && !restReady) return null;
@@ -102,17 +146,21 @@ export function HeroCarousel({
               aria-roledescription="slide"
               aria-label={`${format(labels.slideOf, { n: i + 1, total })}: ${slide.location}`}
               aria-hidden={!active}
-              className={`absolute inset-0 transition-opacity duration-700 ease-mela ${active ? "opacity-100" : "opacity-0"}`}
+              className={`mm-hero-slide absolute inset-0 transition-opacity duration-700 ease-mela ${active ? "opacity-100" : "opacity-0"}`}
             >
-              <Image
-                src={slide.image}
-                alt={slide.alt}
-                fill
-                sizes="100vw"
-                preload={i === 0}
-                loading={i === 0 ? "eager" : "lazy"}
-                className="object-cover object-[35%_50%] md:object-center"
-              />
+              {slide.mobileImage ? (
+                <ArtDirectedImage image={slide.image} mobileImage={slide.mobileImage} alt={slide.alt} lcp={i === 0} />
+              ) : (
+                <Image
+                  src={slide.image}
+                  alt={slide.alt}
+                  fill
+                  sizes="100vw"
+                  preload={i === 0}
+                  loading={i === 0 ? "eager" : "lazy"}
+                  className={IMAGE_CLASS}
+                />
+              )}
             </div>
           );
         })}
@@ -121,10 +169,11 @@ export function HeroCarousel({
           aria-hidden="true"
           className="absolute inset-0 bg-[linear-gradient(to_top,rgb(20_12_6/0.88)_0%,rgb(20_12_6/0.45)_55%,rgb(20_12_6/0.2)_100%)] md:bg-[linear-gradient(90deg,rgb(20_12_6/0.78)_0%,rgb(20_12_6/0.45)_42%,rgb(20_12_6/0)_72%)]"
         />
+        <MarigoldPetals />
       </div>
 
       <div className="container-mela flex flex-col justify-end pt-16 pb-6 md:justify-center md:py-12">
-        <div className="max-w-xl">{children}</div>
+        <div className="mm-depth-copy max-w-xl">{children}</div>
 
         <div className="mt-8 flex items-center justify-between gap-4 md:absolute md:end-[max(3.5rem,calc((100vw-1400px)/2+3.5rem))] md:bottom-8 md:mt-0 md:flex-col md:items-end md:justify-end">
           <p className="flex min-w-0 items-center gap-1.5 text-sm text-white/90">

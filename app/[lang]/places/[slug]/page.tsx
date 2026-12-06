@@ -3,6 +3,7 @@ import { getLocale } from "@/lib/i18n/server";
 import { notFound } from "next/navigation";
 import { Location01Icon } from "@hugeicons/core-free-icons";
 import { GuideArticle } from "@/components/guide/guide-article";
+import { placePhotos } from "@/lib/content/photos";
 import { Icon } from "@/components/ui/icon";
 import { placeGuide } from "@/lib/content/place-guide";
 import { directionsUrl, getPlace, places } from "@/lib/content/places";
@@ -42,7 +43,7 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
       href={directionsUrl(place)}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex min-h-11 items-center gap-2 rounded-full bg-forest px-5 text-sm font-medium text-white hover:bg-forest-deep"
+      className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-forest px-5 text-sm font-medium text-white hover:bg-forest-deep"
     >
       <Icon icon={Location01Icon} size={18} />
       Directions in Google Maps
@@ -50,5 +51,5 @@ export default async function PlacePage({ params }: PageProps<"/[lang]/places/[s
     </a>
   );
 
-  return <GuideArticle guide={guide} slots={{ directions }} structuredData={[placeLd]} />;
+  return <GuideArticle guide={guide} slots={{ directions }} structuredData={[placeLd]} photo={placePhotos[place.slug]} />;
 }

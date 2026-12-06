@@ -18,9 +18,11 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
-    qualities: [75],
-    // No 2048/3840: no source image is that wide (web-performance rule).
-    deviceSizes: [640, 828, 1080, 1280, 1920],
+    // 75 = default; 60 only for photos under a dark scrim (closing banner), where it is invisible.
+    qualities: [60, 75],
+    // Top size = the widest source photo (assets/photos/*, 1672 px). No widths above it:
+    // they would only repeat the same bytes in every srcset (web-performance rule).
+    deviceSizes: [640, 828, 1080, 1280, 1672],
   },
   async headers() {
     return [

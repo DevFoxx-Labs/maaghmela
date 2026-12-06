@@ -20,7 +20,7 @@ export function CookieBanner() {
   const reject = () => save(allChoices(false));
 
   const choiceButton =
-    "inline-flex h-11 flex-1 items-center justify-center rounded-full bg-forest px-5 text-[0.9375rem] font-medium text-white hover:bg-forest-deep sm:flex-none";
+    "inline-flex h-11 flex-1 items-center justify-center rounded-lg bg-forest px-5 text-[0.9375rem] font-medium text-white hover:bg-forest-deep sm:flex-none";
 
   return (
     <div
@@ -57,7 +57,7 @@ export function CookieBanner() {
         <button
           type="button"
           onClick={openPreferences}
-          className="inline-flex h-11 w-full items-center justify-center rounded-full px-4 text-[0.9375rem] font-medium text-ink underline underline-offset-4 hover:bg-sand sm:ms-auto sm:w-auto"
+          className="inline-flex h-11 w-full items-center justify-center rounded-lg px-4 text-[0.9375rem] font-medium text-ink underline underline-offset-4 hover:bg-sand sm:ms-auto sm:w-auto"
         >
           {t.customize}
         </button>

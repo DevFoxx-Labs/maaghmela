@@ -63,7 +63,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
       <body className="flex min-h-dvh flex-col pb-[calc(4.25rem+env(safe-area-inset-bottom))] lg:pb-0">
         <a
           href="#main"
-          className="sr-only z-50 rounded-full bg-forest px-4 py-2 text-white focus:not-sr-only focus:fixed focus:start-3 focus:top-3"
+          className="sr-only z-50 rounded-lg bg-forest px-4 py-2 text-white focus:not-sr-only focus:fixed focus:start-3 focus:top-3"
         >
           {t.chrome.skipToContent}
         </a>

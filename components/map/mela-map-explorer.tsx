@@ -364,7 +364,7 @@ export function MelaMapExplorer({ points, rivers }: { points: MapPoint[]; rivers
               type="button"
               aria-pressed={on}
               onClick={() => toggleCategory(c)}
-              className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-sm font-medium transition-colors ${
+              className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg border px-4 text-sm font-medium transition-colors ${
                 on ? "border-forest bg-forest text-white" : "border-line bg-paper-raised text-ink hover:bg-sand"
               }`}
             >
@@ -401,7 +401,7 @@ export function MelaMapExplorer({ points, rivers }: { points: MapPoint[]; rivers
             {picking && (
               <div className="absolute inset-x-3 top-3 z-10 flex items-center justify-between gap-3 rounded-lg bg-ink/90 px-4 py-2.5 text-sm text-paper shadow-lg">
                 <span>Tap the map where your camp is.</span>
-                <button type="button" onClick={() => setPicking(false)} className="min-h-11 rounded-full px-3 font-medium underline">
+                <button type="button" onClick={() => setPicking(false)} className="min-h-11 rounded-lg px-3 font-medium underline">
                   Cancel
                 </button>
               </div>
@@ -439,7 +439,7 @@ export function MelaMapExplorer({ points, rivers }: { points: MapPoint[]; rivers
                     href={directionsUrl(selected.mapsQuery)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-forest px-4 font-medium text-white hover:bg-forest-deep"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-forest px-4 font-medium text-white hover:bg-forest-deep"
                   >
                     <Icon icon={Navigation03Icon} size={16} />
                     Directions
@@ -472,7 +472,7 @@ export function MelaMapExplorer({ points, rivers }: { points: MapPoint[]; rivers
               type="button"
               disabled={!mapReady || locating === "finding"}
               onClick={locating === "off" ? startLocating : stopLocating}
-              className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-full bg-forest px-5 text-sm font-medium text-white hover:bg-forest-deep disabled:opacity-60"
+              className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-lg bg-forest px-5 text-sm font-medium text-white hover:bg-forest-deep disabled:opacity-60"
             >
               <Icon icon={LocationUser01Icon} size={18} />
               {locating === "finding" ? "Finding you…" : locating === "on" ? "Stop showing me" : "Show where I am"}
@@ -508,13 +508,13 @@ export function MelaMapExplorer({ points, rivers }: { points: MapPoint[]; rivers
                   className="min-h-11 w-full rounded-lg border border-line bg-paper-raised px-3 text-ink"
                 />
                 <div className="flex flex-wrap gap-2">
-                  <button type="submit" className="inline-flex min-h-11 items-center rounded-full bg-forest px-5 text-sm font-medium text-white hover:bg-forest-deep">
+                  <button type="submit" className="inline-flex min-h-11 items-center rounded-lg bg-forest px-5 text-sm font-medium text-white hover:bg-forest-deep">
                     Save as my camp
                   </button>
                   <button
                     type="button"
                     onClick={() => setPending(null)}
-                    className="inline-flex min-h-11 items-center rounded-full px-4 text-sm font-medium text-ink underline"
+                    className="inline-flex min-h-11 items-center rounded-lg px-4 text-sm font-medium text-ink underline"
                   >
                     Cancel
                   </button>
@@ -546,7 +546,7 @@ export function MelaMapExplorer({ points, rivers }: { points: MapPoint[]; rivers
                     type="button"
                     disabled={!mapReady}
                     onClick={() => reveal(camp, 16)}
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-ink/70 px-4 font-medium text-ink hover:bg-ink hover:text-paper disabled:opacity-60"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-ink/70 px-4 font-medium text-ink hover:bg-ink hover:text-paper disabled:opacity-60"
                   >
                     <Icon icon={TentIcon} size={16} />
                     Show on map
@@ -554,7 +554,7 @@ export function MelaMapExplorer({ points, rivers }: { points: MapPoint[]; rivers
                   <button
                     type="button"
                     onClick={shareCamp}
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-ink/70 px-4 font-medium text-ink hover:bg-ink hover:text-paper"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-ink/70 px-4 font-medium text-ink hover:bg-ink hover:text-paper"
                   >
                     <Icon icon={Share08Icon} size={16} />
                     Share with family
@@ -584,7 +584,7 @@ export function MelaMapExplorer({ points, rivers }: { points: MapPoint[]; rivers
                   {confirmRemove ? (
                     <span className="flex flex-wrap items-center gap-2" role="group" aria-label="Confirm removing your camp">
                       <span className="text-ink">Remove the saved camp?</span>
-                      <button type="button" onClick={deleteCamp} className="inline-flex min-h-11 items-center rounded-full bg-maroon px-4 font-medium text-white">
+                      <button type="button" onClick={deleteCamp} className="inline-flex min-h-11 items-center rounded-lg bg-maroon px-4 font-medium text-white">
                         Yes, remove
                       </button>
                       <button type="button" onClick={() => setConfirmRemove(false)} className="inline-flex min-h-11 items-center px-2 font-medium text-ink underline">
@@ -614,7 +614,7 @@ export function MelaMapExplorer({ points, rivers }: { points: MapPoint[]; rivers
                     type="button"
                     disabled={!mapReady}
                     onClick={() => setPicking(true)}
-                    className="inline-flex min-h-11 items-center rounded-full bg-forest px-4 font-medium text-white hover:bg-forest-deep disabled:opacity-60"
+                    className="inline-flex min-h-11 items-center rounded-lg bg-forest px-4 font-medium text-white hover:bg-forest-deep disabled:opacity-60"
                   >
                     Pick on the map
                   </button>
@@ -622,7 +622,7 @@ export function MelaMapExplorer({ points, rivers }: { points: MapPoint[]; rivers
                     <button
                       type="button"
                       onClick={() => setPending({ lat: me.lat, lng: me.lng })}
-                      className="inline-flex min-h-11 items-center rounded-full border border-ink/70 px-4 font-medium text-ink hover:bg-ink hover:text-paper"
+                      className="inline-flex min-h-11 items-center rounded-lg border border-ink/70 px-4 font-medium text-ink hover:bg-ink hover:text-paper"
                     >
                       I&apos;m at my camp now
                     </button>
@@ -662,7 +662,7 @@ export function MelaMapExplorer({ points, rivers }: { points: MapPoint[]; rivers
                     <button
                       type="button"
                       onClick={() => select(p, true)}
-                      className="inline-flex min-h-11 items-center rounded-full border border-ink/70 px-4 font-medium text-ink hover:bg-ink hover:text-paper"
+                      className="inline-flex min-h-11 items-center rounded-lg border border-ink/70 px-4 font-medium text-ink hover:bg-ink hover:text-paper"
                     >
                       Show on map
                     </button>
@@ -672,7 +672,7 @@ export function MelaMapExplorer({ points, rivers }: { points: MapPoint[]; rivers
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Directions to ${p.name} in Google Maps`}
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 font-medium text-ink hover:bg-sand"
+                    className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 font-medium text-ink hover:bg-sand"
                   >
                     <Icon icon={Navigation03Icon} size={16} />
                     Directions

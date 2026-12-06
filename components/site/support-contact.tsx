@@ -55,7 +55,7 @@ export function SupportContact({ variant = "panel" }: Props) {
         {c.phone && (
           <a
             href={`tel:${c.phone}`}
-            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-forest px-5 text-sm font-medium text-white hover:bg-forest-deep"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-forest px-5 text-sm font-medium text-white hover:bg-forest-deep"
           >
             <Icon icon={CallIcon} size={18} />
             Call {formatIndianPhone(c.phone)}
@@ -66,7 +66,7 @@ export function SupportContact({ variant = "panel" }: Props) {
             href={whatsappUrl(c.whatsapp)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/70 px-5 text-sm font-medium text-ink hover:bg-ink hover:text-paper"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-ink/70 px-5 text-sm font-medium text-ink hover:bg-ink hover:text-paper"
           >
             <Icon icon={WhatsappIcon} size={18} />
             WhatsApp us

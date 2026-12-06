@@ -8,7 +8,8 @@ import assert from "node:assert/strict";
 import { melaEdition, SNAN_SLUGS } from "../lib/content/edition.ts";
 import { getSnanDays, snanFactCheck, sortSnanDays } from "../lib/content/snan.ts";
 import { snanDayGuide } from "../lib/content/snan-day-guide.ts";
-import { guideIndex, guides, publicPaths } from "../lib/content/guides.ts";
+import { akharaGuides, guideIndex, guides, publicPaths } from "../lib/content/guides.ts";
+import { akharaPath, akharas } from "../lib/content/akharas.ts";
 import { melaHelplines, nationalHelplines, telHref } from "../lib/content/help.ts";
 import type { Block, Guide } from "../lib/content/types.ts";
 import { parseInline, isSafeHref } from "../lib/legal/inline.ts";
@@ -34,7 +35,7 @@ const SLOTS: Record<string, string[]> = {
 const SNAN_DAY_SLOTS = ["snan-date"];
 const PLACE_SLOTS = ["directions"];
 
-const allGuides: Guide[] = [...guides, ...getSnanDays().map(snanDayGuide), ...places.map(placeGuide)];
+const allGuides: Guide[] = [...guides, ...akharaGuides, ...getSnanDays().map(snanDayGuide), ...places.map(placeGuide)];
 const legalPaths = ["/legal", "/hi/legal", ...notices.flatMap((n) => [`/legal/${n.slug}`, `/hi/legal/${n.slug}`])];
 const knownPaths = new Set([...publicPaths(), ...legalPaths]);
 
@@ -295,4 +296,41 @@ test("bottom tabs point only to built pages and highlight the right tab", () => 
   assert.equal(activeTabHref(tabs, "/legal/privacy"), null);
   assert.equal(activeTabHref(tabs, "/helpers"), null, "prefix must end at a path boundary");
   assert.equal(activeTabHref(tabs, null), null);
+});
+
+// ── Akharas ─────────────────────────────────────────────────────────────────
+
+test("akharas: the Parishad's 13 (7 Shaiva, 3 Vaishnava, 3 Udasin/Nirmal), unique slugs, every page built", () => {
+  assert.equal(akharas.length, 13);
+  const count = (t: string) => akharas.filter((a) => a.tradition === t).length;
+  assert.deepEqual([count("shaiva"), count("vaishnava"), count("udasin")], [7, 3, 3]);
+  const slugs = akharas.map((a) => a.slug);
+  assert.equal(new Set(slugs).size, slugs.length, "duplicate akhara slug");
+  for (const a of akharas) {
+    assert.match(a.slug, /^[a-z0-9-]+-akhara$/, a.slug);
+    assert.ok(knownPaths.has(akharaPath(a.slug)), `${a.slug} page missing from publicPaths`);
+    assert.ok(a.summary.length <= 150, `${a.slug}: summary ${a.summary.length} chars`);
+    for (const v of Object.values(a.glance)) assert.ok(v && v.trim().length > 0, `${a.slug}: empty glance field`);
+    assert.ok(a.sections.some((s) => s.id === "at-prayagraj"), `${a.slug}: needs an "at-prayagraj" section`);
+    assert.ok(a.faqs.length >= 2, `${a.slug}: at least two FAQs`);
+  }
+  assert.ok(knownPaths.has("/discover/akharas"));
+});
+
+// ── Photos ──────────────────────────────────────────────────────────────────
+// lib/content/photos.ts imports image files, which Node cannot load, so it is read as text.
+test("photos: every live Handbook card, guide and snan day has a lead photo with alt text and a caption", () => {
+  const src = readFileSync(new URL("../lib/content/photos.ts", import.meta.url), "utf8");
+  const keys = new Set([...src.matchAll(/^ {2}"([^"]+)": \{$/gm)].map((m) => m[1]));
+  for (const g of guideIndex.filter((g) => g.available)) assert.ok(keys.has(g.href), `no photo for Handbook card ${g.href}`);
+  for (const g of guides) assert.ok(keys.has(g.path), `no photo for guide ${g.path}`);
+  for (const d of getSnanDays()) assert.ok(keys.has(d.slug), `no photo for snan day ${d.slug}`);
+  for (const k of keys) assert.ok(knownPaths.has(k) || getSnanDays().some((d) => d.slug === k) || places.some((p) => p.slug === k) || ["/guides/stay", "/guides/facilities"].includes(k), `photo key ${k} matches no page`);
+  const entries = src.split(/^ {2}"[^"]+": \{$/m).slice(1);
+  assert.equal(entries.length, keys.size);
+  for (const e of entries) {
+    const alt = /alt: "([^"]+)"/.exec(e)?.[1] ?? "";
+    assert.ok(alt.length >= 20 && alt.length <= 160, `alt text missing or too long: "${alt}"`);
+    assert.match(e, /caption: (ILLUSTRATIVE|NOT_THIS_TEMPLE)/, "every AI photo is captioned as illustrative");
+  }
 });

@@ -87,3 +87,20 @@ Full details: [docs/features/mela-map.md](features/mela-map.md).
 - [ ] Decide the order for translating guide pages (phase 2, G-25). Suggested: Safety Desk and Snan Parva Calendar in Hindi first.
 - [ ] Hindi is indexed in Google before its review (main audience). Confirm, or we set Hindi to `index: false` until reviewed.
 - [ ] Later: which non-Indian languages to add.
+
+## 2026-12-06 Generated photos
+
+See the change log entry "Generated photos across the site" and G-01.
+
+- [x] Commercial use of the generated photos: **owner confirmed on 2026-12-06 that they may be used commercially.** (Optional: tell us the AI tool's name so we can note it with the images.)
+- [ ] Real photos of the six temples/ghats that have none (Akshayvat, Saraswati Ghat, Mankameshwar, Shankar Viman Mandapam, Alopi Devi, Nagvasuki), and of Bade Hanuman Mandir: own shoot, or Wikimedia Commons with the licence noted. Put the file in `assets/images/` and tell us.
+- [ ] Originals are now 19.6 MB of WebP in `assets/images/` (was 138 MB of PNG). Our suggestion: commit them with `assets/photos/` (8.4 MB). The untouched PNGs were moved, not deleted, to `F:\DevFoxxLabsProjects20K27\maaghmela-originals-png` (outside the repo): copy them to Drive or another backup, then delete that folder yourself when you are happy.
+- [ ] Before launch, plan real photography of the Mela (with written consent for identifiable people) to replace the AI images over time.
+
+## 2026-12-06 The Akharas pages
+
+See `docs/features/discover-akharas.md`.
+
+- [ ] Have someone who knows the akharas (or the akharas' own offices) check the 14 pages, especially founding years, main seats and presiding deities (G-27). Once checked, `checkedOn` is set to that date in `lib/content/akharas.ts`.
+- [ ] Decide where "The Akharas" appears in the menus (header Discover menu and/or footer). This needs its name in all 23 languages; until then it is linked from the Pilgrim's Handbook and the Kalpvas page.
+- [ ] Optional: photos for the akhara pages. They need consent/licences for anyone identifiable; never photos of Naga sadhus without consent (G-01).

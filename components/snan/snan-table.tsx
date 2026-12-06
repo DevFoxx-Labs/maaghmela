@@ -78,7 +78,7 @@ export function SnanTable({ days }: { days: SnanDay[] }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`Add ${d.name} to Google Calendar`}
-                      className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-ink hover:bg-sand"
+                      className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-ink hover:bg-sand"
                     >
                       <Icon icon={CalendarAdd01Icon} size={18} className="text-saffron-icon" />
                       <span className="hidden sm:inline">Google Calendar</span>
@@ -95,7 +95,7 @@ export function SnanTable({ days }: { days: SnanDay[] }) {
         <a
           href="/snan-dates/calendar.ics"
           download
-          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/70 px-5 text-sm font-medium text-ink hover:bg-ink hover:text-paper"
+          className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-ink/70 px-5 text-sm font-medium text-ink hover:bg-ink hover:text-paper"
         >
           <Icon icon={Download04Icon} size={18} />
           Add all dates to your calendar (.ics)

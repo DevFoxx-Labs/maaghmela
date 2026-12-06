@@ -194,6 +194,39 @@ export const en = {
         "Sacred Geography",
       ],
     },
+    /** "A day at the Mela" scroll story. Same order as `dayAtTheMela.moments` in lib/content/home.ts. */
+    day: {
+      eyebrow: "A day at the Mela",
+      title: "From the first dip to the last lamp",
+      intro: "Scroll through one winter day on the sands of the Sangam.",
+      moments: [
+        {
+          time: "Before sunrise",
+          title: "The first dip",
+          body: "Pilgrims walk through the cold mist to bathe at the Sangam and offer water to the rising sun.",
+        },
+        {
+          time: "Morning",
+          title: "Boats among the gulls",
+          body: "Boatmen row families out to the confluence while winter gulls circle over the water.",
+        },
+        {
+          time: "Midday",
+          title: "Katha in the camps",
+          body: "Saints and teachers give discourses in the tents. Kalpvasis listen, chant and keep their vows.",
+        },
+        {
+          time: "Sunset",
+          title: "Across the pontoon bridges",
+          body: "Crowds cross the floating bridges between the sectors as the sun sinks into the haze.",
+        },
+        {
+          time: "Evening",
+          title: "Aarti and floating lamps",
+          body: "Lamps are raised at the ghats and leaf-cup diyas drift on the river as the tent city lights up.",
+        },
+      ],
+    },
     highlightsLabel: "Highlights",
     story: {
       eyebrow: "Featured story",

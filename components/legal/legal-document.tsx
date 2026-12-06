@@ -182,7 +182,7 @@ function BlockView({ block, lang }: { block: ResolvedBlock; lang: Lang }) {
       return (
         <CookiePreferencesButton
           label={block.label}
-          className="inline-flex h-11 items-center rounded-full border border-ink/70 px-5 text-sm font-medium text-ink hover:bg-ink hover:text-paper"
+          className="inline-flex h-11 items-center rounded-lg border border-ink/70 px-5 text-sm font-medium text-ink hover:bg-ink hover:text-paper"
         />
       );
     case "contact":

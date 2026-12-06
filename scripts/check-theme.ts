@@ -128,3 +128,26 @@ for (const id of PALETTE_IDS) {
     });
   }
 }
+
+/** Owner decision 2026-12-06: no pill-shaped buttons or links (DESIGN.md §3.5). */
+test("no pill-shaped buttons or links (rounded-full with horizontal padding)", async () => {
+  const { readdirSync, statSync } = await import("node:fs");
+  const { join } = await import("node:path");
+  const root = new URL("..", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1");
+  // Not buttons: the small "Guide" label chip on /guides and the name tag on map pins.
+  const allowed = [/eyebrow rounded-full bg-sand px-2/, /rounded-full border-2 border-white px-1\.5/];
+  const walk = (dir: string): string[] =>
+    readdirSync(dir).flatMap((f) => {
+      const p = join(dir, f);
+      return statSync(p).isDirectory() ? walk(p) : p.endsWith(".tsx") ? [p] : [];
+    });
+  const bad: string[] = [];
+  for (const file of [...walk(join(root, "app")), ...walk(join(root, "components"))]) {
+    readFileSync(file, "utf8").split("\n").forEach((line, i) => {
+      if (/rounded-full/.test(line) && /\b(px|pe|ps)-\d/.test(line) && !allowed.some((a) => a.test(line))) {
+        bad.push(`${file.slice(root.length)}:${i + 1}`);
+      }
+    });
+  }
+  assert.deepEqual(bad, [], "use rounded-lg for buttons and links");
+});

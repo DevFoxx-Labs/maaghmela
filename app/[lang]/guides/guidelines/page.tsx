@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { guideMetadata } from "@/lib/seo";
 import { getLocale } from "@/lib/i18n/server";
 import { GuideArticle } from "@/components/guide/guide-article";
+import { guidePhotos } from "@/lib/content/photos";
 import { guidelinesGuide } from "@/lib/content/guidelines";
 
 const guide = guidelinesGuide;
@@ -11,5 +12,5 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function GuidelinesPage() {
-  return <GuideArticle guide={guide} />;
+  return <GuideArticle guide={guide} photo={guidePhotos[guide.path]} />;
 }

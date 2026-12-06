@@ -1,5 +1,112 @@
 # Change log
 
+## 2026-12-06 — Feature-trio fix + more landing-page motion
+
+**What:** owner report: a black vertical line on the "People of the Mela" card (under "A day at the Mela"), the trio design needed fixing, and the page still felt under-animated.
+- **Bug (caused by the previous change):** the portrait's scroll zoom (`mm-settle`, 1.18 → 1) let the photo spill out of its frame past the maroon fade, so the photo's dark edge showed as a vertical line. The photo frames on the story and map cards now clip (`overflow-hidden`).
+- **Trio design:** softer, wider fades into the card colour; equal card heights on desktop (`min-h-72`); story and map cards get a shadow; every card lifts 4 px on hover and its photo zooms 5 %.
+- **More motion (CSS only, `app/motion.css`):**
+  - Hero text arrives once on load, staggered.
+  - Section titles (worlds, day story, plan, closing) rise word by word with the new `components/ui/split-words.tsx`.
+  - Eyebrow rules draw out from the reading side.
+  - Quick-access icons hop in, and bounce on hover.
+  - Trio cards tip up out of the page one after another (`perspective` + `rotateX`).
+  - Map pins send out a ripple after they land.
+  - A light sweeps across the "Open the Pilgrim's Handbook" and "Begin your yatra" buttons.
+  - The closing body and button rise after the headline.
+  - World cards lift and interest-chip thumbnails zoom on hover.
+  - The day story's captions show "01 / 05".
+- `ButtonLink` takes an optional `style` (for the `--i` stagger).
+
+**Threat model:** presentation only. No new input, data, package or third party. The same gates as before apply: reduced motion and missing scroll-timeline support give the static page. The only time-based animation added is the one-off hero load-in (0.8 s, under 5 s, so no pause control is needed).
+
+**Verified:**
+- `tsc --noEmit` and `pnpm lint` are clean. `check:content`, `check:i18n` and `check:theme` pass.
+- Headless Chromium 159 at 1440×900 and 390×844, with screenshots of the trio at five scroll points while it enters. The line is gone, the cards tip in turn, there is no sideways scroll, and the console is clean.
+
+**Not verified:** same as G-28 (Firefox, Safari, a real phone, Lighthouse).
+
+## 2026-12-06 — Animated landing page (CSS scroll-driven) + "A day at the Mela"
+
+**What:** owner request: a properly animated, interactive landing page with scroll animation and parallax for each section. Research covered 21st.dev (scroll/parallax/hero components), CSS scroll-driven animation support (Baseline since Firefox 159, Oct 2026) and Motion/GSAP guidance. Owner chose **CSS only**, the new "A day at the Mela" section, marigold petals over the hero, and the DESIGN.md §7 update. [Feature doc](../docs/features/home-page.md#motion).
+- **`app/motion.css`** (imported from `globals.css`), all `mm-*` classes, no JavaScript library:
+  - Scroll-progress bar.
+  - Hero: depth parallax (copy rises and fades, photo drifts and zooms; the LCP image is transformed, never faded), a slow Ken Burns zoom and **12 CSS marigold petals** (6 on phones). Both stop with the slideshow pause button (`data-playing`).
+  - Quick links: staggered rise. World cards: staggered rise, photo parallax inside the frame, and on mobile the middle card in the row is full size while the others recede (`view(inline)`).
+  - Interest band: chips slide in (mirrored for RTL) and a river ripple drifts behind them.
+  - Story portrait settles, the calendar bells swing, three pins drop onto the map card.
+  - Plan items rise and their icons pop. Closing banner: the photo moves slower than the page and the headline rises word by word.
+- **New section "A day at the Mela"** (`components/home/day-at-the-mela.tsx`, server component). It is pinned for 460vh and shows five moments from dawn snan to evening aarti, with photos cross-fading, captions in and out, and a sun line filling along the bottom. The stage stops above the mobile bottom tab bar. Without motion it is a card grid, and `sizes` follows the same media query.
+- **Text in all 23 languages:** `home.day` in every `lib/i18n/messages/*.ts`. The 22 translations are machine-assisted (G-26).
+- **Photos:** 5 new masters (`assets/photos/home/day-*.webp`, 0.9 MB) via `optimise-photos.py`, which now takes an optional target filter (`python -I scripts/images/optimise-photos.py home/day-`).
+- DESIGN.md §4.5a, §5 and §7 rewritten for the new motion rules.
+
+**Threat model:** presentational CSS and static server-rendered markup only. No new input, endpoint, package, cookie, storage, tracker or third party, so the notices and cookie registry are unchanged. Risks are accessibility (motion sickness, content hidden by a failed animation) and performance. All hiding or moving rules are gated by `prefers-reduced-motion: no-preference` **and** `@supports (animation-timeline: view())`, the page is complete without them, the only time-based loops have a pause control, and no JavaScript was added.
+
+**Verified:**
+- `tsc --noEmit` and `pnpm lint` are clean. `check:content` (18), `check:i18n` (12), `check:theme` (14), `check:seo` (9) and `check:legal` (11) all pass.
+- Headless Chromium 159 against the dev server at 1440×900 and 390×844, with screenshots of the hero, the worlds section, the day story at 0/12/30/50/70/90/100 % and the closing banner. Every moment appears in turn and the captions don't overlap. `scrollWidth == innerWidth` (no sideways scroll). Console clean.
+- With `prefers-reduced-motion: reduce`: static, everything visible, nothing pinned, the day story is a 3-column grid.
+
+**Not verified:**
+- `pnpm build` and Lighthouse (mobile median of 5 runs, before/after LCP/CLS).
+- Firefox and Safari by hand, 320 px, dark mode, RTL (Urdu) and a real phone. Logged as G-28.
+
+## 2026-12-06 — Photos: smaller originals, WebP masters
+
+**What:** owner request: shrink the 135 MB of originals and squeeze image delivery; owner confirmed the generated photos may be used commercially.
+- **Originals:** new `scripts/images/archive-originals.py` turns `assets/images/*.png` into full-size **WebP q92** with kebab-case names and skips exact duplicates. **138.4 MB → 19.6 MB** (51 images; 2 duplicates dropped). Lowest PSNR 36.4 dB, median ≈ 38.6 dB (visually lossless). The PNGs were **moved, not deleted**, to `F:\DevFoxxLabsProjects20K27\maaghmela-originals-png` (outside the repo).
+- **Masters:** `optimise-photos.py` now reads the WebP originals and writes **WebP q85** masters (bells: WebP with alpha). A full run clears stale masters first. Imports in `lib/content/home.ts`, `lib/content/photos.ts` and `feature-trio.tsx` switched to `.webp`. 42 masters, 8.4 MB (includes the five "A day at the Mela" photos from the parallel work on the home page).
+- **Delivery:** `qualities: [60, 75]`; the closing banner (under a 55 % dark scrim) is served at q60.
+- **Measured** (same pages, same widths, served by `next/image`): AVIF at 828 w **732 → 660 KB (−10 %)**, at 1280 w **1,425 → 1,276 KB (−10 %)**, WebP at 828 w **1,385 → 1,221 KB (−12 %)**; closing banner −42 %. "Before" from the production build, "after" from the dev server (same sharp optimiser), because the production build is currently blocked (below).
+
+**Threat model:** build-time image processing only; no new input, upload or remote URL. No new packages (Pillow + numpy were already installed; `next/image` uses the bundled sharp).
+
+**Verified:** `pnpm lint` clean; `check:content` (18), `check:seo`, `check:map`, `check:legal`, `check:theme` pass; bells served as 1.7 KB transparent AVIF. **Not verified:** `tsc` and `pnpm build` currently fail with 22 errors `Property 'day' is missing` in `lib/i18n/messages/*.ts` — that is the unfinished "A day at the Mela" work happening in parallel, not this change; `check:i18n` not run for the same reason. Lighthouse not run.
+
+## 2026-12-06 — Generated photos across the site
+
+**What:** owner request. The owner's 53 AI-generated photos (`assets/images/`, made from `docs/design/image-prompts.md`; 2 were duplicates) now replace the mockup crops and give the guide pages a lead photo.
+- **Pipeline:** new `scripts/images/optimise-photos.py` (Pillow) maps each original to a web master in `assets/photos/<area>/` — JPEG q85 progressive, at most 2× its largest display size (hero 1672 px, cards 1280, thumbnails 400). 135 MB of PNG → 8.8 MB. The bells art gets its magenta background keyed out to a transparent PNG. To swap a picture: change `MAP` and rerun.
+- **Home:** all 14 photos + bells replaced. The hero now has **its own wide slides 2–5** (no more re-cropped 4:3 world cards), and slide 1 is **art-directed**: a 4:5 portrait for phones, 16:9 from 768 px, through `<picture>` + `getImageProps`. Each source is preloaded only for its own `media` query, so a phone downloads only the phone picture. Blur placeholders on the world cards, story, map teaser and closing banner. The bells lost `mix-blend-multiply` (real transparency now) and stay hidden in dark mode.
+- **Guide pages:** new `LeadPhoto` in `components/guide/guide-article.tsx` (16:9 phone / 21:9 desktop, eager + `fetchPriority="high"` as it is usually the LCP, blur placeholder, "Illustrative image." caption). Shown on the Handbook, Sacred Sites, Snan Parva calendar + 6 snan days, Kalpvas, Akharas, Journey, Etiquette and Safety Desk. Handbook cards got 16:9 thumbnails (decorative `alt=""`, lazy), including the two "Coming soon" cards (muted).
+- **Places:** photos only for the Triveni Sangam and Bade Hanuman Mandir; the second is captioned "Illustrative image, not a photograph of this temple." The other six temples show none — an AI picture of a real temple shows the wrong building.
+- **Photo data** lives in `lib/content/photos.ts` (kept out of the text modules so the Node checks can still import them).
+- `next.config.ts`: `deviceSizes` top size 1920 → 1672, the widest source.
+- Removed `assets/placeholder/` (mockup crops).
+- New check in `scripts/check-content.ts`: every live Handbook card, guide and snan day has a photo; every photo key matches a page; alt 20–160 characters; every photo captioned as illustrative.
+
+**Threat model:** static images built at compile time; no upload, no user input, no remote URLs, so no SSRF or file-type risk. The images show no real person (AI) and are labelled as illustrative so no visitor takes them for real people or events (DESIGN.md §3.6). No personal data, trackers or third parties: notices and cookie registry unchanged.
+
+**Verified:** `tsc --noEmit` and `pnpm lint` clean; `check:content` (18), `check:seo`, `check:map`, `check:i18n`, `check:legal`, `check:theme` all pass; `pnpm build` OK (1,113 pages). Production server: `/`, `/guides`, `/places`, `/places/triveni-sangam`, `/places/alopi-devi-mandir` (no photo, as intended), `/snan-dates`, `/snan-dates/mauni-amavasya`, `/discover/kalpvas`, `/discover/akharas`, `/help`, `/guides/getting-there`, `/guides/guidelines`, `/hi/guides` all 200 with the expected images. Home HTML has two `<link rel=preload as=image>` with `media="(max-width: 767px)"` / `"(min-width: 768px)"`. Served hero: **82 KB AVIF** at 1672 w, phone **48 KB AVIF** at 828 w. Headless Edge screenshots at 1440 and 500 px look right. **Not measured:** Lighthouse mobile median (run before launch); 320 px and dark mode not checked visually (the browser extension was not connected; headless Edge cannot go below ~500 px wide).
+
+**Docs:** [home-page.md](../docs/features/home-page.md), [visitor-guides.md](../docs/features/visitor-guides.md), DESIGN.md §3.6, [image-prompts.md](../docs/design/image-prompts.md), G-01.
+
+## 2026-12-06 — The Akharas: overview + 13 akhara pages
+
+**What:** owner request: a detailed, documentary-style guide to the akharas, plus a dedicated page for each one. [Feature doc](../docs/features/discover-akharas.md).
+- **`/discover/akharas`** (~2,850 words) covers what an akhara is, its history (Adi Shankaracharya → armed ascetics → Vaishnava Anis → Udasin/Nirmal → 1954 Akhara Parishad), the 13 akharas in three linked tables, the three traditions, ranks and offices, Naga sadhus and initiation, Chhavni Pravesh and the Amrit Snan (2025 order), **akharas at the Magh Mela vs the Kumbh** (Dandi Bada, Acharya Bada, Khak Chowk), camp etiquette and a scam warning, and an FAQ.
+- **13 pages** at `/discover/akharas/<slug>` (7 Shaiva, 3 Vaishnava, 3 Udasin/Nirmal; ~410–980 words each, ~7,750 in all). Each has an "At a glance" table, history, belief and practice, the akhara at Prayagraj, an FAQ and related akharas. One template (`akhara-guide.ts`), text in `akharas-{shaiva,vaishnava,udasin}.ts`.
+- **Research:** web search (Wikipedia: Akhil Bharatiya Akhara Parishad, Akhara, Nirmohi, Mahanirvani, Udasin Bada/Naya, Nirmal, Kinnar Akhara, Swami Balanand, Sri Chand, Bade Hanuman Mandir; Incredible India (Juna); akhara websites (Bada Udasin, Panchagni); news: 2025 Amrit Snan order and renaming, All India Radio on Mauni Amavasya 2026, Amrit Vichar/Patrika on Magh Mela land allotment). Sources disagree on founding years and seats, so the pages give "tradition gives…" with the main accounts. No living office-bearers are named. `checkedOn` is null (G-27).
+- **Wiring:** registered in `guides.ts` (sitemap + "The Akharas" card on `/guides`), related link from Kalpvas, Article + FAQ + Organization JSON-LD. Not added to the header/footer (needs a 23-language section name: owner TODO).
+- **No new packages. No personal data, trackers or third parties**, so the DPDP notices and cookie registry are unchanged.
+
+**Threat model:** static, read-only content; no input, forms or third parties. Risks: (1) markup injection through content strings → text uses the safe inline syntax only, rendered by React; JSON-LD hex-escaped (prevent, `check:content`). (2) Unsafe or dead links → `check:content` checks every href (enforce). (3) Inaccurate or offensive claims about religious orders → hedged wording, no named living people, sources on every page, "still being checked" stamp, editor review G-27 (prevent + detect). (4) Visitors scammed by fake "akhara stays"/sadhus → warning box with 1930/cybercrime.gov.in.
+
+**Verified:**
+- `pnpm check:content` 17/17 (new "akharas" test: 13 = 7/3/3, unique slugs, every page in `publicPaths`, summaries ≤ 150, at-prayagraj section, ≥ 2 FAQs; existing dead-link and SEO-length tests now cover the 14 new pages). `check:seo` 9/9, `check:i18n` 12/12, `check:legal` 11/11. `tsc --noEmit` clean. `pnpm lint`: 0 errors (1 existing warning in `hero-carousel.tsx`). `pnpm build` OK (1,113 pages).
+- `next start`: `/discover/akharas`, `/discover/akharas/juna-akhara`, `/nirmal-akhara`, `/bada-udasin-akhara`, `/hi/discover/akharas`, `/guides` → 200. All 14 URLs in `sitemap.xml`. Akhara page has its title and Organization JSON-LD. `/discover/akharas/not-an-akhara` → 404 (the first streamed hit returned 200 + not-found UI + `noindex`, same as G-16).
+- **Not verified:** visual check at 320 px / dark mode in a browser, screen reader, Lighthouse. Facts not checked by a subject expert (G-27).
+
+**Docs:** new [discover-akharas.md](../docs/features/discover-akharas.md); index; G-16 widened; new G-27; owner-todo section.
+
+## 2026-12-06 — Plan for the People section (`/people`)
+
+**What:** owner request. Reviewed the app and researched the web to work out what an encyclopedia-style People section should contain. Docs only, no code. [Plan](../docs/plan/people-section.md).
+- Five groups: sacred orders (Kalpvasis, Dandibada, Acharyabada, Khak Chowk, Naga sadhus, Shankaracharyas, Kinnar Akhara…), keepers of the Sangam (Prayagwals, Nishad boatmen, barbers, traders), people who run the tent city, pilgrims, and historical figures.
+- Routes, a profile template, a `PersonEntry` data model, SEO/schema, DPDP rules (communities first; living individuals only with a consent record) and a 12-page MVP.
+- Lists the facts that still need checking (Twain 1896, Malaviya 1924, Dandi rules, 2027 dates come from `edition.ts` only).
+
 ## 2026-12-06 — Languages: English + all 22 Eighth-Schedule languages
 
 **What:** owner request. Visitors can read the site in English (default) or any Indian scheduled language, and the site remembers the choice (owner OK'd the cookie). [Feature doc](../docs/features/languages.md).

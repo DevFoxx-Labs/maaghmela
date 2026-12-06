@@ -3,7 +3,8 @@ import { ContentInLanguages } from "@/components/i18n/translation-notes";
 import { getLocale } from "@/lib/i18n/server";
 import Link from "@/components/i18n/link";
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
-import { Breadcrumbs, FactCheckNote } from "@/components/guide/guide-article";
+import { Breadcrumbs, FactCheckNote, LeadPhoto } from "@/components/guide/guide-article";
+import { guidePhotos } from "@/lib/content/photos";
 import { JsonLd } from "@/components/guide/json-ld";
 import { PlacesNearMe } from "@/components/places/places-near-me";
 import { Eyebrow } from "@/components/ui/eyebrow";
@@ -48,6 +49,8 @@ export default function PlacesPage() {
           <Icon icon={ArrowRight01Icon} size={16} />
         </Link>
       </header>
+
+      <LeadPhoto photo={guidePhotos["/places"]} />
 
       <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="space-y-10">

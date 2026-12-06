@@ -7,18 +7,18 @@ export function HeroSection({ hero }: { hero: HomeContent["hero"] }) {
   const { carouselLabel, previous, next, pause, play, slideOf } = hero;
   return (
     <HeroCarousel slides={hero.slides} labels={{ carouselLabel, previous, next, pause, play, slideOf }}>
-      <p className="eyebrow mb-3 tracking-[0.3em] text-white/90">{hero.eyebrow}</p>
-      <h1 className="font-serif text-[clamp(2.5rem,5vw,3.75rem)] leading-[1.05] font-bold text-balance">
+      <p className="mm-load eyebrow mb-3 tracking-[0.3em] text-white/90">{hero.eyebrow}</p>
+      <h1 className="mm-load [--i:1] font-serif text-[clamp(2.5rem,5vw,3.75rem)] leading-[1.05] font-bold text-balance">
         {hero.title}
       </h1>
-      <p className="mt-4 max-w-md text-[1.0625rem] leading-relaxed text-white/90">{hero.subtitle}</p>
+      <p className="mm-load [--i:2] mt-4 max-w-md text-[1.0625rem] leading-relaxed text-white/90">{hero.subtitle}</p>
 
       {/* Plain GET form: works without JavaScript. */}
-      <form action="/search" method="get" role="search" className="mt-6 max-w-[26rem]">
+      <form action="/search" method="get" role="search" className="mm-load [--i:3] mt-6 max-w-[26rem]">
         <label htmlFor="hero-search" className="sr-only">
           {hero.searchLabel}
         </label>
-        <div className="flex h-12 items-center rounded-full bg-paper-raised ps-1 pe-5 text-ink shadow-[0_8px_24px_-12px_rgb(0_0_0/0.5)] focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-white">
+        <div className="flex h-12 items-center rounded-lg bg-paper-raised ps-1 pe-5 text-ink shadow-[0_8px_24px_-12px_rgb(0_0_0/0.5)] focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-white">
           <button
             type="submit"
             aria-label={hero.searchLabel}
