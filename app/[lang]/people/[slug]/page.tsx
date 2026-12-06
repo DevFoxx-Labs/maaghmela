@@ -2,10 +2,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { GuideArticle } from "@/components/guide/guide-article";
 import { getLocale } from "@/lib/i18n/server";
+import type { Locale } from "@/lib/i18n/locales";
 import { guidePhotos } from "@/lib/content/photos";
-import { getPerson, people } from "@/lib/content/people";
+import { getPerson, people, PEOPLE_LOCALES, type PeopleLocale } from "@/lib/content/people";
 import { personGuide } from "@/lib/content/person-guide";
 import { absoluteUrl, guideMetadata } from "@/lib/seo";
+
+/** The People pages exist in English and Hindi; every other language sees English. */
+const contentLocale = (l: Locale): PeopleLocale => (l === "hi" ? "hi" : "en");
 
 export function generateStaticParams() {
   return people.map((p) => ({ slug: p.slug }));
@@ -15,7 +19,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/people/[sl
   const { slug } = await params;
   const person = getPerson(slug);
   if (!person) return {};
-  return guideMetadata(personGuide(person), await getLocale());
+  const lang = await getLocale();
+  return guideMetadata(personGuide(person, contentLocale(lang)), lang, PEOPLE_LOCALES);
 }
 
 /**
@@ -26,7 +31,8 @@ export default async function PersonPage({ params }: PageProps<"/[lang]/people/[
   const { slug } = await params;
   const person = getPerson(slug);
   if (!person) notFound();
-  const guide = personGuide(person);
+  const locale = contentLocale(await getLocale());
+  const guide = personGuide(person, locale);
   const h = person.history;
   const personLd =
     h && h.certainty === "history"
@@ -36,11 +42,19 @@ export default async function PersonPage({ params }: PageProps<"/[lang]/people/[
             "@type": "Person",
             name: person.name,
             alternateName: person.nameHi,
-            description: person.summary,
+            description: guide.description,
             url: absoluteUrl(guide.path),
             sameAs: [h.reference],
           },
         ]
       : [];
-  return <GuideArticle guide={guide} structuredData={personLd} photo={guidePhotos[guide.path]} />;
+  return (
+    <GuideArticle
+      guide={guide}
+      structuredData={personLd}
+      photo={guidePhotos[guide.path]}
+      contentLocale={locale}
+      available={PEOPLE_LOCALES}
+    />
+  );
 }

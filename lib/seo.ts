@@ -157,12 +157,13 @@ export function pageMetadata(p: PageSeo): Metadata {
 }
 
 /** Metadata for a visitor-guide page (snan dates, places, how to reach…). */
-export function guideMetadata(guide: Guide, lang: Locale = DEFAULT_LOCALE): Metadata {
+export function guideMetadata(guide: Guide, lang: Locale = DEFAULT_LOCALE, translated?: readonly Locale[]): Metadata {
   return pageMetadata({
     title: guide.metaTitle,
     description: guide.description,
     path: guide.path,
     lang,
+    translated,
     type: "article",
     modifiedTime: guide.updated,
   });
@@ -222,14 +223,14 @@ export function websiteJsonLd() {
 }
 
 /** Article schema for guide pages: headline and last-modified date (freshness signal). */
-export function articleJsonLd(guide: Pick<Guide, "title" | "description" | "path" | "updated">) {
+export function articleJsonLd(guide: Pick<Guide, "title" | "description" | "path" | "updated">, inLanguage = "en-IN") {
   return {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: guide.title.slice(0, 110),
     description: guide.description,
     dateModified: guide.updated,
-    inLanguage: "en-IN",
+    inLanguage,
     mainEntityOfPage: absoluteUrl(guide.path),
     isPartOf: { "@id": absoluteUrl(WEBSITE_ID) },
     ...(siteConfig.organisationConfigured

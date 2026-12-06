@@ -9,46 +9,66 @@ import { Icon } from "@/components/ui/icon";
 import { InlineText } from "@/components/ui/inline-text";
 import { getLocale } from "@/lib/i18n/server";
 import { guidePhotos } from "@/lib/content/photos";
-import { historicalPeople, PEOPLE_GROUP_ORDER, PEOPLE_PATH, PEOPLE_TITLES_PATH, people, peopleGroups, peoplePath } from "@/lib/content/people";
-import { peopleComingSoon, peopleHubFactCheck, peopleIntro, recogniseRows, timelineEvents, whoToAskRows } from "@/lib/content/people-hub";
+import { PEOPLE_GROUP_ORDER, PEOPLE_LOCALES, PEOPLE_PATH, PEOPLE_TITLES_PATH, peopleGroups, peoplePath, type PeopleLocale } from "@/lib/content/people";
+import { localizedPeople, peopleGroupsHi } from "@/lib/content/people-i18n";
+import { peopleHubEn, peopleHubFactCheck, type PeopleHubText } from "@/lib/content/people-hub";
+import { peopleHubHi } from "@/lib/content/hi/people-hub";
+import { articleLabels } from "@/lib/i18n/article-labels";
+import type { Locale } from "@/lib/i18n/locales";
 import { sections } from "@/lib/content/sections";
 import { absoluteUrl, breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
+/** The People pages exist in English and Hindi; every other language sees English. */
+const contentLocale = (l: Locale): PeopleLocale => (l === "hi" ? "hi" : "en");
+const hubText = (l: PeopleLocale): PeopleHubText => (l === "hi" ? peopleHubHi : peopleHubEn);
+
 export async function generateMetadata(): Promise<Metadata> {
+  const lang = await getLocale();
+  const { intro } = hubText(contentLocale(lang));
   return pageMetadata({
-    title: peopleIntro.metaTitle,
-    description: peopleIntro.description,
+    title: intro.metaTitle,
+    description: intro.description,
     path: PEOPLE_PATH,
-    lang: await getLocale(),
+    lang,
+    translated: PEOPLE_LOCALES,
   });
 }
 
 const h2 = "font-serif text-[clamp(1.5rem,2.4vw,1.875rem)] leading-tight font-bold text-ink";
 
+/** English name of an entry (shown under the Hindi name on Hindi cards). */
+const peopleHubEnName = (slug: string) => localizedPeople("en").find((p) => p.slug === slug)?.name ?? slug;
+
 type TimelineItem = { sortYear: number; when: string; text: string; href?: string; name?: string };
 
 /** Historical figures (from their pages) and other events, oldest first. */
-function timeline(): TimelineItem[] {
-  const figures: TimelineItem[] = historicalPeople().map((p) => ({
+function timeline(locale: PeopleLocale, events: PeopleHubText["timelineEvents"]): TimelineItem[] {
+  const figures: TimelineItem[] = localizedPeople(locale).filter((p) => p.history).map((p) => ({
     sortYear: p.history!.sortYear,
     when: p.history!.when,
     text: p.history!.connection,
     href: peoplePath(p.slug),
     name: p.name,
   }));
-  return [...figures, ...timelineEvents].sort((a, b) => a.sortYear - b.sortYear);
+  return [...figures, ...events].sort((a, b) => a.sortYear - b.sortYear);
 }
 
-export default function PeoplePage() {
+export default async function PeoplePage() {
+  const locale = contentLocale(await getLocale());
+  const { intro, recogniseRows, whoToAskRows, comingSoon, timelineEvents, ui } = hubText(locale);
+  const people = localizedPeople(locale);
+  const groups = locale === "hi" ? peopleGroupsHi : peopleGroups;
+  const labels = articleLabels(locale);
   const crumbs = [
-    { label: "Home", href: "/" },
-    { label: sections.people.label, href: PEOPLE_PATH },
+    { label: ui.home, href: "/" },
+    { label: locale === "hi" ? ui.section : sections.people.label, href: PEOPLE_PATH },
   ];
   const collectionLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: peopleIntro.title,
-    description: peopleIntro.description,
+    name: intro.title,
+    description: intro.description,
+    inLanguage: locale,
     url: absoluteUrl(PEOPLE_PATH),
     mainEntity: {
       "@type": "ItemList",
@@ -62,24 +82,24 @@ export default function PeoplePage() {
   };
 
   return (
-    <ContentInLanguages>
+    <ContentInLanguages available={PEOPLE_LOCALES}>
       <div className="container-mela py-8 md:py-12">
         <JsonLd data={breadcrumbJsonLd(crumbs)} />
         <JsonLd data={collectionLd} />
-        <Breadcrumbs crumbs={crumbs} />
+        <Breadcrumbs crumbs={crumbs} label={labels.breadcrumb} />
 
         <header className="mt-4 max-w-3xl">
-          <Eyebrow>{sections.people.label}</Eyebrow>
+          <Eyebrow>{crumbs[1].label}</Eyebrow>
           <h1 className="mt-2 font-serif text-[clamp(2.25rem,4vw,3rem)] leading-[1.1] font-bold break-words text-ink">
-            {peopleIntro.title}
+            {intro.title}
           </h1>
           <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink-muted">
-            <InlineText text={peopleIntro.lead} />
+            <InlineText text={intro.lead} />
           </p>
-          <FactCheckNote factCheck={peopleHubFactCheck} />
+          <FactCheckNote factCheck={peopleHubFactCheck} labels={labels} />
         </header>
 
-        <LeadPhoto photo={guidePhotos[PEOPLE_PATH]} />
+        <LeadPhoto photo={guidePhotos[PEOPLE_PATH]} labels={labels} />
 
         <div className="mt-10 space-y-12">
           {PEOPLE_GROUP_ORDER.map((group) => {
@@ -88,9 +108,9 @@ export default function PeoplePage() {
             return (
               <section key={group} aria-labelledby={`group-${group}`}>
                 <h2 id={`group-${group}`} className={h2}>
-                  {peopleGroups[group].label}
+                  {groups[group].label}
                 </h2>
-                <p className="mt-2 max-w-3xl text-ink-muted">{peopleGroups[group].summary}</p>
+                <p className="mt-2 max-w-3xl text-ink-muted">{groups[group].summary}</p>
                 <ul className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                   {list.map((p) => (
                     <li key={p.slug}>
@@ -106,9 +126,13 @@ export default function PeoplePage() {
                             className="flip-rtl mt-1 shrink-0 text-saffron-icon transition-transform duration-150 group-hover:translate-x-0.5"
                           />
                         </span>
-                        <span lang="hi" className="text-sm text-ink-subtle">
-                          {p.nameHi}
-                          {p.history && <span lang="en"> · {p.history.when}</span>}
+                        <span className="text-sm text-ink-subtle">
+                          {locale === "hi" ? (
+                            <span lang="en">{peopleHubEnName(p.slug)}</span>
+                          ) : (
+                            <span lang="hi">{p.nameHi}</span>
+                          )}
+                          {p.history && <span> · {p.history.when}</span>}
                         </span>
                         <span className="mt-2 text-sm text-ink-muted">{p.summary}</span>
                       </Link>
@@ -121,11 +145,11 @@ export default function PeoplePage() {
 
           <section aria-labelledby="timeline" className="max-w-4xl">
             <h2 id="timeline" className={h2}>
-              The Mela through time
+              {ui.timeline}
             </h2>
-            <p className="mt-2 mb-5 text-ink-muted">From the sages of Magh to the city of today. Early dates are tradition.</p>
+            <p className="mt-2 mb-5 text-ink-muted">{ui.timelineIntro}</p>
             <ol className="relative space-y-5 border-s-2 border-line ps-6">
-              {timeline().map((t) => (
+              {timeline(locale, timelineEvents).map((t) => (
                 <li key={`${t.sortYear}-${t.when}-${t.name ?? t.text.slice(0, 12)}`} className="relative">
                   <span aria-hidden="true" className="absolute top-1.5 -start-[1.95rem] size-3 rounded-full border-2 border-paper bg-saffron-icon" />
                   <p className="eyebrow text-saffron-text">{t.when}</p>
@@ -149,28 +173,26 @@ export default function PeoplePage() {
 
           <section aria-labelledby="whos-who" className="max-w-4xl">
             <h2 id="whos-who" className={h2}>
-              Who&rsquo;s who at a glance
+              {ui.whosWho}
             </h2>
-            <p className="mt-2 mb-5 text-ink-muted">What to look for when you walk through the Mela.</p>
-            <BlockView
-              block={{ type: "table", caption: "How to recognise the people of the Mela", head: ["Who", "What you will see", "Who they are"], rows: recogniseRows }}
-            />
+            <p className="mt-2 mb-5 text-ink-muted">{ui.whosWhoIntro}</p>
+            <BlockView block={{ type: "table", caption: ui.recogniseCaption, head: ui.recogniseHead, rows: recogniseRows }} labels={labels} />
             <p className="mt-4 text-sm text-ink-muted">
-              <InlineText text="Every Mela also sees people dressed as sadhus who ask for money. Give only at a camp's own counter. See [Mela Etiquette & Packing](/guides/guidelines)." />
+              <InlineText text={ui.fakesNote} />
             </p>
           </section>
 
           <section aria-labelledby="who-to-ask" className="max-w-4xl">
             <h2 id="who-to-ask" className={h2}>
-              Who to go to for what
+              {ui.whoToAsk}
             </h2>
-            <p className="mt-2 mb-5 text-ink-muted">The right person for the most common needs at the Mela.</p>
-            <BlockView block={{ type: "table", caption: "Who to go to for what", head: ["You need", "Go to"], rows: whoToAskRows }} />
+            <p className="mt-2 mb-5 text-ink-muted">{ui.whoToAskIntro}</p>
+            <BlockView block={{ type: "table", caption: ui.whoToAsk, head: ui.whoToAskHead, rows: whoToAskRows }} labels={labels} />
           </section>
 
           <section aria-labelledby="glossary">
             <h2 id="glossary" className="sr-only">
-              Glossary
+              {ui.glossary}
             </h2>
             <Link
               href={PEOPLE_TITLES_PATH}
@@ -179,27 +201,25 @@ export default function PeoplePage() {
               <Icon icon={BookOpen01Icon} size={28} className="mt-0.5 shrink-0 text-saffron-icon" />
               <span>
                 <span className="flex items-center gap-2 font-serif text-xl font-bold text-ink">
-                  Titles and terms of the Mela
+                  {ui.glossaryTitle}
                   <Icon
                     icon={ArrowRight01Icon}
                     size={20}
                     className="flip-rtl shrink-0 text-saffron-icon transition-transform duration-150 group-hover:translate-x-0.5"
                   />
                 </span>
-                <span className="mt-1 block text-sm text-ink-muted">
-                  Mahant, Mahamandaleshwar, Jagadguru, Bairagi, danda, dhuni, tilak: what they mean and how to greet saints.
-                </span>
+                <span className="mt-1 block text-sm text-ink-muted">{ui.glossaryBody}</span>
               </span>
             </Link>
           </section>
 
           <section aria-labelledby="coming" className="max-w-4xl border-t border-line pt-8">
             <h2 id="coming" className="eyebrow text-saffron-text">
-              Still to come
+              {ui.comingTitle}
             </h2>
-            <p className="mt-3 text-ink-muted">{peopleComingSoon.join(" · ")}</p>
+            <p className="mt-3 text-ink-muted">{comingSoon.join(" · ")}</p>
             <p className="mt-4 text-sm text-ink-muted">
-              <InlineText text="These pages describe communities and roles, not individuals, and we don't name living office-bearers. Pictures on this site are illustrative. To correct something or ask for a picture to be removed, use the [rights and grievance page](/legal/grievance)." />
+              <InlineText text={ui.privacyNote} />
             </p>
           </section>
         </div>

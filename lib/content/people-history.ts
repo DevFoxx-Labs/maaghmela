@@ -164,7 +164,7 @@ export const historyPeople: PersonEntry[] = [
     name: "Xuanzang (Hiuen Tsang)",
     nameHi: "ह्वेनसांग",
     summary: "The Chinese Buddhist pilgrim who visited Prayag around 643 CE and left the oldest eyewitness description of pilgrims bathing at the confluence.",
-    lead: "**Xuanzang** (ह्वेनसांग, also written **Hiuen Tsang**), 602–664 CE, was a Chinese Buddhist monk who travelled across India between 629 and 645 to study and collect Buddhist texts. His record of the journey describes **Prayag** (which he calls *Po-lo-ye-kia*) and the great assembly of giving held there by King [Harshavardhana](/people/harshavardhana). It also notes that crowds bathed at the confluence of the two rivers to wash away their sins. This is the **oldest eyewitness description** of a gathering of pilgrims at the Sangam.",
+    lead: "**Xuanzang** (ह्वेनसांग, also written **Hiuen Tsang**), 602–664 CE, was a Chinese Buddhist monk who travelled across India between 629 and 645 to study and collect Buddhist texts. His record of the journey describes **Prayag** (which he calls Po-lo-ye-kia) and the great assembly of giving held there by King [Harshavardhana](/people/harshavardhana). It also notes that crowds bathed at the confluence of the two rivers to wash away their sins. This is the **oldest eyewitness description** of a gathering of pilgrims at the Sangam.",
     history: {
       alsoKnownAs: "Hiuen Tsang, Yuan Chwang",
       lived: "602–664 CE; in India 629–645",
@@ -233,7 +233,7 @@ export const historyPeople: PersonEntry[] = [
     name: "Chaitanya Mahaprabhu",
     nameHi: "चैतन्य महाप्रभु",
     summary: "The Bengali saint of Krishna-bhakti who bathed at the Magh Mela in Prayag and taught Rupa Goswami there for ten days.",
-    lead: "**Chaitanya Mahaprabhu** (चैतन्य महाप्रभु), 1486–1534, was the saint of Bengal whose ecstatic devotion to Krishna gave rise to the **Gaudiya Vaishnava** tradition. On his journeys to and from Vrindavan he stopped at **Prayag**, and his Bengali biography, the *Chaitanya Charitamrita*, records a visit at the time of the **Magh Mela**, with a bath on **Makar Sankranti**. It also tells how he taught his disciple **Rupa Goswami** at Prayag for ten days, teachings that shaped one of the great traditions of Indian devotion.",
+    lead: "**Chaitanya Mahaprabhu** (चैतन्य महाप्रभु), 1486–1534, was the saint of Bengal whose ecstatic devotion to Krishna gave rise to the **Gaudiya Vaishnava** tradition. On his journeys to and from Vrindavan he stopped at **Prayag**, and his Bengali biography, the Chaitanya Charitamrita, records a visit at the time of the **Magh Mela**, with a bath on **Makar Sankranti**. It also tells how he taught his disciple **Rupa Goswami** at Prayag for ten days, teachings that shaped one of the great traditions of Indian devotion.",
     history: {
       lived: "1486–1534",
       connection: "Bathed at the Magh Mela and taught Rupa Goswami at Prayag",
@@ -250,11 +250,11 @@ export const historyPeople: PersonEntry[] = [
         blocks: [
           {
             type: "p",
-            text: "Historians cite the *Chaitanya Charitamrita* as evidence that, in the early 16th century, the great gathering at Prayag was a **yearly Magh Mela**, not a twelve-year Kumbh: it describes Chaitanya bathing at the confluence on Makar Sankranti. Sources give **1514** for this visit.",
+            text: "Historians cite the Chaitanya Charitamrita as evidence that, in the early 16th century, the great gathering at Prayag was a **yearly Magh Mela**, not a twelve-year Kumbh: it describes Chaitanya bathing at the confluence on Makar Sankranti. Sources give **1514** for this visit.",
           },
           {
             type: "p",
-            text: "The same biography describes how, on his way back from Vrindavan, crowds followed him to the temple of **Bindu Madhav** at Prayag, and how **Rupa Goswami** came to meet him there. For **ten days** by the river, Chaitanya taught Rupa the principles of **bhakti**, devotional love for Krishna, which Rupa later set out in his *Bhakti-rasamrita-sindhu*. Sources date this meeting to about **1516**.",
+            text: "The same biography describes how, on his way back from Vrindavan, crowds followed him to the temple of **Bindu Madhav** at Prayag, and how **Rupa Goswami** came to meet him there. For **ten days** by the river, Chaitanya taught Rupa the principles of **bhakti**, devotional love for Krishna, which Rupa later set out in his Bhakti-rasamrita-sindhu. Sources date this meeting to about **1516**.",
           },
         ],
       },
@@ -336,7 +336,7 @@ export const historyPeople: PersonEntry[] = [
         blocks: [
           {
             type: "p",
-            text: "Tulsidas is usually said to have been born at **Rajapur** on the Yamuna, in what is now Chitrakoot district, not far from Prayag; another tradition says Soron. He spent much of his life in **Varanasi** and **Ayodhya**, and began the Ramcharitmanas around **1574**. He also wrote the *Hanuman Chalisa* (traditionally attributed to him), the *Vinaya Patrika* and the *Kavitavali*.",
+            text: "Tulsidas is usually said to have been born at **Rajapur** on the Yamuna, in what is now Chitrakoot district, not far from Prayag; another tradition says Soron. He spent much of his life in **Varanasi** and **Ayodhya**, and began the Ramcharitmanas around **1574**. He also wrote the Hanuman Chalisa (traditionally attributed to him), the Vinaya Patrika and the Kavitavali.",
           },
           {
             type: "p",
@@ -447,7 +447,7 @@ export const historyPeople: PersonEntry[] = [
     name: "Mark Twain",
     nameHi: "मार्क ट्वेन",
     summary: "The American writer who saw the Magh Mela from the ramparts of the fort in 1896 and wrote about the faith of its pilgrims.",
-    lead: "**Mark Twain** (मार्क ट्वेन), the American author of *Tom Sawyer* and *Huckleberry Finn*, reached Allahabad in **early February 1896** on a lecture tour around the world. From the ramparts of the fort he saw the tent city on the sands and the crowds bathing at the confluence, and in his travel book ***Following the Equator*** (1897) he wrote one of the best-known foreign descriptions of the Mela, marvelling at the faith of pilgrims who had walked for months to bathe there.",
+    lead: "**Mark Twain** (मार्क ट्वेन), the American author of Tom Sawyer and Huckleberry Finn, reached Allahabad in **early February 1896** on a lecture tour around the world. From the ramparts of the fort he saw the tent city on the sands and the crowds bathing at the confluence, and in his travel book **Following the Equator** (1897) he wrote one of the best-known foreign descriptions of the Mela, marvelling at the faith of pilgrims who had walked for months to bathe there.",
     history: {
       alsoKnownAs: "Samuel Langhorne Clemens",
       lived: "1835–1910",
@@ -533,7 +533,7 @@ export const historyPeople: PersonEntry[] = [
         blocks: [
           {
             type: "p",
-            text: "The chronology of Malaviya's life kept by the Malaviya Mission lists a **\"Satyagraha at Sangam, Allahabad\"** in 1924, and Nehru's *An Autobiography* includes an episode on **Malaviya's satyagraha at the Kumbh**. By the twelve-year cycle, 1924 was an **Ardh Kumbh** year at Prayag.",
+            text: "The chronology of Malaviya's life kept by the Malaviya Mission lists a **\"Satyagraha at Sangam, Allahabad\"** in 1924, and Nehru's An Autobiography includes an episode on **Malaviya's satyagraha at the Kumbh**. By the twelve-year cycle, 1924 was an **Ardh Kumbh** year at Prayag.",
           },
           {
             type: "callout",
@@ -551,7 +551,7 @@ export const historyPeople: PersonEntry[] = [
             type: "ul",
             items: [
               "**Born** in Allahabad in 1861 into a family of Sanskrit scholars; studied in Allahabad and Calcutta.",
-              "**Journalist and lawyer**: founded the Hindi weekly *Abhyudaya* and the English daily *The Leader* in Allahabad, and practised at the Allahabad High Court.",
+              "**Journalist and lawyer**: founded the Hindi weekly Abhyudaya and the English daily The Leader in Allahabad, and practised at the Allahabad High Court.",
               "**Congress leader**: four times president of the Indian National Congress.",
               "**Educator**: founded Banaras Hindu University in Varanasi in 1916 and was its vice-chancellor for nearly twenty years.",
               "**Died** in Allahabad in 1946. Awarded the Bharat Ratna, posthumously, in 2015.",
@@ -594,7 +594,7 @@ export const historyPeople: PersonEntry[] = [
     name: "Rishi Yajnavalkya",
     nameHi: "ऋषि याज्ञवल्क्य",
     summary: "The Vedic sage who, in the Ramcharitmanas, stays on at Prayag after the month of Magh and tells Bharadwaj the story of Rama.",
-    lead: "**Yajnavalkya** (याज्ञवल्क्य) is one of the most celebrated sages of the Vedic tradition: a teacher in the **Brihadaranyaka Upanishad**, credited with the **Shukla Yajurveda** and the law book *Yajnavalkya Smriti*. In Tulsidas's **Ramcharitmanas**, he is among the sages who come to Prayag for the month of Magh, and when the others leave, he stays on at [Bharadwaj's](/people/bharadwaj) ashram and tells him the story of Rama, the frame in which much of the poem is told.",
+    lead: "**Yajnavalkya** (याज्ञवल्क्य) is one of the most celebrated sages of the Vedic tradition: a teacher in the **Brihadaranyaka Upanishad**, credited with the **Shukla Yajurveda** and the law book Yajnavalkya Smriti. In Tulsidas's **Ramcharitmanas**, he is among the sages who come to Prayag for the month of Magh, and when the others leave, he stays on at [Bharadwaj's](/people/bharadwaj) ashram and tells him the story of Rama, the frame in which much of the poem is told.",
     history: {
       lived: "Vedic age (tradition)",
       connection: "In the Ramcharitmanas, stays at Prayag after Magh and tells Bharadwaj the story of Rama",
@@ -611,7 +611,7 @@ export const historyPeople: PersonEntry[] = [
         blocks: [
           {
             type: "p",
-            text: "In the **Brihadaranyaka Upanishad**, Yajnavalkya debates the learned men of King Janaka's court and teaches his wife **Maitreyi** about the Self (atman). His teaching of *neti neti* (\"not this, not this\") is one of the best-known in Indian philosophy. His other wife, **Katyayani**, and his debate with the woman philosopher **Gargi** are also told there.",
+            text: "In the **Brihadaranyaka Upanishad**, Yajnavalkya debates the learned men of King Janaka's court and teaches his wife **Maitreyi** about the Self (atman). His teaching of neti neti (\"not this, not this\") is one of the best-known in Indian philosophy. His other wife, **Katyayani**, and his debate with the woman philosopher **Gargi** are also told there.",
           },
         ],
       },
@@ -811,7 +811,7 @@ export const historyPeople: PersonEntry[] = [
         blocks: [
           {
             type: "p",
-            text: "Ramananda's dates are uncertain; scholars place him between the late 14th and the 15th century. According to the *Bhaktamal* of Nabhadas, he studied under **Raghavananda**, a teacher of the Ramanuja tradition, and settled in Varanasi. He taught devotion to Rama in the language of the people rather than Sanskrit alone, and is said to have accepted disciples regardless of caste.",
+            text: "Ramananda's dates are uncertain; scholars place him between the late 14th and the 15th century. According to the Bhaktamal of Nabhadas, he studied under **Raghavananda**, a teacher of the Ramanuja tradition, and settled in Varanasi. He taught devotion to Rama in the language of the people rather than Sanskrit alone, and is said to have accepted disciples regardless of caste.",
           },
           {
             type: "p",

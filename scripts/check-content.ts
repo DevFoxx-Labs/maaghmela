@@ -10,6 +10,12 @@ import { getSnanDays, snanFactCheck, sortSnanDays } from "../lib/content/snan.ts
 import { snanDayGuide } from "../lib/content/snan-day-guide.ts";
 import { akharaGuides, guideIndex, guides, peopleGuides, publicPaths } from "../lib/content/guides.ts";
 import { PEOPLE_PATH, PEOPLE_TITLES_PATH, people, peoplePath } from "../lib/content/people.ts";
+import { peopleHi } from "../lib/content/people-i18n.ts";
+import { personGuide } from "../lib/content/person-guide.ts";
+import { peopleHubEn } from "../lib/content/people-hub.ts";
+import { peopleHubHi } from "../lib/content/hi/people-hub.ts";
+import { peopleTitlesGuide } from "../lib/content/people-titles.ts";
+import { peopleTitlesGuideHi } from "../lib/content/hi/people-titles.ts";
 import { peopleComingSoon, peopleHubFactCheck, peopleIntro, recogniseRows, timelineEvents, whoToAskRows } from "../lib/content/people-hub.ts";
 import { akharaPath, akharas } from "../lib/content/akharas.ts";
 import { melaHelplines, nationalHelplines, telHref } from "../lib/content/help.ts";
@@ -375,22 +381,101 @@ test("people: unique slugs, every page built, hub tables link only to real pages
   for (const s of peopleHubFactCheck.sources) assert.match(s.href, /^https:\/\//);
   for (const e of timelineEvents) {
     assert.ok(Number.isInteger(e.sortYear) && e.when.length <= 12, `timeline: ${e.when}`);
-    assert.ok(!/(January|February|March|April|May|June|July|August|September|October|November|December)/.test(e.text + e.when), "timeline: years only");
+    assert.ok(!/\b(January|February|March|April|May|June|July|August|September|October|November|December)\b/.test(e.text + e.when), "timeline: years only");
   }
   for (const c of peopleComingSoon) assert.ok(!/[\[\]/]/.test(c), "coming-soon items are plain text, never links");
 });
+
+/** A day and a month ("15 January", "January 15"). A month with a year ("February 1896") is allowed. */
+const MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December";
+const PEOPLE_DATE = new RegExp(String.raw`\b\d{1,2}(st|nd|rd|th)? (${MONTHS})\b|\b(${MONTHS}) \d{1,2}\b`);
+/** A 10-digit mobile number or a +91 prefix. */
+const PHONE = /\b\d{10}\b|\+91/;
 
 test("people: living individuals only with a consent record; no Mela dates or phone numbers typed in", () => {
   for (const p of people) {
     if (p.kind === "individual") assert.match(p.consentRecordId ?? "", /^\S{4,}$/, `${p.slug}: individual profile without consentRecordId`);
   }
-  const month = /\d{1,2}(st|nd|rd|th)? (January|February|March|December)|(January|February|March|December) \d{1,2}/;
   for (const g of peopleGuides) {
     for (const t of guideTexts(g)) {
-      assert.ok(!month.test(t), `${g.path}: a calendar date is typed in ("${t.slice(0, 60)}…"); dates come from edition.ts`);
+      assert.ok(!PEOPLE_DATE.test(t), `${g.path}: a calendar date is typed in ("${t.slice(0, 60)}…"); dates come from edition.ts`);
       assert.ok(!/\d{4}-\d{2}-\d{2}/.test(t), `${g.path}: ISO date in text`);
-      assert.ok(!/\d{10}|\+91/.test(t), `${g.path}: phone number in text; numbers live in the helpline data`);
+      assert.ok(!PHONE.test(t), `${g.path}: phone number in text; numbers live in the helpline data`);
       assert.ok(!/₹\s?\d/.test(t), `${g.path}: fare or fee in text; they change every year`);
+    }
+  }
+});
+
+// ── People in Hindi ─────────────────────────────────────────────────────────
+
+const HI_MONTHS = /(जनवरी|फ़रवरी|फरवरी|मार्च|अप्रैल|मई|जून|जुलाई|अगस्त|सितंबर|सितम्बर|अक्टूबर|नवंबर|नवम्बर|दिसंबर|दिसम्बर)/;
+/** "15 जनवरी" or "जनवरी 15": a day and a month. "जनवरी 1896" (a year) is allowed. */
+const HI_DATE = new RegExp(String.raw`(^|[^\d])\d{1,2} (` + HI_MONTHS.source + String.raw`)|(` + HI_MONTHS.source + String.raw`) \d{1,2}(?!\d)`);
+const hiGuides = [...people.map((p) => personGuide(p, "hi")), peopleTitlesGuideHi];
+
+test("people: the date and phone checks really catch dates and numbers", () => {
+  assert.ok(HI_DATE.test("मेला 15 जनवरी से"));
+  assert.ok(HI_DATE.test("जनवरी 15 को"));
+  assert.ok(!HI_DATE.test("फ़रवरी 1896 में"));
+  assert.ok(!HI_DATE.test("नवंबर 1583"));
+  assert.ok(PEOPLE_DATE.test("from 15 January"), "English day-month");
+  assert.ok(PEOPLE_DATE.test("on January 15,"), "English month-day");
+  assert.ok(!PEOPLE_DATE.test("in early February 1896"), "a month with a year is allowed");
+  assert.ok(PHONE.test("call 9876543210") && PHONE.test("+91 98765"), "phone numbers");
+  assert.ok(!PHONE.test("in 1896 and 2026"), "years are not phone numbers");
+});
+
+test("people (hi): every page has Hindi text with the same sections, FAQs and related links as English", () => {
+  for (const p of people) {
+    const t = peopleHi[p.slug];
+    assert.ok(t, `no Hindi text for ${p.slug}`);
+    assert.deepEqual(t.sections.map((s) => s.id), p.sections.map((s) => s.id), `${p.slug}: Hindi section ids differ from English`);
+    assert.equal(t.faqs.length, p.faqs.length, `${p.slug}: FAQ count differs`);
+    assert.equal(t.etiquette.length, p.etiquette.length, `${p.slug}: etiquette count differs`);
+    assert.deepEqual(t.related.map((r) => r.href), p.related.map((r) => r.href), `${p.slug}: related links differ`);
+    assert.equal(Boolean(t.glance), Boolean(p.glance), `${p.slug}: glance mismatch`);
+    assert.equal(Boolean(t.history), Boolean(p.history), `${p.slug}: history mismatch`);
+    assert.match(t.lead, /[ऀ-ॿ]/, `${p.slug}: Hindi lead has no Devanagari`);
+  }
+  assert.equal(Object.keys(peopleHi).length, people.length, "Hindi text for a slug that has no English page");
+  assert.deepEqual(peopleTitlesGuideHi.sections.map((s) => s.id), peopleTitlesGuide.sections.map((s) => s.id));
+});
+
+test("people (hi): links work, SEO lengths fit, no dates, phone numbers or fares typed in", () => {
+  for (const g of hiGuides) {
+    assert.ok(g.metaTitle.length <= 70, `${g.path} (hi): metaTitle ${g.metaTitle.length} chars`);
+    assert.ok(g.description.length >= 70 && g.description.length <= 200, `${g.path} (hi): description ${g.description.length} chars`);
+    const hrefs = [
+      ...guideTexts(g).flatMap((t) => parseInline(t).flatMap((tok) => (tok.type === "link" ? [tok.href] : []))),
+      ...g.related.map((r) => r.href),
+      ...g.trail.map((t) => t.href),
+    ];
+    for (const href of hrefs) {
+      assert.ok(isSafeHref(href), `${g.path} (hi): unsafe href ${href}`);
+      if (href.startsWith("/")) assert.ok(knownPaths.has(href.split("#")[0]), `${g.path} (hi): dead link ${href}`);
+    }
+    for (const t of guideTexts(g)) {
+      assert.ok(!HI_DATE.test(t), `${g.path} (hi): a calendar date is typed in ("${t.slice(0, 50)}…")`);
+      assert.ok(!PHONE.test(t), `${g.path} (hi): phone number in text`);
+      assert.ok(!/₹\s?\d/.test(t), `${g.path} (hi): fare or fee in text`);
+    }
+  }
+  const hub = [peopleHubHi.intro.lead, ...peopleHubHi.recogniseRows.flat(), ...peopleHubHi.whoToAskRows.flat(), peopleHubHi.ui.fakesNote, peopleHubHi.ui.privacyNote];
+  for (const t of hub) {
+    for (const tok of parseInline(t)) {
+      if (tok.type === "link" && tok.href.startsWith("/")) assert.ok(knownPaths.has(tok.href.split("#")[0]), `hub (hi): dead link ${tok.href}`);
+    }
+  }
+  assert.equal(peopleHubHi.recogniseRows.length, peopleHubEn.recogniseRows.length, "hub (hi): who's-who rows differ");
+  assert.equal(peopleHubHi.whoToAskRows.length, peopleHubEn.whoToAskRows.length, "hub (hi): who-to-ask rows differ");
+  assert.deepEqual(peopleHubHi.timelineEvents.map((e) => e.sortYear), peopleHubEn.timelineEvents.map((e) => e.sortYear), "hub (hi): timeline years differ");
+  assert.ok(peopleHubHi.intro.metaTitle.length <= 70 && peopleHubHi.intro.description.length <= 200);
+});
+
+test("people: only the supported inline syntax (no *italic*, which would show literal asterisks)", () => {
+  for (const g of [...peopleGuides, ...hiGuides]) {
+    for (const t of guideTexts(g)) {
+      assert.ok(!t.replaceAll("**", "").includes("*"), `${g.path}: lone * in "${t.slice(0, 60)}…" (only **bold** is supported)`);
     }
   }
 });

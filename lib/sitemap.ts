@@ -31,8 +31,9 @@ function group(path: string, translated: readonly Locale[], lastModified?: strin
 
 export function sitemapEntries(): SitemapEntry[] {
   const pages: SitemapEntry[] = publicPages().flatMap((p) =>
-    // The home page is translated into every language; the guides are English only (G-25).
-    group(p.path, p.path === "/" ? LOCALE_CODES : ["en"], p.updated ?? undefined),
+    // The home page is translated into every language; the People pages into Hindi; the other
+    // guides are English only (G-25).
+    group(p.path, p.path === "/" ? LOCALE_CODES : (p.translated ?? ["en"]), p.updated ?? undefined),
   );
   const legalUpdated = notices.map((n) => n.lastUpdated).sort().at(-1);
   const legal = [

@@ -14,10 +14,11 @@ import { snanDayGuide } from "./snan-day-guide.ts";
 import { akharasGuide } from "./akharas-guide.ts";
 import { akharaGuide } from "./akhara-guide.ts";
 import { akharas } from "./akharas.ts";
-import { PEOPLE_PATH, people } from "./people.ts";
+import { PEOPLE_LOCALES, PEOPLE_PATH, people } from "./people.ts";
 import { personGuide } from "./person-guide.ts";
 import { peopleTitlesGuide } from "./people-titles.ts";
 import type { Guide } from "./types.ts";
+import type { Locale } from "../i18n/locales.ts";
 import { sections } from "./sections.ts";
 
 export const guides: Guide[] = [snanDatesGuide, kalpvasGuide, akharasGuide, gettingThereGuide, guidelinesGuide, helpGuide];
@@ -26,7 +27,7 @@ export const guides: Guide[] = [snanDatesGuide, kalpvasGuide, akharasGuide, gett
 export const akharaGuides: Guide[] = akharas.map(akharaGuide);
 
 /** The People section: one page per community or role (`/people/<slug>`) plus the glossary. */
-export const peopleGuides: Guide[] = [...people.map(personGuide), peopleTitlesGuide];
+export const peopleGuides: Guide[] = [...people.map((p) => personGuide(p)), peopleTitlesGuide];
 
 /** Cards on the /guides index, in display order. `available: false` renders as "coming soon", never a dead link. */
 export const guideIndex: { title: string; body: string; href: string; available: boolean }[] = [
@@ -43,6 +44,8 @@ export const guideIndex: { title: string; body: string; href: string; available:
 
 export type PublicPage = {
   path: string;
+  /** Languages the page's content exists in (default English only). Drives hreflang in the sitemap. */
+  translated?: readonly Locale[];
   /** When the page text last changed (ISO). Omitted when unknown — the sitemap never invents a lastmod. */
   updated?: string;
 };
@@ -63,8 +66,8 @@ export function publicPages(): PublicPage[] {
     { path: "/places", updated: latest(placePages.map((p) => p.updated)) },
     ...placePages,
     { path: MAP_PAGE.path, updated: MAP_PAGE.updated },
-    { path: PEOPLE_PATH, updated: latest(peopleGuides.map((g) => g.updated)) },
-    ...peopleGuides.map((g) => ({ path: g.path, updated: g.updated })),
+    { path: PEOPLE_PATH, updated: latest(peopleGuides.map((g) => g.updated)), translated: PEOPLE_LOCALES },
+    ...peopleGuides.map((g) => ({ path: g.path, updated: g.updated, translated: PEOPLE_LOCALES })),
   ];
 }
 

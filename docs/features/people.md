@@ -1,6 +1,6 @@
 # People of the Magh Mela (`/people`)
 
-_Last updated: 2026-12-06 · History: [changes/CHANGELOG.md](../../changes/CHANGELOG.md) (entries "People section: hub, 10 profiles, glossary", "People: Kinnar Akhara and 8 historical figures" and "People: the rest of the plan") · Plan: [docs/plan/people-section.md](../plan/people-section.md)_
+_Last updated: 2026-12-06 · History: [changes/CHANGELOG.md](../../changes/CHANGELOG.md) (entries "People section: hub, 10 profiles, glossary", "People: Kinnar Akhara and 8 historical figures" and "People: the rest of the plan" and "People in Hindi") · Plan: [docs/plan/people-section.md](../plan/people-section.md)_
 
 ## What it does and why
 
@@ -81,16 +81,39 @@ No flag: it is static content. To hide a profile, remove its record from `lib/co
 - Historical pages: only people who have died; every one has a certainty level, a reference page
   and at least one source of its own; timeline events use years only.
 - Quotations only from public-domain texts (Tulsidas, Twain), kept short.
+- Text format: only `**bold**` and `[link](/path)`. A single `*` would show on the page; the check fails on it.
 
 ## Data stored (DPDP)
 
 None. The pages collect nothing and add no cookie, tracker or third party. Photos are AI-generated
 and captioned "Illustrative image" (G-01). The takedown route is the existing grievance page.
 
+## Languages
+
+Every People page exists in **English** (`/people/…`) and **Hindi** (`/hi/people/…`): the hub,
+all 34 profiles, the timeline and the glossary.
+
+- **How it works:** the English records (`lib/content/people-*.ts`) hold the facts (slug, certainty,
+  years, sources, links). The Hindi files (`lib/content/hi/people-*.ts`) hold only the words for the
+  same slugs, and `lib/content/people-i18n.ts` joins them. A Hindi page can never show a different
+  fact from the English one. Sources stay in English (they are English websites).
+- **Page labels** ("इस पृष्ठ पर", "लोग अक्सर पूछते हैं", the fact-check note, breadcrumb, photo
+  caption, dates) come from `lib/i18n/article-labels.ts`, passed to `GuideArticle` as
+  `contentLocale`. Other guides are unchanged (English default).
+- **On a Hindi card** the English name shows under the Hindi one, and the At a glance table has an
+  "अंग्रेज़ी में" row, so readers can match names across languages.
+- **SEO:** both versions are indexable, each is its own canonical, with `hreflang` en/hi/x-default
+  in the page and the sitemap; Article schema says `hi-IN`. The other 21 languages show the English
+  text with the "content in English" note and stay `noindex` (G-25).
+- **Quality:** the Hindi is machine-assisted and shows the "awaiting native-speaker review" bar
+  until `reviewed: true` for Hindi in `lib/i18n/locales.ts` (G-26, G-29).
+- **Adding a page:** add the English record AND its Hindi text; `pnpm check:content` fails if the
+  Hindi is missing, its section ids, FAQ or etiquette counts or related links differ, a link is dead,
+  or the title/description is too long.
+
 ## Web vs app vs admin
 
-Web only (there is no app or admin yet). All 23 languages show the English text with the "content
-in English" note and are `noindex` (G-25); English is in the sitemap.
+Web only (there is no app or admin yet).
 
 ## How to test by hand
 
@@ -101,6 +124,8 @@ in English" note and are `noindex` (G-25); English is in the sitemap.
 - [ ] `/people/titles` opens; the tables scroll sideways on a phone.
 - [ ] At 320 px nothing scrolls sideways (long headings such as "Shankaracharyas" wrap).
 - [ ] Dark mode reads well.
+- [ ] `/hi/people` and any `/hi/people/<slug>` are fully in Hindi (headings, tables, FAQ, labels), with the review bar at the top and the English name under each card.
+- [ ] The 🌐 switcher moves between `/people/x` and `/hi/people/x` on the same page.
 - [ ] `/ta/people` shows the English-content note; `/en/people` redirects to `/people`.
 - [ ] `pnpm check:content` passes.
 
@@ -112,6 +137,7 @@ in English" note and are `noindex` (G-25); English is in the sitemap.
 
 ## Key files
 
+- Hindi: `lib/content/hi/people-*.ts`, `hi/people-hub.ts`, `hi/people-titles.ts`; joined by `lib/content/people-i18n.ts`; labels `lib/i18n/article-labels.ts`
 - Content: `lib/content/people.ts` (types, groups, certainty labels, rules), `people-orders.ts`, `people-sangam.ts`,
   `people-mela-city.ts`, `people-pilgrims.ts`, `people-history.ts`, `people-hub.ts` (incl. timeline events), `people-titles.ts`, `person-guide.ts` (profile template)
 - Pages: `app/[lang]/people/page.tsx`, `app/[lang]/people/[slug]/page.tsx`, `app/[lang]/people/titles/page.tsx`

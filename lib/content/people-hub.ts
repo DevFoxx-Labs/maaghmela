@@ -72,3 +72,59 @@ export const peopleHubFactCheck: FactCheck = {
     { label: "Timeline of Prayagraj (Wikipedia)", href: "https://en.wikipedia.org/wiki/Timeline_of_Prayagraj" },
   ],
 };
+
+/** Every word on the hub page, per language. The English values come from the exports above. */
+export type PeopleHubText = {
+  intro: { title: string; metaTitle: string; description: string; lead: string };
+  recogniseRows: string[][];
+  whoToAskRows: string[][];
+  comingSoon: string[];
+  timelineEvents: { sortYear: number; when: string; text: string }[];
+  ui: {
+    home: string;
+    section: string;
+    timeline: string;
+    timelineIntro: string;
+    whosWho: string;
+    whosWhoIntro: string;
+    recogniseCaption: string;
+    recogniseHead: string[];
+    fakesNote: string;
+    whoToAsk: string;
+    whoToAskIntro: string;
+    whoToAskHead: string[];
+    glossary: string;
+    glossaryTitle: string;
+    glossaryBody: string;
+    comingTitle: string;
+    privacyNote: string;
+  };
+};
+
+export const peopleHubEn: PeopleHubText = {
+  intro: peopleIntro,
+  recogniseRows,
+  whoToAskRows,
+  comingSoon: peopleComingSoon,
+  timelineEvents,
+  ui: {
+    home: "Home",
+    section: "People",
+    timeline: "The Mela through time",
+    timelineIntro: "From the sages of Magh to the city of today. Early dates are tradition.",
+    whosWho: "Who’s who at a glance",
+    whosWhoIntro: "What to look for when you walk through the Mela.",
+    recogniseCaption: "How to recognise the people of the Mela",
+    recogniseHead: ["Who", "What you will see", "Who they are"],
+    fakesNote: "Every Mela also sees people dressed as sadhus who ask for money. Give only at a camp's own counter. See [Mela Etiquette & Packing](/guides/guidelines).",
+    whoToAsk: "Who to go to for what",
+    whoToAskIntro: "The right person for the most common needs at the Mela.",
+    whoToAskHead: ["You need", "Go to"],
+    glossary: "Glossary",
+    glossaryTitle: "Titles and terms of the Mela",
+    glossaryBody: "Mahant, Mahamandaleshwar, Jagadguru, Bairagi, danda, dhuni, tilak: what they mean and how to greet saints.",
+    comingTitle: "Still to come",
+    privacyNote:
+      "These pages describe communities and roles, not individuals, and we don't name living office-bearers. Pictures on this site are illustrative. To correct something or ask for a picture to be removed, use the [rights and grievance page](/legal/grievance).",
+  },
+};

@@ -187,7 +187,7 @@ export const sacredOrderPeople: PersonEntry[] = [
     ],
     etiquette: [
       "**Never touch a Dandi Swami's danda**, and don't reach out to touch the Swami himself. Bow with folded hands instead.",
-      "**The traditional greeting** to a sanyasi is *Om Namo Narayanaya*.",
+      "**The traditional greeting** to a sanyasi is Om Namo Narayanaya.",
       "**Ask before photographing**, and don't photograph during puja.",
       "Offer **dakshina or food only through the camp**, with your right hand.",
     ],
@@ -286,7 +286,7 @@ export const sacredOrderPeople: PersonEntry[] = [
       },
     ],
     etiquette: [
-      "**The usual greeting** in Vaishnava camps is *Jai Shri Ram*, *Jai Siya Ram* or *Radhe Radhe*.",
+      "**The usual greeting** in Vaishnava camps is Jai Shri Ram, Jai Siya Ram or Radhe Radhe.",
       "**Take off your shoes** before entering a pandal or temple tent, and sit on the floor with the others.",
       "**Don't leave in the middle of a katha** in a way that disturbs others; sit near the back if you can't stay long.",
       "**Accept prasad with your right hand.**",
@@ -344,7 +344,7 @@ export const sacredOrderPeople: PersonEntry[] = [
           },
           {
             type: "p",
-            text: "*Khak* means ash or dust, the sign of a renunciant who has given up everything. Swami Balanand himself is remembered with the title \"Khaksar\". Accounts of how the camp area got its name differ.",
+            text: "Khak means ash or dust, the sign of a renunciant who has given up everything. Swami Balanand himself is remembered with the title \"Khaksar\". Accounts of how the camp area got its name differ.",
           },
         ],
       },
@@ -364,7 +364,7 @@ export const sacredOrderPeople: PersonEntry[] = [
       },
     ],
     etiquette: [
-      "**The greeting is *Jai Siya Ram* or *Sitaram*.**",
+      "**The greeting is Jai Siya Ram or Sitaram.**",
       "**Never touch or step over a dhuni**, and don't throw anything into it.",
       "**Ask before photographing** sadhus, and accept a no.",
       "**Give donations at the khalsa's own counter**, not to people collecting on the paths.",
@@ -568,7 +568,7 @@ export const sacredOrderPeople: PersonEntry[] = [
     etiquette: [
       "**Address members as you would any saint**: Maharaj ji, Mata ji or Guru ji, or as they introduce themselves.",
       "**Don't treat the camp as a spectacle.** Ask before you photograph or film, and accept a no.",
-      "**Avoid slurs and questions about anyone's body.** Use the word *kinnar* or *transgender*.",
+      "**Avoid slurs and questions about anyone's body.** Use the word kinnar or transgender.",
       "**Offer dakshina at the camp's counter** if you wish, not to people collecting on the paths.",
     ],
     faqs: [

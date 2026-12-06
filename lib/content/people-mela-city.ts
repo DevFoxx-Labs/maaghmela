@@ -293,7 +293,7 @@ export const melaCityPeople: PersonEntry[] = [
         blocks: [
           {
             type: "p",
-            text: "A **pontoon bridge** (पीपा पुल, *pipa pul*) floats on rows of hollow steel drums, called pipas, joined by beams and topped with a deck. They link the Mela's sectors on both banks of the Ganga. The pipas are stored between Melas and floated into place each winter. For 2026 the administration planned **seven** pontoon bridges, and the Public Works Department about **160 km** of steel-plate roads.",
+            text: "A **pontoon bridge** (पीपा पुल, pipa pul) floats on rows of hollow steel drums, called pipas, joined by beams and topped with a deck. They link the Mela's sectors on both banks of the Ganga. The pipas are stored between Melas and floated into place each winter. For 2026 the administration planned **seven** pontoon bridges, and the Public Works Department about **160 km** of steel-plate roads.",
           },
           {
             type: "callout",
@@ -381,7 +381,7 @@ export const melaCityPeople: PersonEntry[] = [
         blocks: [
           {
             type: "p",
-            text: "Volunteers (*sevaks*) from colleges, religious organisations and social groups help with directions, crowds, lost people and first aid. **Bhandaras**, free communal meals, are run by camps and organisations as seva, and by families as an offering. They are open to all.",
+            text: "Volunteers (sevaks) from colleges, religious organisations and social groups help with directions, crowds, lost people and first aid. **Bhandaras**, free communal meals, are run by camps and organisations as seva, and by families as an offering. They are open to all.",
           },
           {
             type: "callout",

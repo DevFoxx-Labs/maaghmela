@@ -126,6 +126,27 @@ export const peopleGeneralSources: Source[] = [
   { label: "Prayag Kumbh Mela (Wikipedia)", href: "https://en.wikipedia.org/wiki/Prayag_Kumbh_Mela" },
 ];
 
+/**
+ * The words of one People page in another language (Hindi today). Facts that are not words
+ * (slug, kind, group, certainty, sort year, reference, sources, consent) come from the English
+ * record. Section ids must match the English ones (anchors and the check compare them).
+ */
+export type PersonText = {
+  name: string;
+  summary: string;
+  lead: string;
+  glance?: { alsoKnownAs?: string; tradition: string; whereAtMela: string; whenPresent: string; recognise: string };
+  history?: { alsoKnownAs?: string; lived: string; connection: string; knownFrom: string; when: string };
+  sections: Section[];
+  etiquette: string[];
+  faqs: Faq[];
+  related: RelatedLink[];
+};
+
+/** Languages the People pages are written in. */
+export const PEOPLE_LOCALES = ["en", "hi"] as const;
+export type PeopleLocale = (typeof PEOPLE_LOCALES)[number];
+
 export const people: PersonEntry[] = [...sacredOrderPeople, ...sangamPeople, ...melaCityPeople, ...pilgrimPeople, ...historyPeople];
 
 /** Historical figures, oldest first (hub timeline). */

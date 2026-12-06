@@ -11,7 +11,7 @@ import { join } from "node:path";
 import { canonicalRedirectHost, isIndexable } from "../lib/seo-env.ts";
 import { guideMetadata, pageMetadata, robotsMetadata, verificationMetadata, websiteJsonLd, organizationJsonLd } from "../lib/seo.ts";
 import { sitemapEntries } from "../lib/sitemap.ts";
-import { guides, publicPaths } from "../lib/content/guides.ts";
+import { guides, publicPages, publicPaths } from "../lib/content/guides.ts";
 import { getSnanDays } from "../lib/content/snan.ts";
 import { snanDayGuide } from "../lib/content/snan-day-guide.ts";
 import { places, placesIntro } from "../lib/content/places.ts";
@@ -135,6 +135,8 @@ test("sitemap: real pages only, absolute unique URLs, ISO lastmod, hreflang for 
   assert.equal(new Set(urls).size, urls.length, "duplicate sitemap URL");
   const known = new Set([
     ...publicPaths(),
+    // Pages translated into an indexed language (the People section in Hindi) also live at /<lang>/….
+    ...publicPages().flatMap((p) => (p.translated ?? []).filter((l) => l !== "en" && INDEXED_LOCALES.includes(l)).map((l) => `/${l}${p.path}`)),
     ...INDEXED_LOCALES.filter((l) => l !== "en").map((l) => `/${l}`),
     "/legal",
     "/hi/legal",
@@ -167,4 +169,17 @@ test("structured data: no placeholder organisation, Mela event only with officia
   const event = melaEventJsonLd();
   if (!melaEdition.startDate || !melaEdition.endDate) assert.equal(event, null);
   else assert.equal(event?.startDate, melaEdition.startDate);
+});
+
+test("People pages: English and Hindi versions, each indexed with hreflang to the other", () => {
+  const entries = sitemapEntries();
+  const en = entries.find((e) => new URL(e.url).pathname === "/people/kalpvasis");
+  const hi = entries.find((e) => new URL(e.url).pathname === "/hi/people/kalpvasis");
+  assert.ok(en && hi, "both language versions of a People page are in the sitemap");
+  assert.ok(hi.alternates?.languages.en?.endsWith("/people/kalpvasis"));
+  assert.ok(hi.alternates?.languages.hi?.endsWith("/hi/people/kalpvasis"));
+  assert.ok(!entries.some((e) => new URL(e.url).pathname === "/ta/people"), "untranslated languages stay out");
+  const m = pageMetadata({ title: "T", description: "D", path: "/people", lang: "hi", translated: ["en", "hi"] });
+  assert.equal(m.alternates?.canonical, "/hi/people", "Hindi People page is its own canonical");
+  assert.equal(m.robots, undefined, "Hindi People page is indexable");
 });

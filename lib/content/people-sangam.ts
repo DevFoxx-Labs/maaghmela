@@ -270,7 +270,7 @@ export const sangamPeople: PersonEntry[] = [
         blocks: [
           {
             type: "p",
-            text: "**Veni daan** (वेणी दान, \"gift of the braid\") is a rite said to be unique to the Triveni Sangam. A married couple repeats the rites of their wedding; the husband combs and braids his wife's hair, and the tip of the braid is cut and offered to the river, with prayers for a long marriage and to be together in all lives to come. Couples from Maharashtra and south India are especially devoted to it. The symbolism is in the name: *Triveni* itself means \"three braids\", the three rivers braided together.",
+            text: "**Veni daan** (वेणी दान, \"gift of the braid\") is a rite said to be unique to the Triveni Sangam. A married couple repeats the rites of their wedding; the husband combs and braids his wife's hair, and the tip of the braid is cut and offered to the river, with prayers for a long marriage and to be together in all lives to come. Couples from Maharashtra and south India are especially devoted to it. The symbolism is in the name: Triveni itself means \"three braids\", the three rivers braided together.",
           },
         ],
       },
@@ -396,7 +396,7 @@ export const sangamPeople: PersonEntry[] = [
         blocks: [
           {
             type: "p",
-            text: "**Daraganj** (दारागंज), on the bank of the Ganga just north of the Mela area, is a tangle of narrow lanes leading down to the ghats. Its name is usually derived from *dhara*, the stream. Many [Prayagwal](/people/prayagwals) families live here, and the **Niranjani** and **Mahanirvani** akharas have their seats in Daraganj. The ancient [Nagvasuki temple](/places/nagvasuki-mandir) stands at its northern end. Tradition holds that the Maratha king Shivaji sheltered with a purohit in Daraganj in 1666.",
+            text: "**Daraganj** (दारागंज), on the bank of the Ganga just north of the Mela area, is a tangle of narrow lanes leading down to the ghats. Its name is usually derived from dhara, the stream. Many [Prayagwal](/people/prayagwals) families live here, and the **Niranjani** and **Mahanirvani** akharas have their seats in Daraganj. The ancient [Nagvasuki temple](/places/nagvasuki-mandir) stands at its northern end. Tradition holds that the Maratha king Shivaji sheltered with a purohit in Daraganj in 1666.",
           },
         ],
       },
