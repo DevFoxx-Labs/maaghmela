@@ -1,6 +1,6 @@
 # People section (`/people`): what it should contain
 
-**Status:** plan, not built yet (G-08). Written 2026-12-06 after a review of the app and web research.
+**Status:** MVP built 2026-12-06 (hub, `/people/titles`, 10 profiles); see [docs/features/people.md](../features/people.md). The rest of §7 is still to do. Written 2026-12-06 after a review of the app and web research.
 **Goal:** the site is meant to be the *encyclopedia of the Magh Mela*. The People section answers
 **"Who are all these people at the Sangam, what do they do, how do I recognise them, and how do I
 treat them with respect?"**, plus the people who shaped the Mela through history.

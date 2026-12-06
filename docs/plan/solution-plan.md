@@ -52,7 +52,7 @@ flowchart LR
 
 | # | Principle | In practice |
 |---|---|---|
-| 1 | **Official source or nothing** for dates, helplines, closures, routes | `lib/content/edition.ts` pattern for every edition-scoped fact; show source link + "checked on"; "To be confirmed" when unknown. Never copy from private sites (AGENTS.md). |
+| 1 | **Official source or nothing** for dates, helplines, closures, routes | `lib/content/edition.ts` pattern for every edition-scoped fact; show source link + "checked on"; "To be confirmed" when unknown. Snan days may come from the panchang only as `provisional` (labelled, no Event schema). Never copy from private sites (AGENTS.md). Build order: [implementation-plan.md](implementation-plan.md). |
 | 2 | **Integrate, don't duplicate** (N16) | Deep-link to Mela Seva for complaints, 112 for emergencies, IRCTC/NTES for trains, UPSRTC for buses. We add the "which one, where, how" layer. |
 | 3 | **Offline-first for P0** | Service worker + saved essential pack; every P0 page works in airplane mode; printed fallback. |
 | 4 | **Freshness is visible** | Each facility/route/status shows "verified 2 h ago by …" or "not verified this edition". Stale data fades and warns automatically. |

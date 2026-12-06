@@ -8,7 +8,9 @@ import assert from "node:assert/strict";
 import { melaEdition, SNAN_SLUGS } from "../lib/content/edition.ts";
 import { getSnanDays, snanFactCheck, sortSnanDays } from "../lib/content/snan.ts";
 import { snanDayGuide } from "../lib/content/snan-day-guide.ts";
-import { akharaGuides, guideIndex, guides, publicPaths } from "../lib/content/guides.ts";
+import { akharaGuides, guideIndex, guides, peopleGuides, publicPaths } from "../lib/content/guides.ts";
+import { PEOPLE_PATH, PEOPLE_TITLES_PATH, people, peoplePath } from "../lib/content/people.ts";
+import { peopleComingSoon, peopleHubFactCheck, peopleIntro, recogniseRows, whoToAskRows } from "../lib/content/people-hub.ts";
 import { akharaPath, akharas } from "../lib/content/akharas.ts";
 import { melaHelplines, nationalHelplines, telHref } from "../lib/content/help.ts";
 import type { Block, Guide } from "../lib/content/types.ts";
@@ -35,7 +37,7 @@ const SLOTS: Record<string, string[]> = {
 const SNAN_DAY_SLOTS = ["snan-date"];
 const PLACE_SLOTS = ["directions"];
 
-const allGuides: Guide[] = [...guides, ...akharaGuides, ...getSnanDays().map(snanDayGuide), ...places.map(placeGuide)];
+const allGuides: Guide[] = [...guides, ...akharaGuides, ...peopleGuides, ...getSnanDays().map(snanDayGuide), ...places.map(placeGuide)];
 const legalPaths = ["/legal", "/hi/legal", ...notices.flatMap((n) => [`/legal/${n.slug}`, `/hi/legal/${n.slug}`])];
 const knownPaths = new Set([...publicPaths(), ...legalPaths]);
 
@@ -332,5 +334,48 @@ test("photos: every live Handbook card, guide and snan day has a lead photo with
     const alt = /alt: "([^"]+)"/.exec(e)?.[1] ?? "";
     assert.ok(alt.length >= 20 && alt.length <= 160, `alt text missing or too long: "${alt}"`);
     assert.match(e, /caption: (ILLUSTRATIVE|NOT_THIS_TEMPLE)/, "every AI photo is captioned as illustrative");
+  }
+});
+
+// ── People ──────────────────────────────────────────────────────────────────
+
+test("people: unique slugs, every page built, hub tables link only to real pages", () => {
+  const slugs = people.map((p) => p.slug);
+  assert.equal(new Set(slugs).size, slugs.length, "duplicate people slug");
+  assert.ok(!slugs.includes("titles"), "'titles' is the glossary route");
+  assert.ok(knownPaths.has(PEOPLE_PATH) && knownPaths.has(PEOPLE_TITLES_PATH));
+  for (const p of people) {
+    assert.match(p.slug, /^[a-z0-9-]+$/, p.slug);
+    assert.ok(knownPaths.has(peoplePath(p.slug)), `${p.slug} page missing from publicPaths`);
+    assert.ok(p.summary.length <= 150, `${p.slug}: summary ${p.summary.length} chars`);
+    for (const v of Object.values(p.glance)) assert.ok(v && v.trim().length > 0, `${p.slug}: empty glance field`);
+    assert.ok(p.etiquette.length >= 2, `${p.slug}: at least two etiquette points`);
+    assert.ok(p.faqs.length >= 2, `${p.slug}: at least two FAQs`);
+    assert.ok(p.sources.length >= 1, `${p.slug}: needs its own source`);
+  }
+  const hubTexts = [peopleIntro.lead, ...recogniseRows.flat(), ...whoToAskRows.flat()];
+  for (const t of hubTexts) {
+    for (const tok of parseInline(t)) {
+      if (tok.type !== "link") continue;
+      assert.ok(isSafeHref(tok.href), `people hub: unsafe href ${tok.href}`);
+      if (tok.href.startsWith("/")) assert.ok(knownPaths.has(tok.href.split("#")[0]), `people hub: dead link ${tok.href}`);
+    }
+  }
+  for (const s of peopleHubFactCheck.sources) assert.match(s.href, /^https:\/\//);
+  for (const c of peopleComingSoon) assert.ok(!/[\[\]/]/.test(c), "coming-soon items are plain text, never links");
+});
+
+test("people: living individuals only with a consent record; no Mela dates or phone numbers typed in", () => {
+  for (const p of people) {
+    if (p.kind === "individual") assert.match(p.consentRecordId ?? "", /^\S{4,}$/, `${p.slug}: individual profile without consentRecordId`);
+  }
+  const month = /\d{1,2}(st|nd|rd|th)? (January|February|March|December)|(January|February|March|December) \d{1,2}/;
+  for (const g of peopleGuides) {
+    for (const t of guideTexts(g)) {
+      assert.ok(!month.test(t), `${g.path}: a calendar date is typed in ("${t.slice(0, 60)}…"); dates come from edition.ts`);
+      assert.ok(!/\d{4}-\d{2}-\d{2}/.test(t), `${g.path}: ISO date in text`);
+      assert.ok(!/\d{10}|\+91/.test(t), `${g.path}: phone number in text; numbers live in the helpline data`);
+      assert.ok(!/₹\s?\d/.test(t), `${g.path}: fare or fee in text; they change every year`);
+    }
   }
 });

@@ -14,6 +14,9 @@ import { snanDayGuide } from "./snan-day-guide.ts";
 import { akharasGuide } from "./akharas-guide.ts";
 import { akharaGuide } from "./akhara-guide.ts";
 import { akharas } from "./akharas.ts";
+import { PEOPLE_PATH, people } from "./people.ts";
+import { personGuide } from "./person-guide.ts";
+import { peopleTitlesGuide } from "./people-titles.ts";
 import type { Guide } from "./types.ts";
 import { sections } from "./sections.ts";
 
@@ -21,6 +24,9 @@ export const guides: Guide[] = [snanDatesGuide, kalpvasGuide, akharasGuide, gett
 
 /** One page per recognised akhara (`/discover/akharas/<slug>`). */
 export const akharaGuides: Guide[] = akharas.map(akharaGuide);
+
+/** The People section: one page per community or role (`/people/<slug>`) plus the glossary. */
+export const peopleGuides: Guide[] = [...people.map(personGuide), peopleTitlesGuide];
 
 /** Cards on the /guides index, in display order. `available: false` renders as "coming soon", never a dead link. */
 export const guideIndex: { title: string; body: string; href: string; available: boolean }[] = [
@@ -57,6 +63,8 @@ export function publicPages(): PublicPage[] {
     { path: "/places", updated: latest(placePages.map((p) => p.updated)) },
     ...placePages,
     { path: MAP_PAGE.path, updated: MAP_PAGE.updated },
+    { path: PEOPLE_PATH, updated: latest(peopleGuides.map((g) => g.updated)) },
+    ...peopleGuides.map((g) => ({ path: g.path, updated: g.updated })),
   ];
 }
 

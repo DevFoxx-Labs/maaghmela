@@ -1,5 +1,36 @@
 # Change log
 
+## 2026-12-06 — People section: hub, 10 profiles, glossary
+
+**What:** owner request ("build the People route end to end"), following [the plan](../docs/plan/people-section.md). [Feature doc](../docs/features/people.md).
+- **`/people` hub:** intro, lead photo, cards in three groups (saints and vow-keepers; keepers of the Sangam; people who run the tent city), "Who's who at a glance" (how to recognise each group), "Who to go to for what", glossary card, coming-soon list (plain text), corrections/takedown note. `CollectionPage` + `ItemList` JSON-LD.
+- **10 profiles at `/people/<slug>`:** Kalpvasis, Dandi Sanyasis, Acharya Bada, Khak Chowk, Naga Sadhus, Shankaracharyas, Prayagwals, Boatmen, Sanitation Workers, Police/Water Police/Rescue. One template (`person-guide.ts`): At a glance → sections → Meeting them respectfully → Corrections and privacy → FAQ → related. Article + FAQ + breadcrumb schema; no `Person` schema.
+- **`/people/titles`:** glossary of titles, kinds of ascetics, symbols, greetings, camp words (EN + Hindi terms).
+- **Wiring:** `peopleGuides` in `lib/content/guides.ts` → sitemap and dead-link checks; photos for hub, Kalpvasis, Prayagwals (existing illustrative files, no new downloads); header/footer/home links to `/people` now resolve.
+- **Shared change:** `BlockView` in `components/guide/guide-article.tsx` is exported (hub tables), and guide H1s get `break-words` so a long single word ("Shankaracharyas") wraps at 320 px instead of widening the page. Pages that fitted before are unaffected (nothing else overflowed).
+- **Research sources:** Wikipedia (Magh Mela, Prayag Kumbh Mela, Naga sadhu, Swami Balanand, Jyotir Math, Govardhan Math, Adi Shankara, Ramanandi Sampradaya, Shringverpur, Nishada, Haridwar genealogy registers, NDRF), kumbh.gov.in (Dandi Bada), Amrit Vichar and Swarajya (land allotment order), Organiser (Prayagwal flags), The Wire and Deccan Herald (boatmen), The Tribune and Devdiscourse (2026 sanitation and police figures), India TV, AHYMSIN.
+- **No new packages.**
+
+**Threat model:** static pages, no input, no personal data.
+- **Publishing personal data about real people** (DPDP): communities and roles only; no living office-bearers named; an `individual` profile fails `check:content` without `consentRecordId` (prevent + enforce); takedown route via `/legal/grievance` on every page (recover).
+- **Wrong safety or money facts:** no phone numbers, dates or fares in People text, enforced by `check:content`; numbers stay in the helpline data on `/help` (prevent + enforce).
+- **Defamation / sectarian disputes:** disputed successions (Shankaracharya seats) described as an institution only; legend labelled; scams described as patterns (prevent). Editor review pending (G-29, detect).
+- **Unsafe links in content:** all hrefs pass `isSafeHref` and the dead-link check, including the hub tables (enforce).
+
+**Verified:**
+- `pnpm check:content` 20/20 (2 new People tests), `check:seo` 9/9, `check:legal` 11/11, `check:i18n` 12/12, `check:map` 8/8, `check:theme` 14/14; `tsc --noEmit` and `pnpm lint` clean; `pnpm build` OK (1,415 static pages).
+- `next start`: `/people`, `/people/titles`, all 10 profiles, `/hi/people`, `/ur/people` → 200; `/en/people` → 308; sitemap lists 12 People URLs. `/people/nope` → not-found page with `noindex` but HTTP 200, same as every other dynamic route (logged as G-16b).
+- Chrome (CDP device emulation, mobile): no sideways scroll at 320 and 390 px, light and dark, on all 12 People pages, `/ur/people`, `/ur/people/boatmen`, and `/discover/akharas`, `/discover/akharas/juna-akhara`, `/places/triveni-sangam`, `/help`.
+- **Not verified:** real phones, screen readers, fact accuracy (G-29), Lighthouse numbers.
+
+**Docs:** new [people.md](../docs/features/people.md); feature index; plan status; gaps G-08 (updated), G-16b, G-29 (new); owner-todo section.
+
+## 2026-12-06 — Implementation plan
+
+- Added `docs/plan/implementation-plan.md`: 5 foundation items (CI, CSP, sourced-fact model, JS budget, Lighthouse baseline) and 35 work packages over Phases 0–3, each with problem IDs, routes/files, data, privacy, security, tests and "done when". Phase 0 is split into Wave A (by 10 Jan 2027) and Wave B (by 31 Jan, before Mauni Amavasya), based on the Mela dates in `lib/content/edition.ts`.
+- `docs/plan/solution-plan.md` principle 1 now reflects the provisional-snan-dates rule and links the implementation plan.
+- Owner decisions added to `docs/owner-todo.md`. Documentation only; no code changed.
+
 ## 2026-12-06 — Feature-trio fix + more landing-page motion
 
 **What:** owner report: a black vertical line on the "People of the Mela" card (under "A day at the Mela"), the trio design needed fixing, and the page still felt under-animated.

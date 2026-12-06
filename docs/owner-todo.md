@@ -2,6 +2,14 @@
 
 Items only the owner can do. Never ticked off without the owner's confirmation.
 
+## 2026-12-06 — People section
+
+Full details: [docs/features/people.md](features/people.md).
+
+- [ ] Ask a knowledgeable reviewer (a teerth purohit, and someone from the Dandi, Vaishnava and akhara traditions) to read the 10 People pages and the glossary (G-29).
+- [ ] Decide whether the site will ever show **individual** saint or purohit profiles. If yes, a consent/release form and its retention entry in the Privacy Notice come first.
+- [ ] Real, licensed photos with a release per identifiable person for the People pages (G-01).
+
 ## 2026-12-06 — Colour palettes
 
 - [ ] Pick the site palette: set `SITE_PALETTE` to `kesariya`, `triveni`, `geru` or `ujjwal` (or leave it unset for the original green), in `.env.local` and in the production hosting settings, then rebuild. See `docs/features/colour-palettes.md`.
@@ -104,3 +112,13 @@ See `docs/features/discover-akharas.md`.
 - [ ] Have someone who knows the akharas (or the akharas' own offices) check the 14 pages, especially founding years, main seats and presiding deities (G-27). Once checked, `checkedOn` is set to that date in `lib/content/akharas.ts`.
 - [ ] Decide where "The Akharas" appears in the menus (header Discover menu and/or footer). This needs its name in all 23 languages; until then it is linked from the Pilgrim's Handbook and the Kalpvas page.
 - [ ] Optional: photos for the akhara pages. They need consent/licences for anyone identifiable; never photos of Naga sadhus without consent (G-01).
+
+## 2026-12-06 — Implementation plan
+
+Full plan: [docs/plan/implementation-plan.md](plan/implementation-plan.md) §12.
+
+- [ ] Get the official 2027 Mela notice: helplines, sector/facility layout, bathing-day traffic plan. Ask the administration for permission to reuse the sector map.
+- [ ] Approve Phase 0 dev packages: `qrcode` (build-time only), Playwright, `@lhci/cli`; pick the hosting region (India).
+- [ ] Find a Hindi reviewer, an updates-desk editor, a second reviewer for helpline changes, and a field team of 3–6 for the Mela period.
+- [ ] Budget for printing posters and pocket cards (before 31 Jan 2027).
+- [ ] Lawyer review: notice changes for the family card and research consent; later the Partner Terms.

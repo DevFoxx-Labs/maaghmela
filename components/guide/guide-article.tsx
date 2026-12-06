@@ -85,7 +85,7 @@ export function GuideArticle({ guide, slots = {}, structuredData = [], photo }: 
 
       <header className="mt-4 max-w-3xl">
         <Eyebrow>{guide.eyebrow}</Eyebrow>
-        <h1 className="mt-2 font-serif text-[clamp(2.25rem,4vw,3rem)] leading-[1.1] font-bold text-ink">
+        <h1 className="mt-2 font-serif text-[clamp(2.25rem,4vw,3rem)] leading-[1.1] font-bold break-words text-ink">
           {guide.title}
         </h1>
         <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink-muted">
@@ -289,7 +289,7 @@ export function FactCheckNote({ factCheck }: { factCheck: FactCheck }) {
   );
 }
 
-function BlockView({ block, slots }: { block: Block; slots: Record<string, React.ReactNode> }) {
+export function BlockView({ block, slots = {} }: { block: Block; slots?: Record<string, React.ReactNode> }) {
   switch (block.type) {
     case "p":
       return (

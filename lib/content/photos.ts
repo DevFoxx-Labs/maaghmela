@@ -30,6 +30,8 @@ import mahaShivratri from "@/assets/photos/snan/maha-shivratri.webp";
 import placesIndex from "@/assets/photos/places/index.webp";
 import triveniSangam from "@/assets/photos/places/triveni-sangam.webp";
 import badeHanuman from "@/assets/photos/places/bade-hanuman-mandir.webp";
+// Same file as the home page's "A day at the Mela" katha scene.
+import peopleIndex from "@/assets/photos/home/day-katha.webp";
 
 export type Photo = {
   src: StaticImageData;
@@ -86,6 +88,21 @@ export const guidePhotos: Record<string, Photo> = {
   "/guides/stay": {
     src: stay,
     alt: "A tent cottage with a quilted bed, rug and lamp, its door open to the river.",
+    caption: ILLUSTRATIVE,
+  },
+  "/people": {
+    src: peopleIndex,
+    alt: "Pilgrims in winter shawls sit on rugs in a saffron tent, listening to a white-bearded saint speaking from a low stage.",
+    caption: ILLUSTRATIVE,
+  },
+  "/people/kalpvasis": {
+    src: kalpvas,
+    alt: "An elderly woman in a white shawl reads a prayer book inside a straw-floored Kalpvasi tent, a tulsi plant at the door.",
+    caption: ILLUSTRATIVE,
+  },
+  "/people/prayagwals": {
+    src: paushPurnima,
+    alt: "A priest ties a sacred thread on an elderly Kalpvasi's wrist outside a tent, beside freshly sown barley.",
     caption: ILLUSTRATIVE,
   },
   "/guides/facilities": {
