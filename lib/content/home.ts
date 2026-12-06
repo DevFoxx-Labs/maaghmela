@@ -20,7 +20,9 @@ import {
   UserGroupIcon,
 } from "@hugeicons/core-free-icons";
 
-import { sections } from "./sections.ts";
+import { sections, type SectionKey } from "./sections.ts";
+import type { Messages } from "../i18n/messages/en.ts";
+import { format } from "../i18n/format.ts";
 
 import heroSangam from "@/assets/placeholder/hero-sangam.png";
 import worldTriveni from "@/assets/placeholder/world-triveni-sangam.png";
@@ -191,11 +193,57 @@ export const closingBanner = {
 };
 
 /** Header and mobile-menu links. Names come from ./sections.ts (our own voice, one source). */
-export const mainNav = [
-  { label: sections.places.label, href: sections.places.href },
-  { label: sections.map.label, href: sections.map.href },
-  { label: sections.people.label, href: sections.people.href },
-  { label: sections.stories.label, href: sections.stories.href },
-  { label: sections.experiences.label, href: sections.experiences.href },
-  { label: sections.handbook.short, href: sections.handbook.href },
-];
+const mainNavKeys = [
+  { key: "places", form: "label" },
+  { key: "map", form: "label" },
+  { key: "people", form: "label" },
+  { key: "stories", form: "label" },
+  { key: "experiences", form: "label" },
+  { key: "handbook", form: "short" },
+] as const satisfies readonly { key: SectionKey; form: "label" | "short" }[];
+
+export const mainNav = mainNavKeys.map(({ key, form }) => ({ label: sections[key][form], href: sections[key].href }));
+
+/**
+ * The home page and navigation in one language: same images, links and icons as above, with
+ * the text from lib/i18n/messages/<code>.ts. English input gives the English constants back.
+ */
+export function homeContent(t: Messages) {
+  const h = t.home;
+  const label = (key: SectionKey, form: "label" | "short" = "label") => t.sections[key][form];
+  return {
+    hero: {
+      ...hero,
+      ...h.hero,
+      slides: hero.slides.map((s, i) => ({ ...s, ...h.hero.slides[i] })),
+    },
+    quickAccess: quickAccess.map((q, i) => ({ ...q, label: h.quickAccess[i] })),
+    worldsIntro: { ...worldsIntro, ...h.worlds, cta: { ...worldsIntro.cta, label: h.worlds.cta } },
+    worlds: worlds.map((w, i) => ({ ...w, ...h.worlds.items[i] })),
+    interests: interests.map((x, i) => ({ ...x, label: h.interests.items[i] })),
+    featuredStory: { ...featuredStory, ...h.story },
+    calendarLinks: [
+      { label: label("snan"), href: sections.snan.href },
+      { label: h.calendar.events, href: calendarLinks[1].href },
+      { label: h.calendar.schedule, href: calendarLinks[2].href },
+    ],
+    mapTeaser: {
+      ...mapTeaser,
+      title: h.map.title,
+      body: h.map.body,
+      alt: h.map.alt,
+      cta: { ...mapTeaser.cta, label: format(h.map.cta, { atlas: label("map") }) },
+    },
+    planVisit: {
+      ...planVisit,
+      title: h.plan.title,
+      body: h.plan.body,
+      cta: { ...planVisit.cta, label: format(h.plan.cta, { handbook: label("handbook") }) },
+      items: planVisit.items.map((p, i) => ({ ...p, ...h.plan.items[i] })),
+    },
+    closingBanner: { ...closingBanner, ...h.closing, cta: { ...closingBanner.cta, label: h.closing.cta } },
+    mainNav: mainNavKeys.map(({ key, form }) => ({ label: label(key, form), href: sections[key].href })),
+  };
+}
+
+export type HomeContent = ReturnType<typeof homeContent>;

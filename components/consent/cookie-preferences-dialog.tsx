@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import { useImperativeHandle, useRef, useState, type Ref } from "react";
 import { Cancel01Icon } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
@@ -8,14 +8,14 @@ import { allChoices, defaultChoices, type Choices } from "@/lib/consent/consent"
 import { activeOptionalCategories, cookieCategories } from "@/lib/consent/cookie-registry";
 import { noticePath } from "@/lib/legal/paths";
 import { useConsent } from "./consent-provider";
-import { consentStrings } from "./consent-strings";
+import { format } from "@/lib/i18n/format";
+import { localeInfo } from "@/lib/i18n/locales";
 
 export type PreferencesDialogHandle = { open: () => void };
 
 /** "Cookie preferences": per-category switches (optional ones off unless granted). Native modal <dialog>. */
 export function CookiePreferencesDialog({ ref }: { ref: Ref<PreferencesDialogHandle> }) {
-  const { state, save, lang } = useConsent();
-  const t = consentStrings[lang];
+  const { state, save, lang, locale, t } = useConsent();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [draft, setDraft] = useState<Choices>(defaultChoices());
   const hasOptional = activeOptionalCategories.length > 0;
@@ -37,7 +37,7 @@ export function CookiePreferencesDialog({ ref }: { ref: Ref<PreferencesDialogHan
 
   const savedAt =
     state?.t &&
-    new Intl.DateTimeFormat(lang === "hi" ? "hi-IN" : "en-IN", { dateStyle: "medium", timeStyle: "short" }).format(
+    new Intl.DateTimeFormat(localeInfo(locale).intl, { dateStyle: "medium", timeStyle: "short" }).format(
       new Date(state.t),
     );
 
@@ -62,7 +62,7 @@ export function CookiePreferencesDialog({ ref }: { ref: Ref<PreferencesDialogHan
             type="button"
             onClick={close}
             aria-label={t.close}
-            className="-mr-2 grid size-11 shrink-0 place-items-center rounded-full hover:bg-sand"
+            className="-me-2 grid size-11 shrink-0 place-items-center rounded-full hover:bg-sand"
           >
             <Icon icon={Cancel01Icon} size={20} />
           </button>
@@ -90,7 +90,7 @@ export function CookiePreferencesDialog({ ref }: { ref: Ref<PreferencesDialogHan
               onChange={(v) => setDraft((d) => ({ ...d, [cat.id]: v }))}
             />
           ))}
-          {savedAt && <p className="text-xs text-ink-subtle">{t.savedAt(savedAt)}</p>}
+          {savedAt && <p className="text-xs text-ink-subtle">{format(t.savedAt, { when: savedAt })}</p>}
           <Link
             href={noticePath("cookies", lang)}
             onClick={close}
@@ -129,7 +129,7 @@ export function CookiePreferencesDialog({ ref }: { ref: Ref<PreferencesDialogHan
             <button
               type="button"
               onClick={close}
-              className="ml-auto inline-flex h-11 items-center justify-center rounded-full bg-forest px-6 text-sm font-medium text-white hover:bg-forest-deep"
+              className="ms-auto inline-flex h-11 items-center justify-center rounded-full bg-forest px-6 text-sm font-medium text-white hover:bg-forest-deep"
             >
               {t.close}
             </button>
@@ -176,7 +176,7 @@ function CategoryRow({
             disabled={disabled}
             aria-describedby={`${inputId}-desc`}
             onChange={(e) => onChange?.(e.target.checked)}
-            className="peer relative h-6 w-11 shrink-0 cursor-pointer appearance-none rounded-full bg-line transition-colors duration-150 before:absolute before:top-0.5 before:left-0.5 before:size-5 before:rounded-full before:bg-white before:shadow before:transition-transform before:duration-150 checked:bg-forest checked:before:translate-x-5 disabled:cursor-not-allowed disabled:opacity-60"
+            className="peer relative h-6 w-11 shrink-0 cursor-pointer appearance-none rounded-full bg-line transition-colors duration-150 before:absolute before:start-0.5 before:top-0.5 before:size-5 before:rounded-full before:bg-white before:shadow before:transition-transform before:duration-150 checked:bg-forest checked:before:translate-x-5 rtl:checked:before:-translate-x-5 disabled:cursor-not-allowed disabled:opacity-60"
           />
         </span>
       </div>

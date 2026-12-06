@@ -36,10 +36,4 @@ export const features = {
   accounts: process.env.FEATURE_ACCOUNTS === "true",
 } as const;
 
-export type Locale = { code: string; label: string; short: string; available: boolean };
-
-/** Hindi is planned (DESIGN.md §2.2); the switcher becomes a menu once a second locale is available. */
-export const locales: Locale[] = [
-  { code: "en", label: "English", short: "EN", available: true },
-  { code: "hi", label: "हिन्दी", short: "HI", available: false },
-];
+/** Languages live in lib/i18n/locales.ts (English + the 22 Eighth-Schedule languages). */

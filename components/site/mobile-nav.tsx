@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import { useRef } from "react";
 import { Cancel01Icon, Menu01Icon } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
@@ -8,11 +8,15 @@ import { Icon } from "@/components/ui/icon";
 type NavItem = { label: string; href: string };
 
 /** Full-height menu for < 1024 px, built on the native modal <dialog> (focus trap + Esc for free). */
+type Strings = { open: string; close: string; title: string; dialog: string; nav: string; discover: string };
+
 export function MobileNav({
+  strings: t,
   items,
   discover,
   essentials,
 }: {
+  strings: Strings;
   items: NavItem[];
   discover: NavItem[];
   /** Pinned first: the links a pilgrim needs fastest (snan calendar, safety desk). */
@@ -25,7 +29,7 @@ export function MobileNav({
     <>
       <button
         type="button"
-        aria-label="Open menu"
+        aria-label={t.open}
         aria-haspopup="dialog"
         onClick={() => ref.current?.showModal()}
         className="grid size-11 place-items-center rounded-full text-ink hover:bg-sand lg:hidden"
@@ -35,25 +39,25 @@ export function MobileNav({
 
       <dialog
         ref={ref}
-        aria-label="Main menu"
-        className="m-0 ml-auto h-dvh max-h-none w-[min(22rem,100vw)] bg-paper p-0 text-ink backdrop:bg-black/50"
+        aria-label={t.dialog}
+        className="m-0 ms-auto h-dvh max-h-none w-[min(22rem,100vw)] bg-paper p-0 text-ink backdrop:bg-black/50"
         onClick={(e) => {
           if (e.target === e.currentTarget) close();
         }}
       >
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between border-b border-line px-5 py-3">
-            <span className="font-serif text-lg font-bold">Menu</span>
+            <span className="font-serif text-lg font-bold">{t.title}</span>
             <button
               type="button"
-              aria-label="Close menu"
+              aria-label={t.close}
               onClick={close}
               className="grid size-11 place-items-center rounded-full hover:bg-sand"
             >
               <Icon icon={Cancel01Icon} size={22} />
             </button>
           </div>
-          <nav aria-label="Mobile" className="flex-1 overflow-y-auto px-5 py-4">
+          <nav aria-label={t.nav} className="flex-1 overflow-y-auto px-5 py-4">
             <ul className="mb-6 grid grid-cols-2 gap-2">
               {essentials.map((item) => (
                 <li key={item.href}>
@@ -67,7 +71,7 @@ export function MobileNav({
                 </li>
               ))}
             </ul>
-            <p className="eyebrow mb-2 text-saffron-text">Discover</p>
+            <p className="eyebrow mb-2 text-saffron-text">{t.discover}</p>
             <ul className="mb-6 space-y-0.5">
               {discover.map((item) => (
                 <li key={item.href}>

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { ContentInLanguages } from "@/components/i18n/translation-notes";
+import { getLocale } from "@/lib/i18n/server";
+import Link from "@/components/i18n/link";
 import { AlertCircleIcon, InformationCircleIcon } from "@hugeicons/core-free-icons";
 import { Breadcrumbs, formatLongDate } from "@/components/guide/guide-article";
 import { JsonLd } from "@/components/guide/json-ld";
@@ -14,11 +16,14 @@ import { sections } from "@/lib/content/sections";
 
 const year = melaEdition.year;
 
-export const metadata: Metadata = pageMetadata({
-  title: mapPage.metaTitle,
-  description: mapPage.description,
-  path: mapPage.path,
-});
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata({
+    title: mapPage.metaTitle,
+    description: mapPage.description,
+    path: mapPage.path,
+    lang: await getLocale(),
+  });
+}
 
 export default function MapPage() {
   const crumbs = [
@@ -26,6 +31,7 @@ export default function MapPage() {
     { label: sections.map.label, href: sections.map.href },
   ];
   return (
+    <ContentInLanguages>
     <div className="container-mela py-8 md:py-12">
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <Breadcrumbs crumbs={crumbs} />
@@ -92,5 +98,6 @@ export default function MapPage() {
         .
       </p>
     </div>
+    </ContentInLanguages>
   );
 }

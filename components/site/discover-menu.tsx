@@ -1,16 +1,16 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { ArrowDown01Icon } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
 
 type Item = { label: string; href: string; description?: string };
 
-type DiscoverMenuProps = { worlds: Item[]; interests: Item[] };
+type DiscoverMenuProps = { label: string; worldsTitle: string; interestsTitle: string; worlds: Item[]; interests: Item[] };
 
 /** "Discover ▾" disclosure menu: Esc and outside-click close it, focus returns to the button. */
-export function DiscoverMenu({ worlds, interests }: DiscoverMenuProps) {
+export function DiscoverMenu({ label, worldsTitle, interestsTitle, worlds, interests }: DiscoverMenuProps) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -51,7 +51,7 @@ export function DiscoverMenu({ worlds, interests }: DiscoverMenuProps) {
         onClick={() => setOpen((v) => !v)}
         className="flex h-11 items-center gap-1 text-sm font-medium whitespace-nowrap text-ink hover:text-saffron-text xl:text-[0.9375rem]"
       >
-        Discover
+        {label}
         <Icon
           icon={ArrowDown01Icon}
           size={16}
@@ -65,8 +65,8 @@ export function DiscoverMenu({ worlds, interests }: DiscoverMenuProps) {
         className="absolute top-full left-1/2 z-50 mt-2 w-[min(40rem,90vw)] -translate-x-1/2 rounded-xl border border-line bg-paper-raised p-6 shadow-[0_16px_40px_-16px_rgb(43_26_18/0.35)]"
       >
         <div className="grid grid-cols-2 gap-8">
-          <MenuColumn title="Worlds of the Mela" items={worlds} onNavigate={() => setOpen(false)} />
-          <MenuColumn title="Explore by interest" items={interests} onNavigate={() => setOpen(false)} />
+          <MenuColumn title={worldsTitle} items={worlds} onNavigate={() => setOpen(false)} />
+          <MenuColumn title={interestsTitle} items={interests} onNavigate={() => setOpen(false)} />
         </div>
       </div>
     </div>

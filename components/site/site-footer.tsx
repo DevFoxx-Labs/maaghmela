@@ -1,44 +1,41 @@
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import { Logo } from "./logo";
 import { siteConfig } from "@/lib/site-config";
 import { CookiePreferencesButton } from "@/components/consent/cookie-preferences-button";
 import { SupportContact } from "./support-contact";
 import { sections, type SectionKey } from "@/lib/content/sections";
-
-const link = (key: SectionKey) => ({ label: sections[key].label, href: sections[key].href });
-
-const columns = [
-  {
-    title: "The Mela",
-    links: [link("places"), link("people"), link("stories"), link("experiences"), link("kalpvas")],
-  },
-  {
-    title: "Plan your yatra",
-    links: [link("snan"), link("map"), link("reach"), link("etiquette"), link("handbook"), link("safety")],
-  },
-  {
-    title: "Trust & privacy",
-    links: [
-      { label: "Privacy Notice", href: "/legal/privacy" },
-      { label: "Terms of Service", href: "/legal/terms" },
-      { label: "Cookie Policy", href: "/legal/cookies" },
-      { label: "Your rights & grievances", href: "/legal/grievance" },
-      { label: "कानूनी सूचनाएँ (हिन्दी)", href: "/hi/legal", lang: "hi" },
-    ],
-  },
-];
+import { getI18n } from "@/lib/i18n/server";
 
 /** Footer (DESIGN.md §4.9) with legal links and "Cookie preferences" on every page (DPDP §4). */
-export function SiteFooter() {
+export async function SiteFooter() {
+  const { t } = await getI18n();
+  const link = (key: SectionKey) => ({ label: t.sections[key].label, href: sections[key].href });
+  // The language switcher in the header replaces the old "कानूनी सूचनाएँ (हिन्दी)" link.
+  const columns = [
+    {
+      title: t.footer.colMela,
+      links: [link("places"), link("people"), link("stories"), link("experiences"), link("kalpvas")],
+    },
+    {
+      title: t.footer.colPlan,
+      links: [link("snan"), link("map"), link("reach"), link("etiquette"), link("handbook"), link("safety")],
+    },
+    {
+      title: t.footer.colTrust,
+      links: [
+        { label: t.footer.privacy, href: "/legal/privacy" },
+        { label: t.footer.terms, href: "/legal/terms" },
+        { label: t.footer.cookies, href: "/legal/cookies" },
+        { label: t.footer.grievance, href: "/legal/grievance" },
+      ],
+    },
+  ];
   return (
     <footer className="defer-render bg-forest-deep text-forest-ink [contain-intrinsic-size:auto_420px]">
       <div className="container-mela grid gap-10 py-12 md:grid-cols-[1.4fr_repeat(3,1fr)]">
         <div>
-          <Logo inverse />
-          <p className="mt-4 max-w-xs text-sm leading-relaxed">
-            A considered companion to Magh Mela at Triveni Sangam: its sacred sites, living traditions and the
-            people who keep them, written for every pilgrim who makes the journey.
-          </p>
+          <Logo inverse label={t.chrome.homeLink} />
+          <p className="mt-4 max-w-xs text-sm leading-relaxed">{t.footer.mission}</p>
           <div className="mt-4">
             <SupportContact variant="footer" />
           </div>
@@ -51,7 +48,6 @@ export function SiteFooter() {
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    lang={"lang" in link ? link.lang : undefined}
                     className="inline-flex min-h-9 items-center text-sm hover:text-white hover:underline"
                   >
                     {link.label}
@@ -68,13 +64,9 @@ export function SiteFooter() {
             <p>
               © {siteConfig.copyrightYear} {siteConfig.organisationName}
             </p>
-            <CookiePreferencesButton className="inline-flex min-h-9 items-center font-medium text-white underline underline-offset-4 hover:no-underline" />
+            <CookiePreferencesButton label={t.footer.cookiePreferences} className="inline-flex min-h-9 items-center font-medium text-white underline underline-offset-4 hover:no-underline" />
           </div>
-          {!siteConfig.isOfficial && (
-            <p>
-              An independent pilgrim’s companion. Official notices come only from the Mela administration.
-            </p>
-          )}
+          {!siteConfig.isOfficial && <p>{t.footer.disclaimer}</p>}
         </div>
       </div>
     </footer>

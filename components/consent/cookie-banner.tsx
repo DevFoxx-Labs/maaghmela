@@ -1,13 +1,13 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import { Cancel01Icon } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
 import { allChoices } from "@/lib/consent/consent";
 import { activeOptionalCategories } from "@/lib/consent/cookie-registry";
 import { noticePath } from "@/lib/legal/paths";
 import { useConsent } from "./consent-provider";
-import { consentStrings } from "./consent-strings";
+import { format } from "@/lib/i18n/format";
 
 /**
  * Cookie banner (DESIGN.md §9). Only rendered when an optional category is in use and the
@@ -15,8 +15,7 @@ import { consentStrings } from "./consent-strings";
  * Reject all and Accept all have identical styling; closing = reject.
  */
 export function CookieBanner() {
-  const { save, openPreferences, lang } = useConsent();
-  const t = consentStrings[lang];
+  const { save, openPreferences, lang, t } = useConsent();
   const labels = activeOptionalCategories.map((c) => c.label[lang].toLowerCase()).join(", ");
   const reject = () => save(allChoices(false));
 
@@ -35,15 +34,15 @@ export function CookieBanner() {
         type="button"
         onClick={reject}
         aria-label={t.closeReject}
-        className="absolute top-2 right-2 grid size-11 place-items-center rounded-full text-ink-muted hover:bg-sand"
+        className="absolute end-2 top-2 grid size-11 place-items-center rounded-full text-ink-muted hover:bg-sand"
       >
         <Icon icon={Cancel01Icon} size={20} />
       </button>
-      <h2 id="cookie-banner-title" className="pr-10 font-serif text-xl font-bold">
+      <h2 id="cookie-banner-title" className="pe-10 font-serif text-xl font-bold">
         {t.bannerTitle}
       </h2>
       <p id="cookie-banner-body" className="mt-2 text-sm leading-relaxed text-ink-muted">
-        {t.bannerBody(labels)}{" "}
+        {format(t.bannerBody, { labels })}{" "}
         <Link href={noticePath("cookies", lang)} className="font-medium text-ink underline underline-offset-2">
           {t.policyLink}
         </Link>
@@ -58,7 +57,7 @@ export function CookieBanner() {
         <button
           type="button"
           onClick={openPreferences}
-          className="inline-flex h-11 w-full items-center justify-center rounded-full px-4 text-[0.9375rem] font-medium text-ink underline underline-offset-4 hover:bg-sand sm:ml-auto sm:w-auto"
+          className="inline-flex h-11 w-full items-center justify-center rounded-full px-4 text-[0.9375rem] font-medium text-ink underline underline-offset-4 hover:bg-sand sm:ms-auto sm:w-auto"
         >
           {t.customize}
         </button>

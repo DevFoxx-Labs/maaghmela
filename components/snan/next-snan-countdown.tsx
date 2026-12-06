@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import { useSyncExternalStore } from "react";
 import { Clock01Icon } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";

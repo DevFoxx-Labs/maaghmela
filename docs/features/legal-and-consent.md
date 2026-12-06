@@ -50,7 +50,7 @@ flowchart LR
 2. Optional switches start **off**. Nothing optional loads before an explicit "yes". Code must check `useConsent().granted("analytics")` before loading anything.
 3. The choice is saved in `mm_consent` (12 months) with the policy version and time. If the policy version changes, or a new category is added, the visitor is asked again.
 4. **Withdrawal:** switching a category off deletes that category's cookies and storage (from the registry) and reloads the page, so its scripts are gone.
-5. On `/hi/...` pages the banner and dialog are in Hindi.
+5. The banner and dialog are in the page language (all 23 languages, [languages.md](languages.md)); the notices themselves are English + Hindi, and other languages show the English notice with a note.
 
 ## Switches and settings
 
@@ -114,5 +114,5 @@ G-03 (drafts, placeholders, reviews) · G-04 (Hindi beyond legal pages) · **G-1
 | Browser cookie store and withdrawal | `lib/consent/client-store.ts` |
 | Provider, `useConsent()`, banner, dialog, footer button | `components/consent/*` |
 | Notice page renderer and index | `components/legal/*` |
-| Routes | `app/legal/**`, `app/hi/legal/**`, `app/hi/layout.tsx`, `app/api/legal/**` |
+| Routes | `app/[lang]/legal/**` (served at `/legal/**`, `/hi/legal/**`, …), `app/api/legal/**` |
 | Checks | `scripts/check-legal.ts` (`pnpm check:legal`) |

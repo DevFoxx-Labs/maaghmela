@@ -19,6 +19,7 @@ import { placeGuide } from "../lib/content/place-guide.ts";
 import { melaEventJsonLd } from "../lib/snan-calendar.ts";
 import { melaEdition } from "../lib/content/edition.ts";
 import { notices } from "../lib/legal/index.ts";
+import { INDEXED_LOCALES, LOCALE_CODES } from "../lib/i18n/locales.ts";
 
 const PROD = { SITE_URL: "https://example.org" };
 
@@ -55,16 +56,18 @@ test("verification tokens are allow-listed (no markup injection via env)", () =>
 });
 
 test("page metadata keeps canonical, og:site_name/locale/type and hreflang with x-default", () => {
-  const m = pageMetadata({ title: "T", description: "D", path: "/legal", lang: "en", languages: { en: "/legal", hi: "/hi/legal" } });
+  const legal = ["en", "hi"] as const;
+  const m = pageMetadata({ title: "T", description: "D", path: "/legal", lang: "en", translated: legal });
   assert.equal(m.alternates?.canonical, "/legal");
   assert.deepEqual(m.alternates?.languages, { en: "/legal", hi: "/hi/legal", "x-default": "/legal" });
+  assert.equal(m.robots, undefined, "a real translation keeps the site-wide robots");
   const og = m.openGraph as Record<string, unknown>;
   assert.equal(og.siteName, "Magh Mela Prayagraj");
   assert.equal(og.locale, "en_IN");
   assert.equal(og.url, "/legal");
   assert.ok(Array.isArray(og.images) && og.images.length === 1, "every page keeps the share image");
   assert.ok(Array.isArray((m.twitter as Record<string, unknown>).images));
-  const hi = pageMetadata({ title: "T", description: "D", path: "/hi/legal", lang: "hi", languages: { en: "/legal", hi: "/hi/legal" } });
+  const hi = pageMetadata({ title: "T", description: "D", path: "/legal", lang: "hi", translated: legal });
   assert.equal((hi.openGraph as Record<string, unknown>).locale, "hi_IN");
   assert.equal(hi.alternates?.canonical, "/hi/legal");
   const g = guideMetadata(guides[0]);
@@ -72,11 +75,28 @@ test("page metadata keeps canonical, og:site_name/locale/type and hreflang with 
   assert.equal((g.openGraph as Record<string, unknown>).type, "article");
 });
 
+test("languages: untranslated or unreviewed versions are noindex with the English canonical", () => {
+  // A guide in Tamil: menus translated, content English → noindex, canonical = English page.
+  const ta = guideMetadata(guides[0], "ta");
+  assert.deepEqual(ta.robots, { index: false, follow: true });
+  assert.equal(ta.alternates?.canonical, guides[0].path);
+  assert.equal(ta.alternates?.languages, undefined);
+  // Home in Tamil is translated but not yet reviewed (index: false) → noindex, own canonical.
+  const home = pageMetadata({ title: "T", description: "D", path: "/", lang: "ta", translated: LOCALE_CODES });
+  assert.deepEqual(home.robots, { index: false, follow: true });
+  assert.equal(home.alternates?.canonical, "/ta");
+  // Indexed home versions list only indexed languages in hreflang.
+  const hiHome = pageMetadata({ title: "T", description: "D", path: "/", lang: "hi", translated: LOCALE_CODES });
+  assert.equal(hiHome.robots, undefined);
+  assert.deepEqual(Object.keys(hiHome.alternates?.languages ?? {}).sort(), [...INDEXED_LOCALES, "x-default"].sort());
+});
+
 function pageFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
     const p = join(dir, name);
     if (statSync(p).isDirectory()) return pageFiles(p);
-    return name === "page.tsx" ? [p] : [];
+    // The catch-all 404 route only calls notFound(); it has no metadata of its own.
+    return name === "page.tsx" && !p.includes("[...missing]") ? [p] : [];
   });
 }
 
@@ -88,7 +108,7 @@ test("every page builds its metadata with pageMetadata()/guideMetadata() (canoni
     assert.match(src, /\b(pageMetadata|guideMetadata)\(/, `${f}: use pageMetadata()/guideMetadata() from lib/seo`);
     assert.doesNotMatch(src, /openGraph:\s*\{/, `${f}: set Open Graph via the helper (Next merges metadata shallowly)`);
   }
-  const layout = readFileSync("app/layout.tsx", "utf8");
+  const layout = readFileSync("app/[lang]/layout.tsx", "utf8");
   assert.doesNotMatch(layout, /alternates\s*:/,"a canonical in the root layout would be inherited by every page");
 });
 
@@ -109,11 +129,17 @@ test("titles and descriptions are unique across indexable pages", () => {
   }
 });
 
-test("sitemap: real pages only, absolute unique URLs, ISO lastmod, hreflang for legal pairs", () => {
+test("sitemap: real pages only, absolute unique URLs, ISO lastmod, hreflang for language groups", () => {
   const entries = sitemapEntries();
   const urls = entries.map((e) => e.url);
   assert.equal(new Set(urls).size, urls.length, "duplicate sitemap URL");
-  const known = new Set([...publicPaths(), "/legal", "/hi/legal", ...notices.flatMap((n) => [`/legal/${n.slug}`, `/hi/legal/${n.slug}`])]);
+  const known = new Set([
+    ...publicPaths(),
+    ...INDEXED_LOCALES.filter((l) => l !== "en").map((l) => `/${l}`),
+    "/legal",
+    "/hi/legal",
+    ...notices.flatMap((n) => [`/legal/${n.slug}`, `/hi/legal/${n.slug}`]),
+  ]);
   for (const e of entries) {
     const u = new URL(e.url);
     assert.ok(known.has(u.pathname), `sitemap lists unknown page ${u.pathname}`);
@@ -124,6 +150,12 @@ test("sitemap: real pages only, absolute unique URLs, ISO lastmod, hreflang for 
   for (const p of publicPaths()) assert.ok(urls.some((u) => new URL(u).pathname === p), `${p} missing from sitemap`);
   const privacy = entries.find((e) => new URL(e.url).pathname === "/hi/legal/privacy");
   assert.ok(privacy?.alternates?.languages["x-default"]?.endsWith("/legal/privacy"));
+  // Unreviewed languages never reach the sitemap.
+  const notIndexed = LOCALE_CODES.filter((l) => !INDEXED_LOCALES.includes(l));
+  for (const e of entries) {
+    const first = new URL(e.url).pathname.split("/")[1];
+    assert.ok(!notIndexed.includes(first as never), `${e.url}: unreviewed language in sitemap`);
+  }
 });
 
 test("structured data: no placeholder organisation, Mela event only with official dates", () => {

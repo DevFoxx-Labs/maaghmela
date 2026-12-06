@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import {
   Alert02Icon,
   ArrowRight01Icon,
@@ -10,6 +10,7 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { Icon } from "@/components/ui/icon";
 import { InlineText } from "@/components/ui/inline-text";
 import { JsonLd } from "./json-ld";
+import { ContentInLanguages } from "@/components/i18n/translation-notes";
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, type Crumb } from "@/lib/seo";
 import type { Block, FactCheck, Guide } from "@/lib/content/types";
 
@@ -44,7 +45,9 @@ export function GuideArticle({ guide, slots = {}, structuredData = [] }: GuideAr
     ...(guide.faqs.length ? [{ id: "faq", heading: "Questions people ask" }] : []),
   ];
 
+  // Guide texts are English only for now (G-25): other languages get a note and lang="en".
   return (
+    <ContentInLanguages>
     <div className="container-mela py-8 md:py-12">
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <JsonLd data={articleJsonLd(guide)} />
@@ -154,6 +157,7 @@ export function GuideArticle({ guide, slots = {}, structuredData = [] }: GuideAr
         </article>
       </div>
     </div>
+    </ContentInLanguages>
   );
 }
 

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { ContentInLanguages } from "@/components/i18n/translation-notes";
+import { getLocale } from "@/lib/i18n/server";
+import Link from "@/components/i18n/link";
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { Breadcrumbs, FactCheckNote } from "@/components/guide/guide-article";
 import { JsonLd } from "@/components/guide/json-ld";
@@ -11,11 +13,14 @@ import { placeKinds, placePath, places, placesFactCheck, placesIntro, type Place
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { sections } from "@/lib/content/sections";
 
-export const metadata: Metadata = pageMetadata({
-  title: placesIntro.metaTitle,
-  description: placesIntro.description,
-  path: "/places",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata({
+    title: placesIntro.metaTitle,
+    description: placesIntro.description,
+    path: "/places",
+    lang: await getLocale(),
+  });
+}
 
 const order: PlaceKind[] = ["sangam", "ghat", "temple"];
 
@@ -25,6 +30,7 @@ export default function PlacesPage() {
     { label: sections.places.label, href: sections.places.href },
   ];
   return (
+    <ContentInLanguages>
     <div className="container-mela py-8 md:py-12">
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <Breadcrumbs crumbs={crumbs} />
@@ -93,5 +99,6 @@ export default function PlacesPage() {
         </aside>
       </div>
     </div>
+    </ContentInLanguages>
   );
 }

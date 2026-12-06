@@ -18,8 +18,10 @@
   --forest-ink: #e8dcc8;
   --saffron: #d98a2b;
   --saffron-icon: #b8692a;
-  --saffron-text: #a0561c;
+  --saffron-text: #9c531b;
   --maroon: #4a2a1e;
+  /* Photo scrim tinted with the brand band (world cards); follows the palette. */
+  --band-shade: color-mix(in oklab, var(--forest-deep) 55%, black);
   color-scheme: light;
 }
 
@@ -42,6 +44,153 @@
   }
 }
 
+/*
+ * Saffron palettes, picked with SITE_PALETTE (lib/theme/palette.ts → <html data-palette>).
+ * Token names stay the same so no component changes: `forest` = primary button colour,
+ * `forest-deep` = brand band (footer, interest band), `maroon` = featured/emergency card.
+ * Each palette sets every token in light AND dark (pnpm check:theme verifies contrast).
+ */
+
+/* A. Kesariya Sandhya — bhagwa robes and evening aarti; geru (ochre) band. */
+html[data-palette="kesariya"] {
+  --paper: #fff8ee;
+  --paper-raised: #fffcf6;
+  --sand: #fce8cc;
+  --line: #eed7b8;
+  --ink: #3a1a0c;
+  --ink-muted: #64402a;
+  --ink-subtle: #7a5540;
+  --forest: #b4470c;
+  --forest-deep: #7a2e0e;
+  --forest-ink: #ffe9cc;
+  --saffron: #ff8f1f;
+  --saffron-icon: #c2560f;
+  --saffron-text: #a3400b;
+  --maroon: #6b1d12;
+}
+
+/* B. Triveni — saffron land, Ganga gold, Yamuna teal water. */
+html[data-palette="triveni"] {
+  --paper: #fbf6ec;
+  --paper-raised: #fffcf5;
+  --sand: #f5e6cc;
+  --line: #e6d4b6;
+  --ink: #2b1608;
+  --ink-muted: #5a4030;
+  --ink-subtle: #73574a;
+  --forest: #136072;
+  --forest-deep: #0f4c5c;
+  --forest-ink: #f6ebd9;
+  --saffron: #f28c28;
+  --saffron-icon: #c0600f;
+  --saffron-text: #a8470f;
+  --maroon: #7a2614;
+}
+
+/* C. Geru & Sindoor — sadhus' ochre, vermilion, marigold; kumkum maroon band. */
+html[data-palette="geru"] {
+  --paper: #fdf6e7;
+  --paper-raised: #fffbf2;
+  --sand: #f8e6c6;
+  --line: #ebd3ae;
+  --ink: #2e1508;
+  --ink-muted: #5e3a24;
+  --ink-subtle: #77533d;
+  --forest: #a53a14;
+  --forest-deep: #5a1a0e;
+  --forest-ink: #fce7c8;
+  --saffron: #ffa41b;
+  --saffron-icon: #c25a0c;
+  --saffron-text: #a53a14;
+  --maroon: #b8281f;
+}
+
+/* D. Ujjwal Bhagwa — brightest: saffron buttons and saffron bands. */
+html[data-palette="ujjwal"] {
+  --paper: #fffaf2;
+  --paper-raised: #ffffff;
+  --sand: #ffebd0;
+  --line: #f3d7b0;
+  --ink: #3a1c08;
+  --ink-muted: #66412a;
+  --ink-subtle: #7a5640;
+  --forest: #c2510a;
+  --forest-deep: #a8430a;
+  --forest-ink: #fff1dc;
+  --saffron: #ff8a1a;
+  --saffron-icon: #c8580b;
+  --saffron-text: #9c4a08;
+  --maroon: #8a2a0c;
+}
+
+/* "Night at the ghats" for the saffron palettes: diya glow on a warm dark. */
+@media (prefers-color-scheme: dark) {
+  html[data-palette="kesariya"] {
+    --paper: #16100c;
+    --paper-raised: #201711;
+    --sand: #2c1f16;
+    --line: #3e2c20;
+    --ink: #f4e9da;
+    --ink-muted: #c2ae98;
+    --ink-subtle: #a8927c;
+    --forest: #b4470c;
+    --forest-deep: #5a220b;
+    --forest-ink: #ffe3c2;
+    --saffron: #ff9a33;
+    --saffron-icon: #ffa64d;
+    --saffron-text: #ffb15c;
+    --maroon: #5a1a0e;
+  }
+  html[data-palette="triveni"] {
+    --paper: #12100d;
+    --paper-raised: #1c1814;
+    --sand: #27211b;
+    --line: #3a3128;
+    --ink: #f3eadc;
+    --ink-muted: #bfb09e;
+    --ink-subtle: #a69683;
+    --forest: #146a7e;
+    --forest-deep: #0d3e4a;
+    --forest-ink: #e4f0ee;
+    --saffron: #f7a23b;
+    --saffron-icon: #f7a23b;
+    --saffron-text: #ffb15c;
+    --maroon: #5e1f12;
+  }
+  html[data-palette="geru"] {
+    --paper: #170f0b;
+    --paper-raised: #22160f;
+    --sand: #2e1d14;
+    --line: #43291c;
+    --ink: #f6e7d6;
+    --ink-muted: #c6ad97;
+    --ink-subtle: #ab917b;
+    --forest: #a53a14;
+    --forest-deep: #4a150b;
+    --forest-ink: #fce7c8;
+    --saffron: #ffa41b;
+    --saffron-icon: #ffa41b;
+    --saffron-text: #ffb347;
+    --maroon: #9e2219;
+  }
+  html[data-palette="ujjwal"] {
+    --paper: #170f09;
+    --paper-raised: #221710;
+    --sand: #2f2016;
+    --line: #45301f;
+    --ink: #f7ead9;
+    --ink-muted: #c8b098;
+    --ink-subtle: #ad937b;
+    --forest: #c2510a;
+    --forest-deep: #7e3208;
+    --forest-ink: #ffead0;
+    --saffron: #ff9a2e;
+    --saffron-icon: #ffa64d;
+    --saffron-text: #ffb15c;
+    --maroon: #6e210a;
+  }
+}
+
 @theme inline {
   --color-paper: var(--paper);
   --color-paper-raised: var(--paper-raised);
@@ -58,8 +207,9 @@
   --color-saffron-text: var(--saffron-text);
   --color-maroon: var(--maroon);
 
-  --font-serif: var(--font-caslon), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-mukta), system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Latin first (unicode-range keeps it to Latin text), then the page's script font (lib/i18n/fonts.ts). */
+  --font-serif: var(--font-caslon), var(--font-script-serif, Georgia), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-mukta), var(--font-script-sans, system-ui), system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --ease-mela: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -99,6 +249,33 @@
   letter-spacing: 0.25em;
   text-transform: uppercase;
   line-height: 1.2;
+}
+
+/*
+ * Non-Latin scripts (DESIGN.md §3.4): +0.1 line height for matras and stacked vowels, and no
+ * letter-spacing/uppercase on eyebrows (tracking breaks conjuncts; these scripts have no case).
+ * Nastaliq is much taller, so Urdu/Kashmiri get more room still.
+ */
+html:not([data-script="latn"]) body {
+  line-height: 1.7;
+}
+html:not([data-script="latn"]) .eyebrow {
+  letter-spacing: normal;
+  text-transform: none;
+}
+html[data-script="arab-nastaliq"] body {
+  line-height: 2.1;
+}
+/*
+ * Tamil, Malayalam, Telugu, Kannada… words are often wider than a 320–390 px phone at heading
+ * sizes. Allow a break inside a word rather than pushing the whole page sideways.
+ */
+html:not([data-script="latn"]) :is(h1, h2, h3, h4) {
+  overflow-wrap: anywhere;
+}
+/* Direction-aware arrows: icons marked .flip-rtl point the other way in Urdu, Kashmiri, Sindhi. */
+[dir="rtl"] .flip-rtl {
+  transform: scaleX(-1);
 }
 
 /* Below-the-fold sections skip layout until near the viewport (DESIGN.md §10). */

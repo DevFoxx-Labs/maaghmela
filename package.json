@@ -11,6 +11,8 @@
     "check:content": "node --test --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-content.ts",
     "check:seo": "node --test --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-seo.ts",
     "check:map": "node --test --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-map.ts",
+    "check:theme": "node --test --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-theme.ts",
+    "check:i18n": "node --test --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-i18n.ts",
     "map:tiles": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/map/extract-tiles.ts",
     "map:worker": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/map/copy-worker.ts"
   },

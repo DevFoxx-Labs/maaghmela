@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import { CallIcon, WhatsappIcon } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
 import { formatIndianPhone, supportContact, whatsappUrl } from "@/lib/support";

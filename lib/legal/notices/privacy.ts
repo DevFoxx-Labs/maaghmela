@@ -55,6 +55,11 @@ export const privacyNotice: Notice = {
                 "12 months, or until you change them or clear your cookies.",
               ],
               [
+                "**The language you choose** in the language menu, stored in a cookie on your own device.",
+                "To open the website in that language the next time you come back. It is set only when you pick a language.",
+                "12 months, or until you pick another language or clear your cookies.",
+              ],
+              [
                 "**Your location, only if you tap \"Share my location\"** on the Help page, **\"Show places near me\"** on the Places page, or **\"Show where I am\"** in the Mela Atlas (our map page). Your browser asks your permission first.",
                 "To write a message with a map link on your own device, which you then send to whoever you choose, to sort the list of places by distance on your device, or to show your position and the way to your saved camp on the map. It is **never sent to us**.",
                 "Not stored by us at all. It stays on your device and in the message you choose to send.",
@@ -238,7 +243,7 @@ export const privacyNotice: Notice = {
           },
           {
             type: "p",
-            text: "This notice is available in English and [Hindi](/hi/legal/privacy).",
+            text: "This notice is available in English and [Hindi](/hi/legal/privacy). The website's menus and home page are also available in the other languages of the Eighth Schedule; where a page is not yet translated, the English version is shown and is the one that applies.",
           },
         ],
       },
@@ -285,6 +290,11 @@ export const privacyNotice: Notice = {
                 "**आपकी कुकी पसंद**, जो आपके अपने डिवाइस पर एक कुकी में रहती है।",
                 "यह याद रखने के लिए कि आपने कौन-सी वैकल्पिक कुकी स्वीकार या अस्वीकार कीं, ताकि हर पेज पर न पूछना पड़े।",
                 "12 महीने, या जब तक आप उसे बदल न दें या कुकी साफ़ न कर दें।",
+              ],
+              [
+                "**भाषा मेन्यू में आपकी चुनी हुई भाषा**, जो आपके अपने डिवाइस पर एक कुकी में रहती है।",
+                "अगली बार आने पर वेबसाइट उसी भाषा में खोलने के लिए। यह केवल तब लगती है जब आप कोई भाषा चुनते हैं।",
+                "12 महीने, या जब तक आप दूसरी भाषा न चुनें या कुकी साफ़ न कर दें।",
               ],
               [
                 "**आपकी लोकेशन, केवल तब जब आप सहायता पेज पर \"मेरी लोकेशन भेजें\", स्थान पेज पर \"मेरे पास के स्थान दिखाएँ\" या मेला मानचित्र पर \"मैं कहाँ हूँ, दिखाएँ\" दबाएँ।** आपका ब्राउज़र पहले आपकी अनुमति माँगता है।",
@@ -467,7 +477,7 @@ export const privacyNotice: Notice = {
           },
           {
             type: "p",
-            text: "यह सूचना हिंदी और [अंग्रेज़ी](/legal/privacy) में उपलब्ध है।",
+            text: "यह सूचना हिंदी और [अंग्रेज़ी](/en/legal/privacy) में उपलब्ध है। वेबसाइट के मेन्यू और होम पेज संविधान की आठवीं अनुसूची की अन्य भाषाओं में भी उपलब्ध हैं; जहाँ कोई पेज अभी अनुवादित नहीं है, वहाँ अंग्रेज़ी संस्करण दिखाया जाता है और वही लागू होता है।",
           },
         ],
       },

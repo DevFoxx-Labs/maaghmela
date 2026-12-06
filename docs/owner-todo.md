@@ -2,6 +2,11 @@
 
 Items only the owner can do. Never ticked off without the owner's confirmation.
 
+## 2026-12-06 — Colour palettes
+
+- [ ] Pick the site palette: set `SITE_PALETTE` to `kesariya`, `triveni`, `geru` or `ujjwal` (or leave it unset for the original green), in `.env.local` and in the production hosting settings, then rebuild. See `docs/features/colour-palettes.md`.
+- [ ] Decide whether the logo should get a saffron-friendly version to match (G-12).
+
 ## 2026-12-06 — SEO & Search Console
 
 Full steps: [docs/features/seo-and-search-console.md](features/seo-and-search-console.md#search-console-setup-owner-once-the-domain-is-live).
@@ -74,3 +79,11 @@ Full details: [docs/features/mela-map.md](features/mela-map.md).
 - [ ] If a mobile app ships: use the Play / App Store icons and the feature graphic in `public/brand/store/`.
 - [ ] Trademark: run a search on IP India first, then file using `docs/brand/trademark/` (see TRADEMARK.md). Check the office's current upload rules on the day you file, and don't use ® before registration.
 - [ ] Decide whether the UI saffron/green should match the logo exactly (G-12).
+
+## 2026-12-06 — Languages (English + 22 Indian languages)
+
+- [ ] Arrange a native-speaker review of the UI text for each language (`lib/i18n/messages/<code>.ts`), Hindi first. Bodo, Kashmiri, Manipuri, Santali and Sindhi need it most (G-26).
+- [ ] After each review, tell us to set `reviewed: true` (and `index: true` if it should appear in Google) in `lib/i18n/locales.ts`.
+- [ ] Decide the order for translating guide pages (phase 2, G-25). Suggested: Safety Desk and Snan Parva Calendar in Hindi first.
+- [ ] Hindi is indexed in Google before its review (main audience). Confirm, or we set Hindi to `index: false` until reviewed.
+- [ ] Later: which non-Indian languages to add.

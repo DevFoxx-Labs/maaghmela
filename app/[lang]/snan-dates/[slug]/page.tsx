@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getLocale } from "@/lib/i18n/server";
 import { notFound } from "next/navigation";
 import { GuideArticle } from "@/components/guide/guide-article";
 import { snanDayGuide } from "@/lib/content/snan-day-guide";
@@ -11,14 +12,14 @@ export function generateStaticParams() {
   return getSnanDays().map((d) => ({ slug: d.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/snan-dates/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[lang]/snan-dates/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const day = getSnanDay(slug);
   if (!day) return {};
-  return guideMetadata(snanDayGuide(day));
+  return guideMetadata(snanDayGuide(day), await getLocale());
 }
 
-export default async function SnanDayPage({ params }: PageProps<"/snan-dates/[slug]">) {
+export default async function SnanDayPage({ params }: PageProps<"/[lang]/snan-dates/[slug]">) {
   const { slug } = await params;
   const day = getSnanDay(slug);
   if (!day) notFound();

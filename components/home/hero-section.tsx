@@ -1,11 +1,12 @@
 import { Search01Icon } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
-import { hero } from "@/lib/content/home";
+import type { HomeContent } from "@/lib/content/home";
 import { HeroCarousel } from "./hero-carousel";
 
-export function HeroSection() {
+export function HeroSection({ hero }: { hero: HomeContent["hero"] }) {
+  const { carouselLabel, previous, next, pause, play, slideOf } = hero;
   return (
-    <HeroCarousel slides={hero.slides}>
+    <HeroCarousel slides={hero.slides} labels={{ carouselLabel, previous, next, pause, play, slideOf }}>
       <p className="eyebrow mb-3 tracking-[0.3em] text-white/90">{hero.eyebrow}</p>
       <h1 className="font-serif text-[clamp(2.5rem,5vw,3.75rem)] leading-[1.05] font-bold text-balance">
         {hero.title}
@@ -15,12 +16,12 @@ export function HeroSection() {
       {/* Plain GET form: works without JavaScript. */}
       <form action="/search" method="get" role="search" className="mt-6 max-w-[26rem]">
         <label htmlFor="hero-search" className="sr-only">
-          Search Magh Mela
+          {hero.searchLabel}
         </label>
-        <div className="flex h-12 items-center rounded-full bg-paper-raised pr-5 pl-1 text-ink shadow-[0_8px_24px_-12px_rgb(0_0_0/0.5)] focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-white">
+        <div className="flex h-12 items-center rounded-full bg-paper-raised ps-1 pe-5 text-ink shadow-[0_8px_24px_-12px_rgb(0_0_0/0.5)] focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-white">
           <button
             type="submit"
-            aria-label="Search"
+            aria-label={hero.searchLabel}
             className="grid size-11 shrink-0 place-items-center rounded-full text-ink hover:bg-sand"
           >
             <Icon icon={Search01Icon} size={20} />

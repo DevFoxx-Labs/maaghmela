@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import { getImageProps } from "next/image";
 import logoColour from "@/public/brand/logo/maaghmela-logo.png";
 import logoReverse from "@/public/brand/logo/maaghmela-logo-reverse.png";
@@ -11,7 +11,7 @@ import { siteConfig } from "@/lib/site-config";
  * the footer always, the header when the OS is in dark mode (the site follows
  * prefers-color-scheme). A <picture> means the browser downloads only one file.
  */
-export function Logo({ inverse = false }: { inverse?: boolean }) {
+export function Logo({ inverse = false, label }: { inverse?: boolean; label?: string }) {
   // 44 px tall in the 64 px header; the lockup is 1438 × 406.
   const common = { alt: "", height: 44, width: 156, sizes: "156px", loading: "eager" as const };
   const { props: reverse } = getImageProps({ ...common, src: logoReverse });
@@ -20,11 +20,11 @@ export function Logo({ inverse = false }: { inverse?: boolean }) {
   return (
     <Link href="/" className="flex shrink-0 items-center">
       <span className="sr-only">
-        {siteConfig.name} {siteConfig.place} — home
+        {label ?? `${siteConfig.name} ${siteConfig.place} — home`}
       </span>
       <picture>
         {!inverse && <source media="(prefers-color-scheme: dark)" srcSet={reverse.srcSet} sizes="156px" />}
-        <img {...colour} alt="" className="h-11 w-auto" />
+        <img {...colour} alt="" className="h-9 w-auto min-[360px]:h-11" />
       </picture>
     </Link>
   );

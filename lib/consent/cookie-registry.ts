@@ -9,6 +9,7 @@
  * has items but the server consent ledger is not ready (gap G-14).
  */
 import type { Lang } from "../legal/types.ts";
+import { LOCALE_COOKIE } from "../i18n/locales.ts";
 
 export type StorageItem = {
   name: string;
@@ -54,6 +55,16 @@ export const cookieCategories: CookieCategory[] = [
         purpose: {
           en: "Remembers your cookie choices (which optional categories you allowed) and the policy version you saw. Set only after you make a choice.",
           hi: "आपकी कुकी पसंद (कौन-सी वैकल्पिक श्रेणियाँ आपने अनुमति दीं) और आपने कौन-सा नीति संस्करण देखा, यह याद रखती है। आपके चुनाव करने के बाद ही लगती है।",
+        },
+        lifetime: { en: "12 months", hi: "12 महीने" },
+      },
+      {
+        name: LOCALE_COOKIE,
+        provider: "This website",
+        kind: "cookie",
+        purpose: {
+          en: "Remembers the language you picked in the language menu, so the website opens in that language when you come back. Set only when you pick a language.",
+          hi: "भाषा मेन्यू में आपकी चुनी हुई भाषा याद रखती है, ताकि अगली बार वेबसाइट उसी भाषा में खुले। केवल तब लगती है जब आप कोई भाषा चुनते हैं।",
         },
         lifetime: { en: "12 months", hi: "12 महीने" },
       },

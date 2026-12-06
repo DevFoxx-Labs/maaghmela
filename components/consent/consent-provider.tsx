@@ -1,7 +1,6 @@
 "use client";
 
 import { createContext, useCallback, useContext, useMemo, useRef, useSyncExternalStore } from "react";
-import { usePathname } from "next/navigation";
 import {
   getConsentSnapshot,
   getServerConsentSnapshot,
@@ -11,6 +10,8 @@ import {
 import { isGranted, needsDecision, type Choices, type ConsentState } from "@/lib/consent/consent";
 import type { CookieCategory } from "@/lib/consent/cookie-registry";
 import type { Lang } from "@/lib/legal/types";
+import type { Locale } from "@/lib/i18n/locales";
+import type { ConsentStrings } from "./consent-strings";
 import { CookieBanner } from "./cookie-banner";
 import { CookiePreferencesDialog, type PreferencesDialogHandle } from "./cookie-preferences-dialog";
 
@@ -21,7 +22,12 @@ type ConsentContextValue = {
   granted: (id: CookieCategory["id"]) => boolean;
   save: (choices: Choices) => void;
   openPreferences: () => void;
+  /** Page language. */
+  locale: Locale;
+  /** Language of the legal notices and cookie-registry texts (English + Hindi only). */
   lang: Lang;
+  /** Banner and dialog text in the page language. */
+  t: ConsentStrings;
 };
 
 const ConsentContext = createContext<ConsentContextValue | null>(null);
@@ -32,10 +38,17 @@ export function useConsent(): ConsentContextValue {
   return ctx;
 }
 
-export function ConsentProvider({ children }: { children: React.ReactNode }) {
+export function ConsentProvider({
+  children,
+  locale,
+  strings,
+}: {
+  children: React.ReactNode;
+  locale: Locale;
+  strings: ConsentStrings;
+}) {
   const state = useSyncExternalStore(subscribeConsent, getConsentSnapshot, getServerConsentSnapshot);
-  const pathname = usePathname();
-  const lang: Lang = pathname === "/hi" || pathname?.startsWith("/hi/") ? "hi" : "en";
+  const lang: Lang = locale === "hi" ? "hi" : "en";
   const dialogRef = useRef<PreferencesDialogHandle>(null);
 
   const openPreferences = useCallback(() => dialogRef.current?.open(), []);
@@ -45,9 +58,11 @@ export function ConsentProvider({ children }: { children: React.ReactNode }) {
       granted: (id) => state !== undefined && isGranted(state, id),
       save: saveConsent,
       openPreferences,
+      locale,
       lang,
+      t: strings,
     }),
-    [state, openPreferences, lang],
+    [state, openPreferences, locale, lang, strings],
   );
 
   const showBanner = state !== undefined && needsDecision(state);

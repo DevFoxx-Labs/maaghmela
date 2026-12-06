@@ -1,17 +1,27 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { Icon } from "@/components/ui/icon";
-import { worlds, worldsIntro, type World } from "@/lib/content/home";
+import type { HomeContent } from "@/lib/content/home";
+
+type World = HomeContent["worlds"][number];
 
 /** "The many worlds of Magh Mela" — intro + four world cards (DESIGN.md §4.4). */
-export function WorldsSection() {
+export function WorldsSection({
+  intro: worldsIntro,
+  worlds,
+  listLabel,
+}: {
+  intro: HomeContent["worldsIntro"];
+  worlds: World[];
+  listLabel: string;
+}) {
   return (
     <section aria-labelledby="worlds-title" className="container-mela py-10 md:py-14">
       <div className="grid gap-8 xl:grid-cols-12 xl:items-center xl:gap-6">
-        <div className="xl:col-span-3 xl:pr-4">
+        <div className="xl:col-span-3 xl:pe-4">
           <Eyebrow rule>{worldsIntro.eyebrow}</Eyebrow>
           <h2
             id="worlds-title"
@@ -28,7 +38,7 @@ export function WorldsSection() {
         </div>
 
         <ul
-          aria-label="Worlds of the Mela"
+          aria-label={listLabel}
           className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-5 pb-2 [scrollbar-width:thin] *:shrink-0 *:snap-start md:mx-0 md:grid md:grid-cols-2 md:overflow-visible md:px-0 md:pb-0 xl:col-span-9 xl:grid-cols-4"
         >
           {worlds.map((world) => (
@@ -57,17 +67,17 @@ function WorldCard({ world }: { world: World }) {
       />
       <span
         aria-hidden="true"
-        className="absolute inset-0 bg-[linear-gradient(to_top,rgb(14_32_22/0.92)_0%,rgb(14_32_22/0.55)_45%,transparent_75%)]"
+        className="absolute inset-0 bg-[linear-gradient(to_top,color-mix(in_oklab,var(--band-shade)_92%,transparent)_0%,color-mix(in_oklab,var(--band-shade)_55%,transparent)_45%,transparent_75%)]"
       />
-      <span className="relative pr-10">
+      <span className="relative pe-10">
         <span className="block font-serif text-[1.5rem] leading-tight font-bold">{world.title}</span>
         <span className="mt-1.5 block text-[0.875rem] leading-snug text-white/90">{world.description}</span>
       </span>
       <span
         aria-hidden="true"
-        className="absolute right-4 bottom-5 grid size-8 place-items-center rounded-full border border-white/90 transition-colors duration-150 group-hover:bg-white group-hover:text-forest"
+        className="absolute end-4 bottom-5 grid size-8 place-items-center rounded-full border border-white/90 transition-colors duration-150 group-hover:bg-white group-hover:text-forest"
       >
-        <Icon icon={ArrowRight01Icon} size={16} />
+        <Icon icon={ArrowRight01Icon} size={16} className="flip-rtl" />
       </span>
     </Link>
   );

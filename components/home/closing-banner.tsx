@@ -1,9 +1,9 @@
 import Image from "next/image";
 import { ButtonLink } from "@/components/ui/button-link";
-import { closingBanner } from "@/lib/content/home";
+import type { HomeContent } from "@/lib/content/home";
 
 /** Full-bleed closing banner (DESIGN.md §4.8). Styled like an h1, marked up as h2. */
-export function ClosingBanner() {
+export function ClosingBanner({ banner: closingBanner }: { banner: HomeContent["closingBanner"] }) {
   return (
     <section
       aria-labelledby="closing-title"

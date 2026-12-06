@@ -128,7 +128,7 @@ None. No cookies, no logs, no third-party requests. Search Console reports are a
 
 ## Known limits / open gaps
 
-- **G-21 🟡:** `<html lang="en">` is also used on `/hi/...` pages. The Hindi content sits in a `lang="hi"` wrapper and hreflang is correct.
+- **Languages:** see [languages.md](languages.md): `pageMetadata({ lang, translated })`; only reviewed languages are indexed; untranslated versions are `noindex` with the English canonical. (G-21 fixed.)
 - **G-19 🟠:** guide pages are English-only, so there are no Hindi search pages yet. Hindi queries are a big share of Mela searches.
 - **G-08 🟠:** the hero search form posts to `/search`, which doesn't exist yet.
 - **G-16 🟡:** unknown legal slugs return 200 + `noindex`. Search Console may list them as "soft 404"; that's harmless.

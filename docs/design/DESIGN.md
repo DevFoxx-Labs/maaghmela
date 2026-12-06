@@ -93,7 +93,7 @@ facilities, our own names, written as a premium editorial companion, not a shop.
 | `/legal`, `/legal/[slug]` | Footer (privacy, terms, cookies) — see §9 |
 | `/privacy-request`, `/grievance` | Footer — see §9 |
 
-Hindi: the same routes under `/hi/...`. The `EN ▾` switcher sets the locale. Slugs stay in English so URLs are stable.
+Languages: English at `/...`; Hindi and the other 21 Eighth-Schedule languages at `/<code>/...` (`app/[lang]`, see docs/features/languages.md). The 🌐 switcher opens a dialog listing every language in its own script and keeps the path. Slugs stay in English so URLs are stable.
 
 > **Open question (owner):** What is **Sign In** for in v1 (saved places, itinerary, bookings)?
 > If v1 has no signed-in feature, **Decision:** hide the button until there is one. Signing in brings
@@ -129,11 +129,13 @@ Values were sampled from the mockup and adjusted to pass WCAG AA. Contrast ratio
 | `--forest-ink` | `#E8DCC8` | Secondary text on forest | 7.1 : 1 |
 | `--saffron` | `#D98A2B` | Logo sun, decorative fills **only** (not text, not icons) | 2.5 : 1 ✗ for text |
 | `--saffron-icon` | `#B8692A` | Outline icons on paper | 3.8 : 1 (≥ 3 : 1 for graphics ✓) |
-| `--saffron-text` | `#A0561C` | Eyebrow text ("EXPLORE MAGH MELA") | 5.0 : 1 ✓ |
+| `--saffron-text` | `#9C531B` | Eyebrow text ("EXPLORE MAGH MELA") | 5.2 : 1 on paper, 4.7 on sand ✓ |
 | `--maroon` | `#4A2A1E` | Featured-story card | white on it 12.8 : 1 |
 | `--overlay` | `rgb(20 12 6 / .0 → .75)` | Photo scrims (gradients) | — |
 
 **Rule:** the bright saffron from the mockup fails contrast on ivory. Eyebrow text uses `--saffron-text` and icons use `--saffron-icon`. The bright saffron stays for the logo and decorative art only.
+
+**Palettes (2026-12-06):** the values above are the `classic` palette and the default. Four saffron palettes (`kesariya`, `triveni`, `geru`, `ujjwal`) redefine the same tokens. Pick one with `SITE_PALETTE`. Values, meanings and rules are in [docs/features/colour-palettes.md](../features/colour-palettes.md). In those palettes, `--forest` means "primary button", `--forest-deep` means "brand band" and `--maroon` means "featured card".
 
 ### 3.3 Dark mode
 The mockup is light-only. **Decision:** ship a "night at the ghats" dark theme, following `prefers-color-scheme` with a manual toggle in the footer.
@@ -352,7 +354,7 @@ On `--forest-deep`, with text in `--forest-ink`.
 | Component | Kind | Notes |
 |---|---|---|
 | `SiteHeader`, `MainNav`, `DiscoverMegaMenu`, `MobileNavSheet` | Server + small client island | Radix NavigationMenu / Dialog |
-| `LanguageSwitcher` | Client | Switches `/` ↔ `/hi` and keeps the path |
+| `LanguageSwitcher` | Client | Dialog of all 23 languages; keeps the path; remembers the choice in `mm_lang` |
 | `SearchPill`, `SearchOverlay` | Server form + client overlay | GET `/search` |
 | `HeroCarousel` | Client island around a server-rendered first slide | The LCP image comes from the server |
 | `QuickAccessGrid` / `QuickAccessItem` | Server | |

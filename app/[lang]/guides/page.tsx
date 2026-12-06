@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { ContentInLanguages } from "@/components/i18n/translation-notes";
+import { getLocale } from "@/lib/i18n/server";
+import Link from "@/components/i18n/link";
 import { ArrowRight01Icon } from "@hugeicons/core-free-icons";
 import { Breadcrumbs } from "@/components/guide/guide-article";
 import { JsonLd } from "@/components/guide/json-ld";
@@ -13,11 +15,14 @@ import { sections } from "@/lib/content/sections";
 const title = sections.handbook.label;
 const description = `Practical guides for Magh Mela ${melaEdition.year} in Prayagraj: snan dates, how to reach, Kalpvas, safety, packing list and emergency help.`;
 
-export const metadata: Metadata = pageMetadata({
-  title: `Magh Mela ${melaEdition.year} Visitor Guides: the Pilgrim’s Handbook`,
-  description,
-  path: "/guides",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  return pageMetadata({
+    title: `Magh Mela ${melaEdition.year} Visitor Guides: the Pilgrim’s Handbook`,
+    description,
+    path: "/guides",
+    lang: await getLocale(),
+  });
+}
 
 export default function GuidesPage() {
   const crumbs = [
@@ -25,6 +30,7 @@ export default function GuidesPage() {
     { label: title, href: "/guides" },
   ];
   return (
+    <ContentInLanguages>
     <div className="container-mela py-8 md:py-12">
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <Breadcrumbs crumbs={crumbs} />
@@ -70,5 +76,6 @@ export default function GuidesPage() {
         ))}
       </ul>
     </div>
+    </ContentInLanguages>
   );
 }

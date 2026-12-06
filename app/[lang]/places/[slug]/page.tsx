@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getLocale } from "@/lib/i18n/server";
 import { notFound } from "next/navigation";
 import { Location01Icon } from "@hugeicons/core-free-icons";
 import { GuideArticle } from "@/components/guide/guide-article";
@@ -11,14 +12,14 @@ export function generateStaticParams() {
   return places.map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/places/[slug]">): Promise<Metadata> {
+export async function generateMetadata({ params }: PageProps<"/[lang]/places/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const place = getPlace(slug);
   if (!place) return {};
-  return guideMetadata(placeGuide(place));
+  return guideMetadata(placeGuide(place), await getLocale());
 }
 
-export default async function PlacePage({ params }: PageProps<"/places/[slug]">) {
+export default async function PlacePage({ params }: PageProps<"/[lang]/places/[slug]">) {
   const { slug } = await params;
   const place = getPlace(slug);
   if (!place) notFound();

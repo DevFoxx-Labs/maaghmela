@@ -1,5 +1,80 @@
 # Change log
 
+## 2026-12-06 — Languages: English + all 22 Eighth-Schedule languages
+
+**What:** owner request. Visitors can read the site in English (default) or any Indian scheduled language, and the site remembers the choice (owner OK'd the cookie). [Feature doc](../docs/features/languages.md).
+- **Routing:** all pages moved to `app/[lang]/` (one root layout per language, `<html lang dir>`, fixes G-21). English stays at `/...` via a `proxy.ts` rewrite; other languages at `/<code>/...`; `/en/...` → 308 to `/...`; old `/hi/legal/*` URLs unchanged. Unknown paths give a real 404 in the visitor's language (`[...missing]`).
+- **Switcher:** 🌐 in the header opens a dialog with all 23 languages in their own scripts; opens the same page in the new language and sets `mm_lang` (12 months). A remembered language applies only when arriving from outside the site, never on in-site clicks.
+- **Translated (phase 1):** header, phone menu, bottom bar, footer, cookie banner + preferences, 404, the whole home page (`homeContent(t)` in `lib/content/home.ts`). Text in `lib/i18n/messages/<code>.ts`; the 22 files are machine-assisted, and each translated page says "awaiting native-speaker review".
+- **Not yet translated:** guides, places, snan days, map text → English with a note in the visitor's language and `lang="en"` on the content (G-25).
+- **RTL:** Urdu, Kashmiri, Sindhi. Home and chrome switched to logical spacing; arrows flip (`.flip-rtl`).
+- **Fonts:** a Noto pair per script, not preloaded, applied only to its languages. English pages still preload only the 5 Latin files.
+- **SEO:** `pageMetadata` takes `lang` + `translated`. Only reviewed languages are indexed (`index` in `locales.ts`: English + Hindi). Untranslated versions are `noindex` with the English canonical; the sitemap lists only indexed versions, with hreflang groups.
+- **Layout fixes found while testing at 320 px:** logo 36 px below 360 px, quick-link labels and buttons may wrap a long translation, headings break long Indic words, hero location text can shrink, tab labels truncate. English home is pixel-identical before/after at 390 and 1440 px.
+- **DPDP:** `mm_lang` added to the cookie registry (strictly necessary → Cookie Policy table) and the Privacy Notice data table (EN + HI), plus a note that untranslated pages show the English version, which applies. Version not bumped: still the unpublished `2026-12-06` draft; lawyer/translator review G-03.
+- **No new packages.**
+
+**Threat model:**
+- **Open redirect via cookie/URL:** cookie and path prefix are matched against the fixed locale list; anything else is ignored (prevent); `check:i18n` tests `//evil.example`, `../`, empty (enforce).
+- **Wrong-language UI / hydration mismatch:** language comes from the route param on the server; tab highlighting strips the prefix (prevent).
+- **Mistranslated safety text:** only menus and home are translated; safety/guide content stays English with a note; "awaiting review" on every translated page (prevent + detect, G-26).
+- **Duplicate-content penalty:** unreviewed/untranslated versions are `noindex` and out of the sitemap (prevent); `check:seo` asserts it (enforce).
+- **Markup injected via translations:** plain strings rendered by React; `i18n-compare` rejects HTML (enforce).
+
+**Verified:**
+- `pnpm check:i18n` 12/12 (new), `check:content` 16/16, `check:legal` 11/11, `check:seo` 9/9, `check:map` 8/8; `tsc --noEmit` and `pnpm lint` clean; `pnpm build` OK (766 static pages).
+- `next start`: `/`, `/ta`, `/hi`, `/ur`, `/mni`, `/sat`, `/ta/places`, `/hi/legal/privacy`, `/ta/legal/privacy`, `/hi/snan-dates/mauni-amavasya`, `/sitemap.xml`, `/api/legal`, `calendar.ics` → 200. `/en/map` → 308 `/map`. `/nope`, `/ta/nope` → 404. Cookie `ta` arriving at `/map` → 307 `/ta/map`; same-origin click → 200; tampered cookie → 200 English.
+- HTML: `/ur` has `lang="ur" dir="rtl"`; `/ta` is `noindex`, canonical `/ta`; `/ta/places` `noindex`, canonical `/places`; `/` and `/hi` have hreflang en/hi/x-default.
+- Headless Chrome (CDP): no sideways scroll at 320 and 390 px on the home page in all 23 languages and on `/ta/places`, `/ml/snan-dates`, `/ur/help` (52/52 runs). Tamil quick-link labels now break inside long words; the English quick-link layout is unchanged (same element boxes with and without the fix at 390 and 1440 px).
+- **Not verified:** real phones, dark mode in the new languages, screen readers, translation quality (needs native speakers).
+
+**Docs:** new [languages.md](../docs/features/languages.md); index; gaps G-04, G-19, G-21 updated; new G-25, G-26; owner-todo section.
+
+## 2026-12-06 — Saffron colour palettes, switchable with `SITE_PALETTE`
+
+**What:** owner request. The current green and brown colours "look fine but don't match" the Mela.
+- **Research:** web research into Magh Mela, Kumbh and Sangam colours. Saffron/bhagwa is the main colour, with marigold, haldi and sindoor. At the Sangam, the Ganga is pale muddy yellow and the Yamuna green/blue. Dark blue and black are seen as inauspicious, so a teal is used instead.
+  - Sources: Utsavpedia (Kumbh Mela), Anita's Feast (Kumbh 2019), Jootoor (Kumbh colours), gopigraphy (Kumbh identity proposal), Wikipedia (Triveni Sangam, Saffron, Marigold), Sanskriti Magazine, Prayagraj Portal.
+  - There is no official Kumbh/Magh Mela palette or hex codes, and saffron hex values differ between sources.
+- **Four new palettes plus the original:**
+  - `kesariya` (A): saffron with a geru band
+  - `triveni` (B): saffron with Ganga gold and a Yamuna-teal band
+  - `geru` (C): ochre, sindoor, marigold and a kumkum band
+  - `ujjwal` (D): bright saffron bands
+  - `classic` is the original look and stays the default.
+- **Choosing a palette:** set `SITE_PALETTE`, then rebuild. The value is allow-listed and anything unknown falls back to `classic`.
+- **How it is wired:**
+  - `lib/theme/palette.ts` picks the palette.
+  - `<html data-palette>` in `app/[lang]/layout.tsx` applies the token blocks in `app/globals.css` (light + dark for each).
+  - `theme-color` and the PWA manifest colours follow the palette.
+  - The world-card scrim now uses the palette band (`--band-shade`) instead of a fixed green.
+- **Components:** none changed. They already use tokens only.
+- **Classic `--saffron-text`:** `#A0561C` → `#9C531B`. It was 4.44 : 1 on `sand` (below AA). It is now 4.66 : 1. This colour change is barely visible.
+- **New check:** `pnpm check:theme` (`scripts/check-theme.ts`).
+  - Every palette has all 14 tokens in light and dark mode.
+  - The meta and manifest colours match the CSS.
+  - The allow-list works.
+  - 22 text/background pairs pass WCAG AA in each palette and mode.
+
+**Threat model:** the env value is the only input. It is build-time and owner-controlled, and it is allow-listed before reaching HTML. A bad value can only fall back to `classic`; it cannot inject markup (tested). No personal data, trackers or third parties, so the DPDP notices are unchanged.
+
+**Verified:**
+- `tsc --noEmit`: passes.
+- ESLint on the changed files: passes.
+- `pnpm check:theme`: 13/13 pass.
+- `SITE_PALETTE=kesariya next build`: passes.
+- With `next start`, `/` and `/hi` have `data-palette="kesariya"` and the theme-color is `#fff8ee`/`#16100c`. The manifest has `background_color` `#fff8ee` and `theme_color` `#7a2e0e`.
+
+**Not verified:** the visual check of each palette at 360 / 1440 px and in dark mode, because the browser extension was not connected.
+
+**Gaps:** G-12 updated; G-25 added (dark-mode "My camp" pin icon contrast).
+
+**Docs:** [colour-palettes.md](../docs/features/colour-palettes.md), DESIGN.md §3.2.
+
+## 2026-12-06 — Image plan and AI prompts
+
+**What:** owner request. New [docs/design/image-prompts.md](../docs/design/image-prompts.md): how many images the site needs (14 photos + 1 illustration on the landing page; ≈ 51 across the site), the size to generate each one at, a shared style suffix and negative prompt, and a photorealistic prompt per image, based on web photo research of Magh Mela. Revised the same day at the owner's request: every prompt is now one self-contained block (scene + style + what to avoid + size) with the target file name above it, so nothing has to be combined by hand (55 blocks). Docs only, no code change. AI images stay placeholders under G-01 (real licensed photos and consent records before launch).
+
 ## 2026-12-06 — Our own voice for navigation, header and footer
 
 **What:** owner request. The site must not read like other Magh Mela websites; same kind of help, our own premium wording.

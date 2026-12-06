@@ -1,18 +1,17 @@
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { notices } from "@/lib/legal";
 import { noticePath } from "@/lib/legal/paths";
 import type { Lang } from "@/lib/legal/types";
 import { formatNoticeDate } from "./legal-document";
 
-const ui: Record<Lang, { eyebrow: string; title: string; intro: string; version: string; other: string; otherHref: string }> = {
+const ui: Record<Lang, { eyebrow: string; title: string; intro: string; version: string; other: string }> = {
   en: {
     eyebrow: "Legal",
     title: "Privacy & legal",
     intro: "How we handle personal data, the rules for using this guide, and how to reach our Grievance Officer.",
     version: "Version",
     other: "हिन्दी में",
-    otherHref: "/hi/legal",
   },
   hi: {
     eyebrow: "कानूनी",
@@ -20,7 +19,6 @@ const ui: Record<Lang, { eyebrow: string; title: string; intro: string; version:
     intro: "हम व्यक्तिगत डेटा कैसे संभालते हैं, इस गाइड के उपयोग के नियम, और हमारे शिकायत अधिकारी तक कैसे पहुँचें।",
     version: "संस्करण",
     other: "In English",
-    otherHref: "/legal",
   },
 };
 
@@ -32,7 +30,8 @@ export function LegalIndex({ lang }: { lang: Lang }) {
       <h1 className="mt-2 font-serif text-[clamp(2.25rem,4vw,3rem)] leading-[1.1] font-bold text-ink">{t.title}</h1>
       <p className="mt-3 max-w-2xl text-ink-muted">{t.intro}</p>
       <Link
-        href={t.otherHref}
+        href="/legal"
+        locale={lang === "en" ? "hi" : "en"}
         hrefLang={lang === "en" ? "hi" : "en"}
         className="mt-3 inline-flex min-h-9 items-center text-sm font-medium text-ink underline underline-offset-4"
       >

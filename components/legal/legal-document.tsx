@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import { CookiePreferencesButton } from "@/components/consent/cookie-preferences-button";
 import { InlineText as Inline } from "@/components/ui/inline-text";
 import { isPlaceholder } from "@/lib/legal/config";
@@ -78,7 +78,8 @@ export function LegalDocument({ notice }: { notice: ResolvedNotice }) {
             </dd>
           </div>
           <Link
-            href={noticePath(notice.slug, other)}
+            href={noticePath(notice.slug, "en")}
+            locale={other}
             hrefLang={other}
             lang={other}
             className="inline-flex min-h-9 items-center font-medium text-ink underline underline-offset-4"

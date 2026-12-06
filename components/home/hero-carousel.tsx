@@ -10,8 +10,11 @@ import {
   PlayIcon,
 } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
+import { format } from "@/lib/i18n/format";
 
 type Slide = { image: StaticImageData; alt: string; location: string };
+
+export type CarouselLabels = { carouselLabel: string; previous: string; next: string; pause: string; play: string; slideOf: string };
 
 const INTERVAL_MS = 7000;
 
@@ -36,7 +39,15 @@ function subscribeLoad(onChange: () => void) {
   return () => window.removeEventListener("load", onChange);
 }
 
-export function HeroCarousel({ slides, children }: { slides: Slide[]; children: React.ReactNode }) {
+export function HeroCarousel({
+  slides,
+  labels,
+  children,
+}: {
+  slides: Slide[];
+  labels: CarouselLabels;
+  children: React.ReactNode;
+}) {
   const [index, setIndex] = useState(0);
   /** null = user hasn't chosen; then autoplay follows the reduced-motion setting. */
   const [userPaused, setUserPaused] = useState<boolean | null>(null);
@@ -71,7 +82,7 @@ export function HeroCarousel({ slides, children }: { slides: Slide[]; children: 
   return (
     <section
       aria-roledescription="carousel"
-      aria-label="Magh Mela highlights"
+      aria-label={labels.carouselLabel}
       className="relative isolate flex min-h-[max(34rem,78svh)] overflow-hidden bg-maroon text-white md:min-h-[clamp(27.5rem,42vw,35rem)]"
       onPointerEnter={() => setHovered(true)}
       onPointerLeave={() => setHovered(false)}
@@ -89,7 +100,7 @@ export function HeroCarousel({ slides, children }: { slides: Slide[]; children: 
               key={slide.location}
               role="group"
               aria-roledescription="slide"
-              aria-label={`${i + 1} of ${total}: ${slide.location}`}
+              aria-label={`${format(labels.slideOf, { n: i + 1, total })}: ${slide.location}`}
               aria-hidden={!active}
               className={`absolute inset-0 transition-opacity duration-700 ease-mela ${active ? "opacity-100" : "opacity-0"}`}
             >
@@ -115,17 +126,17 @@ export function HeroCarousel({ slides, children }: { slides: Slide[]; children: 
       <div className="container-mela flex flex-col justify-end pt-16 pb-6 md:justify-center md:py-12">
         <div className="max-w-xl">{children}</div>
 
-        <div className="mt-8 flex items-center justify-between gap-4 md:absolute md:right-[max(3.5rem,calc((100vw-1400px)/2+3.5rem))] md:bottom-8 md:mt-0 md:flex-col md:items-end md:justify-end">
-          <p className="flex items-center gap-1.5 text-sm text-white/90">
-            <Icon icon={Location01Icon} size={18} />
-            <span>{current.location}</span>
+        <div className="mt-8 flex items-center justify-between gap-4 md:absolute md:end-[max(3.5rem,calc((100vw-1400px)/2+3.5rem))] md:bottom-8 md:mt-0 md:flex-col md:items-end md:justify-end">
+          <p className="flex min-w-0 items-center gap-1.5 text-sm text-white/90">
+            <Icon icon={Location01Icon} size={18} className="shrink-0" />
+            <span className="min-w-0 [overflow-wrap:anywhere]">{current.location}</span>
           </p>
 
           {total > 1 && (
-            <div className="flex items-center gap-1">
+            <div className="flex shrink-0 items-center gap-1">
               <button
                 type="button"
-                aria-label={playing ? "Pause slideshow" : "Play slideshow"}
+                aria-label={playing ? labels.pause : labels.play}
                 onClick={() => setUserPaused(playing)}
                 className="grid size-11 place-items-center rounded-full hover:bg-white/15"
               >
@@ -133,32 +144,33 @@ export function HeroCarousel({ slides, children }: { slides: Slide[]; children: 
               </button>
               <button
                 type="button"
-                aria-label="Previous slide"
+                aria-label={labels.previous}
                 onClick={() => go(-1)}
                 className="grid size-11 place-items-center rounded-full hover:bg-white/15"
               >
-                <Icon icon={ArrowLeft02Icon} size={22} />
+                <Icon icon={ArrowLeft02Icon} size={22} className="flip-rtl" />
               </button>
               <div className="flex w-14 flex-col items-center gap-1.5">
-                <span className="text-xs tabular-nums">
-                  <span className="sr-only">Slide </span>
-                  {pad(index + 1)} <span aria-hidden="true">/</span>
-                  <span className="sr-only">of</span> {pad(total)}
+                <span className="text-xs tabular-nums" dir="ltr">
+                  <span className="sr-only">{format(labels.slideOf, { n: index + 1, total })}</span>
+                  <span aria-hidden="true">
+                    {pad(index + 1)} / {pad(total)}
+                  </span>
                 </span>
                 <span aria-hidden="true" className="h-0.5 w-full overflow-hidden rounded-full bg-white/30">
                   <span
-                    className="block h-full w-full origin-left bg-white transition-transform duration-500 ease-mela"
+                    className="block h-full w-full origin-left bg-white rtl:origin-right transition-transform duration-500 ease-mela"
                     style={{ transform: `scaleX(${(index + 1) / total})` }}
                   />
                 </span>
               </div>
               <button
                 type="button"
-                aria-label="Next slide"
+                aria-label={labels.next}
                 onClick={() => go(1)}
                 className="grid size-11 place-items-center rounded-full hover:bg-white/15"
               >
-                <Icon icon={ArrowRight02Icon} size={22} />
+                <Icon icon={ArrowRight02Icon} size={22} className="flip-rtl" />
               </button>
             </div>
           )}

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/i18n/link";
 import { ArrowRight01Icon, Calendar03Icon, CalendarAdd01Icon } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
 import { NextSnanCountdown } from "./next-snan-countdown";

@@ -63,7 +63,7 @@ test("style: our own tiles only, no fonts/sprites from anyone, no text layers", 
 });
 
 test("map component talks to no third party except Google Maps links and attribution", () => {
-  const files = ["components/map/mela-map-explorer.tsx", "app/map/page.tsx", "lib/map/style.ts", "lib/map/config.ts"];
+  const files = ["components/map/mela-map-explorer.tsx", "app/[lang]/map/page.tsx", "lib/map/style.ts", "lib/map/config.ts"];
   const allowed = new Set(["www.google.com", "www.openstreetmap.org", "protomaps.com", "maplibre.org"]);
   for (const f of files) {
     const src = readFileSync(new URL(f, root), "utf8");

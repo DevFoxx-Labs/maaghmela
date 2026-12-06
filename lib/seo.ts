@@ -10,6 +10,8 @@ import { siteConfig } from "./site-config.ts";
 import { toPlainText } from "./legal/inline.ts";
 import type { Guide } from "./content/types.ts";
 import { isIndexable, type Env } from "./seo-env.ts";
+import { DEFAULT_LOCALE, INDEXED_LOCALES, localeInfo, type Locale } from "./i18n/locales.ts";
+import { localizeHref } from "./i18n/paths.ts";
 
 export const SITE_TITLE = `${siteConfig.name} ${siteConfig.place}`;
 
@@ -64,20 +66,36 @@ export type PageSeo = {
   /** <title> text; the layout appends " · Magh Mela Prayagraj" unless `absoluteTitle`. */
   title: string;
   description: string;
-  /** Site-relative path; becomes the canonical URL. */
+  /** Site-relative path of the page WITHOUT a language prefix (the English URL). */
   path: string;
   absoluteTitle?: boolean;
-  lang?: "en" | "hi";
-  /** English + Hindi versions of the same page (hreflang). English is x-default. */
-  languages?: { en: string; hi: string };
+  /** Language of the page being rendered (default English). */
+  lang?: Locale;
+  /**
+   * Languages this page's content really exists in (default: English only). In any other
+   * language the page still renders (translated menus, English content) but is `noindex` with
+   * its canonical on the English page, so search engines never see duplicate English text.
+   */
+  translated?: readonly Locale[];
   type?: "website" | "article";
   /** Article dates (ISO), for og:article tags. */
   modifiedTime?: string;
 };
 
-/** hreflang map with x-default → English. */
-export function hreflang(languages: { en: string; hi: string }) {
-  return { en: languages.en, hi: languages.hi, "x-default": languages.en };
+/**
+ * hreflang map for a page in the given languages (only those search engines may index),
+ * with x-default → English. Paths are site-relative.
+ */
+export function hreflangFor(path: string, locales: readonly Locale[]): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const l of locales) if (INDEXED_LOCALES.includes(l)) out[l] = localizeHref(path, l);
+  out["x-default"] = path;
+  return out;
+}
+
+/** Whether a page in `lang` is a real, indexable translation. */
+export function isIndexedVersion(lang: Locale, translated: readonly Locale[]): boolean {
+  return translated.includes(lang) && localeInfo(lang).index;
 }
 
 /**
@@ -98,23 +116,34 @@ export const SOCIAL_IMAGE = {
  * `openGraph` would otherwise lose the layout's siteName/locale/type/image; this rebuilds them.
  */
 export function pageMetadata(p: PageSeo): Metadata {
-  const locale = p.lang === "hi" ? "hi_IN" : "en_IN";
+  const lang = p.lang ?? DEFAULT_LOCALE;
+  const translated = p.translated ?? [DEFAULT_LOCALE];
+  const info = localeInfo(lang);
+  const isTranslation = translated.includes(lang);
+  const indexed = isIndexedVersion(lang, translated);
+  const canonical = isTranslation ? localizeHref(p.path, lang) : p.path;
+  const languages = hreflangFor(p.path, translated);
+  const hasAlternates = indexed && Object.keys(languages).length > 2; // more than {en, x-default}
   const { width, height, alt } = SOCIAL_IMAGE;
   return {
     title: p.absoluteTitle ? { absolute: p.title } : p.title,
     description: p.description,
     alternates: {
-      canonical: p.path,
-      ...(p.languages ? { languages: hreflang(p.languages) } : {}),
+      canonical,
+      ...(hasAlternates ? { languages } : {}),
     },
+    // Untranslated or unreviewed language versions stay out of search; links are still followed.
+    ...(indexed ? {} : { robots: { index: false, follow: true } }),
     openGraph: {
       siteName: SITE_TITLE,
       type: p.type ?? "website",
-      locale,
-      ...(p.languages ? { alternateLocale: [p.lang === "hi" ? "en_IN" : "hi_IN"] } : {}),
+      locale: info.og,
+      ...(hasAlternates
+        ? { alternateLocale: Object.keys(languages).filter((l) => l !== lang && l !== "x-default").map((l) => localeInfo(l as Locale).og) }
+        : {}),
       title: p.title,
       description: p.description,
-      url: p.path,
+      url: canonical,
       images: [{ url: SOCIAL_IMAGE.og, width, height, alt }],
       ...(p.type === "article" && p.modifiedTime ? { modifiedTime: p.modifiedTime } : {}),
     },
@@ -128,11 +157,12 @@ export function pageMetadata(p: PageSeo): Metadata {
 }
 
 /** Metadata for a visitor-guide page (snan dates, places, how to reach…). */
-export function guideMetadata(guide: Guide): Metadata {
+export function guideMetadata(guide: Guide, lang: Locale = DEFAULT_LOCALE): Metadata {
   return pageMetadata({
     title: guide.metaTitle,
     description: guide.description,
     path: guide.path,
+    lang,
     type: "article",
     modifiedTime: guide.updated,
   });
@@ -186,7 +216,7 @@ export function websiteJsonLd() {
     alternateName: [siteConfig.name, "माघ मेला प्रयागराज"],
     url: absoluteUrl("/"),
     description: siteConfig.description,
-    inLanguage: ["en-IN", "hi-IN"],
+    inLanguage: INDEXED_LOCALES.map((l) => localeInfo(l).htmlLang),
     ...(siteConfig.organisationConfigured ? { publisher: { "@id": absoluteUrl(ORG_ID) } } : {}),
   };
 }
