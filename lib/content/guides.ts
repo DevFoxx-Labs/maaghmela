@@ -17,11 +17,34 @@ import { akharas } from "./akharas.ts";
 import { PEOPLE_LOCALES, PEOPLE_PATH, people } from "./people.ts";
 import { personGuide } from "./person-guide.ts";
 import { peopleTitlesGuide } from "./people-titles.ts";
+import { stayGuide } from "./stay.ts";
+import { facilitiesGuide } from "./facilities.ts";
+import { experiencesGuide } from "./experiences.ts";
+import { calendarGuide } from "./mela-calendar.ts";
+import { melaCityGuide } from "./mela-city.ts";
+import { interestGuides } from "./interests.ts";
+import { STORIES_PATH, storyGuides } from "./stories.ts";
+import { DISCOVER_PATH, discoverIntro } from "./discover.ts";
 import type { Guide } from "./types.ts";
 import type { Locale } from "../i18n/locales.ts";
 import { sections } from "./sections.ts";
 
-export const guides: Guide[] = [snanDatesGuide, kalpvasGuide, akharasGuide, gettingThereGuide, guidelinesGuide, helpGuide];
+export const guides: Guide[] = [
+  snanDatesGuide,
+  kalpvasGuide,
+  akharasGuide,
+  gettingThereGuide,
+  guidelinesGuide,
+  helpGuide,
+  stayGuide,
+  facilitiesGuide,
+  calendarGuide,
+  experiencesGuide,
+  melaCityGuide,
+];
+
+/** "Explore by interest" pages (`/interests/<slug>`) and the Chronicles (`/stories/<slug>`, story layout). */
+export { interestGuides, storyGuides };
 
 /** One page per recognised akhara (`/discover/akharas/<slug>`). */
 export const akharaGuides: Guide[] = akharas.map(akharaGuide);
@@ -38,8 +61,10 @@ export const guideIndex: { title: string; body: string; href: string; available:
   { title: akharasGuide.title, body: "The 13 orders of ascetics: history, Naga sadhus and the Amrit Snan", href: akharasGuide.path, available: true },
   { title: sections.safety.label, body: "Emergency numbers, lost-and-found and sharing your location", href: "/help", available: true },
   { title: sections.places.label, body: "The Sangam, its ghats and temples, and those nearest you", href: "/places", available: true },
-  { title: sections.stay.label, body: "Kalpvasi tents, camps and stays nearby", href: "/guides/stay", available: false },
-  { title: sections.essentials.label, body: "Medical camps, drinking water, toilets and help points", href: "/guides/facilities", available: false },
+  { title: sections.stay.label, body: "Kalpvasi tents, camps and stays nearby", href: sections.stay.href, available: true },
+  { title: sections.essentials.label, body: "Medical camps, drinking water, toilets and help points", href: sections.essentials.href, available: true },
+  { title: "Mela Calendar", body: "The season at a glance: start and end, snan days and the Kalpvas month", href: calendarGuide.path, available: true },
+  { title: sections.experiences.label, body: "Twelve things to witness and take part in, with respect", href: sections.experiences.href, available: true },
 ];
 
 export type PublicPage = {
@@ -61,6 +86,10 @@ export function publicPages(): PublicPage[] {
     { path: "/" },
     { path: "/guides", updated: latest(guidePages.map((g) => g.updated)) },
     ...guidePages,
+    { path: DISCOVER_PATH, updated: discoverIntro.updated },
+    ...interestGuides.map((g) => ({ path: g.path, updated: g.updated })),
+    { path: STORIES_PATH, updated: latest(storyGuides.map((g) => g.updated)) },
+    ...storyGuides.map((g) => ({ path: g.path, updated: g.updated })),
     ...akharaGuides.map((g) => ({ path: g.path, updated: g.updated })),
     ...snanPages,
     { path: "/places", updated: latest(placePages.map((p) => p.updated)) },

@@ -11,8 +11,7 @@ const year = melaEdition.year;
 
 export const kalpvasGuide: Guide = {
   path: "/discover/kalpvas",
-  // Breadcrumb parent is Guides until /discover exists (G-08): never link to a missing page.
-  trail: [{ label: sections.handbook.label, href: sections.handbook.href }],
+  trail: [{ label: sections.discover.label, href: sections.discover.href }],
   eyebrow: "Living traditions",
   title: "Kalpvas: a month by the Sangam",
   metaTitle: `Kalpvas (Kalpavas) at Magh Mela ${year}: Meaning, Rules, Daily Life`,

@@ -1,5 +1,50 @@
 # Change log
 
+## 2026-12-07 — All linked pages built (no more 404s)
+
+**What:** owner request ("जो पेजेस अभी नहीं बने हैं … वो सारे पेजेस डिटेल्ड डेटा के साथ क्रिएट कर दो … SEO रेडी … गूगल सर्च कंसोल पर इंडेक्स"). Every page the header, home page and Handbook linked to now exists (G-08 fixed). Feature docs: [discover-and-chronicles.md](../docs/features/discover-and-chronicles.md), [site-search.md](../docs/features/site-search.md).
+- **16 new indexable pages:**
+  - `/discover` (hub: what is Magh Mela, in brief, worlds, interests, Chronicles, FAQ) and `/discover/mela-city`;
+  - `/interests/spiritual-journeys`, `rituals-practices`, `culture-arts`, `sacred-geography`;
+  - `/stories` + three Chronicles in the story layout: People of the Mela, History of the Magh Mela, A Day at the Mela;
+  - `/experiences` (12 things to witness) and `/calendar` (`#schedule` with the snan table, `#events`);
+  - `/guides/stay` and `/guides/facilities`.
+- **One page per topic:** "Triveni Sangam" (world) → `/places/triveni-sangam`; "People & Communities" → `/people`; "The Mela City" → `/discover/mela-city`. This avoids duplicate pages competing in Google.
+- **`/search`:** static page; the index (86 entries, ~37 KB) is built from the content registry and matched in the browser, including Hindi names. It is `noindex, follow` and not in the sitemap.
+- **Handbook:** Stays and Essentials are live; new cards for Mela Calendar and Living Rituals; no "coming soon" left. Kalpvas, Akharas and the 13 akhara pages now have Discover as their breadcrumb parent.
+- **SEO:** every new page has its own title, description and canonical, Article + BreadcrumbList + FAQPage JSON-LD (Stories index: ItemList), a `lastmod` in the sitemap (now 134 URLs) and an illustrative lead photo with alt text matched to the image.
+- **Guards:**
+  - `check:content` now fails on any link in components, routes or home content to a page that doesn't exist (mutation-tested);
+  - it fails on calendar dates, phone numbers or ₹ amounts typed into the new texts;
+  - it checks that calendar dates come from `edition.ts` and stay "Provisional";
+  - it tests the search matching and index.
+  - `check:seo` checks uniqueness and sitemap presence of the new pages, and that `/search` stays `noindex`.
+- No new packages, cookies, trackers or third parties. Hugeicons free only.
+
+**Threat model / compliance:**
+- Content pages are static and take no input. The only input is `?q=` on `/search`, which is read in the browser only:
+  - capped at 120 characters and 8 words;
+  - rendered as escaped React text.
+- So there is no server endpoint to abuse (no rate limit needed) and no SSRF or injection surface.
+- The search words were already listed in the Privacy Notice (technical logs), so the notices and the cookie registry are unchanged.
+- Texts carry no prices, operators or Mela phone numbers, so a fraudster can't be given a platform through us.
+- The stay page explains how to spot booking fraud and says we take no bookings.
+
+**Verified:**
+- `tsc --noEmit` and `pnpm lint` clean.
+- `check:content` 30/30, `check:seo` 11/11, `check:i18n` 12/12, `check:theme` 14/14, `check:legal` 11/11, `check:map` 8/8.
+- `pnpm audit --prod`: no known vulnerabilities.
+- `SITE_URL=https://example.org pnpm build`: 2,368 static pages.
+- Served build:
+  - all 16 pages return 200 with their own canonical and `index, follow`;
+  - `/search` is `noindex, follow`; `/hi/discover` is `noindex` with the English canonical; `/interests/nope` returns 404;
+  - robots.txt and the sitemap are correct.
+- Headless Chrome (CDP):
+  - no sideways scroll on 15 pages at 320 px dark, 390 px light and 1440 px light;
+  - no console errors and no failed requests (the old prefetch 404s are gone);
+  - search results render for "kalpvas", "where to stay" and "मौनी".
+- **Not verified:** real phones, screen readers, Lighthouse before/after numbers, the Rich Results Test (needs the live domain).
+
 ## 2026-12-07 — Akharas overview in the story layout
 
 **What:** owner request ("akharas overview पेज भी इसी layout में करो"). `/discover/akharas` now uses the story layout. [Feature doc](../docs/features/story-pages.md).

@@ -11,7 +11,9 @@ import { join } from "node:path";
 import { canonicalRedirectHost, isIndexable } from "../lib/seo-env.ts";
 import { guideMetadata, pageMetadata, robotsMetadata, verificationMetadata, websiteJsonLd, organizationJsonLd } from "../lib/seo.ts";
 import { sitemapEntries } from "../lib/sitemap.ts";
-import { guides, publicPages, publicPaths } from "../lib/content/guides.ts";
+import { guides, interestGuides, publicPages, publicPaths, storyGuides } from "../lib/content/guides.ts";
+import { discoverIntro } from "../lib/content/discover.ts";
+import { storiesIntro } from "../lib/content/stories.ts";
 import { getSnanDays } from "../lib/content/snan.ts";
 import { snanDayGuide } from "../lib/content/snan-day-guide.ts";
 import { places, placesIntro } from "../lib/content/places.ts";
@@ -117,7 +119,11 @@ test("titles and descriptions are unique across indexable pages", () => {
     ...guides,
     ...getSnanDays().map(snanDayGuide),
     ...places.map(placeGuide),
+    ...interestGuides,
+    ...storyGuides,
     { path: "/places", metaTitle: placesIntro.metaTitle, description: placesIntro.description },
+    { path: "/discover", metaTitle: discoverIntro.metaTitle, description: discoverIntro.description },
+    { path: "/stories", metaTitle: storiesIntro.metaTitle, description: storiesIntro.description },
   ];
   for (const key of ["metaTitle", "description"] as const) {
     const seen = new Map<string, string>();
@@ -182,4 +188,14 @@ test("People pages: English and Hindi versions, each indexed with hreflang to th
   const m = pageMetadata({ title: "T", description: "D", path: "/people", lang: "hi", translated: ["en", "hi"] });
   assert.equal(m.alternates?.canonical, "/hi/people", "Hindi People page is its own canonical");
   assert.equal(m.robots, undefined, "Hindi People page is indexable");
+});
+
+test("new sections are in the sitemap; internal search stays out of the index", () => {
+  const paths = new Set(sitemapEntries().map((e) => new URL(e.url).pathname));
+  for (const p of ["/discover", "/discover/mela-city", "/stories", "/stories/people-of-the-mela", "/experiences", "/calendar", "/guides/stay", "/guides/facilities", "/interests/rituals-practices"]) {
+    assert.ok(paths.has(p), `${p} missing from the sitemap`);
+  }
+  assert.ok(!paths.has("/search"), "search results must not be in the sitemap");
+  const src = readFileSync("app/[lang]/search/page.tsx", "utf8");
+  assert.match(src, /robots:\s*\{\s*index:\s*false,\s*follow:\s*true\s*\}/, "/search must be noindex, follow");
 });

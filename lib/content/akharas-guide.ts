@@ -26,7 +26,7 @@ function traditionTable(t: AkharaTradition): Block {
 
 export const akharasGuide: Guide = {
   path: AKHARAS_PATH,
-  trail: [{ label: sections.handbook.label, href: sections.handbook.href }],
+  trail: [{ label: sections.discover.label, href: sections.discover.href }],
   eyebrow: "Living traditions",
   title: "The Akharas: India's ancient orders of ascetics",
   metaTitle: `Akharas at Magh Mela ${year} & Kumbh: All 13 Explained`,

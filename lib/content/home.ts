@@ -104,6 +104,8 @@ export const quickAccess: QuickLink[] = [
 
 export type World = {
   slug: string;
+  /** The page this world opens (an existing page where one already covers it). */
+  href: string;
   title: string;
   description: string;
   image: StaticImageData;
@@ -120,6 +122,7 @@ export const worldsIntro = {
 export const worlds: World[] = [
   {
     slug: "triveni-sangam",
+    href: "/places/triveni-sangam",
     title: "Triveni Sangam",
     description: "The sacred confluence of Ganga, Yamuna and Saraswati",
     image: worldTriveni,
@@ -127,6 +130,7 @@ export const worlds: World[] = [
   },
   {
     slug: "kalpvas",
+    href: "/discover/kalpvas",
     title: "Kalpvas",
     description: "A traditional vow of spiritual living by the Sangam",
     image: worldKalpvas,
@@ -134,6 +138,7 @@ export const worlds: World[] = [
   },
   {
     slug: "akharas",
+    href: "/discover/akharas",
     title: "Akharas",
     description: "Spiritual orders, traditions and a living lineage",
     image: worldAkharas,
@@ -141,6 +146,7 @@ export const worlds: World[] = [
   },
   {
     slug: "mela-city",
+    href: "/discover/mela-city",
     title: "Mela City",
     description: "The extraordinary temporary city at Prayagraj",
     image: worldMelaCity,
@@ -148,16 +154,20 @@ export const worlds: World[] = [
   },
 ];
 
-export type Interest = { slug: string; label: string; image: StaticImageData };
+export type Interest = { slug: string; href: string; label: string; image: StaticImageData };
 
-/** Thumbnails here are decorative (the label names the link), so they use alt="". */
+/**
+ * Thumbnails here are decorative (the label names the link), so they use alt="".
+ * Two interests open the page that already covers them (one page per topic, no duplicates):
+ * People & Communities → /people, The Mela City → /discover/mela-city (lib/content/interests.ts).
+ */
 export const interests: Interest[] = [
-  { slug: "spiritual-journeys", label: "Spiritual Journeys", image: interestSpiritual },
-  { slug: "rituals-practices", label: "Rituals & Practices", image: interestRituals },
-  { slug: "culture-arts", label: "Culture & Arts", image: interestCulture },
-  { slug: "people-communities", label: "People & Communities", image: interestPeople },
-  { slug: "the-mela-city", label: "The Mela City", image: interestMelaCity },
-  { slug: "sacred-geography", label: "Sacred Geography", image: interestGeography },
+  { slug: "spiritual-journeys", href: "/interests/spiritual-journeys", label: "Spiritual Journeys", image: interestSpiritual },
+  { slug: "rituals-practices", href: "/interests/rituals-practices", label: "Rituals & Practices", image: interestRituals },
+  { slug: "culture-arts", href: "/interests/culture-arts", label: "Culture & Arts", image: interestCulture },
+  { slug: "people-communities", href: "/people", label: "People & Communities", image: interestPeople },
+  { slug: "the-mela-city", href: "/discover/mela-city", label: "The Mela City", image: interestMelaCity },
+  { slug: "sacred-geography", href: "/interests/sacred-geography", label: "Sacred Geography", image: interestGeography },
 ];
 
 export const featuredStory = {

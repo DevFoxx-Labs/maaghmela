@@ -26,7 +26,7 @@ export function InterestBand({
           {interests.map((item, i) => (
             <li key={item.slug} className="mm-slide w-56 xl:w-auto" style={{ "--i": i } as CSSProperties}>
               <Link
-                href={`/interests/${item.slug}`}
+                href={item.href}
                 className="group flex h-14 items-center gap-3 overflow-hidden rounded-lg border border-white/40 bg-white/5 pe-3 transition-colors duration-150 hover:border-white hover:bg-white/12"
               >
                 <span className="relative h-full w-[5.25rem] shrink-0 overflow-hidden xl:w-16">

@@ -28,7 +28,7 @@ flowchart TD
   B --> F[Footer: links, legal, independent-guide note]
 ```
 
-1. **Search:** the visitor types in the hero box and presses Enter. The browser opens `/search?q=…` with a plain form, so it works without JavaScript. The `/search` page is not built yet (G-08).
+1. **Search:** the visitor types in the hero box and presses Enter. The browser opens `/search?q=…` with a plain form, so it works without JavaScript. It finds pages in the browser; see [site-search.md](site-search.md).
 2. **Slideshow:** 5 photos cross-fade every 7 s. It pauses while the pointer is over it or a control has focus, and has a pause/play button and previous/next arrows. With "reduce motion" on, it doesn't autoplay. Only the first photo loads at first; the others load after the page has finished loading. The first photo has two versions: a tall (4:5) one for phones and a wide (16:9) one from 768 px; each device downloads only its own.
 
 **Photos:** all home photos are AI-generated and illustrative (G-01). Masters (WebP) are in `assets/photos/home/`, built from the WebP originals in `assets/images/` by `python -I scripts/images/optimise-photos.py`; visitors get AVIF or WebP. The closing banner is served at quality 60 because it sits under a dark scrim. To change a picture, change its line in that script's `MAP`, rerun it, and update the alt text in `lib/i18n/messages/*.ts` if the picture now shows something else. Cards show a soft blurred preview while the photo loads.
@@ -71,7 +71,7 @@ The page is animated with **CSS only** (scroll-driven animations; no JavaScript 
 ## Rules and limits
 
 - Mela dates are facts. Never type them in without the official notice; leave `startDate`/`endDate` as `null` until you have it.
-- The search box accepts at most 120 characters (`maxLength`). The server-side validation and rate limit belong to `/search` when it is built.
+- The search box accepts at most 120 characters (`maxLength`). `/search` is a static page that matches the query in the browser (capped at 120 characters and 8 words), so there is no server endpoint to rate-limit ([site-search.md](site-search.md)).
 - Bright saffron `#D98A2B` is decorative only. Text uses `saffron-text`, icons use `saffron-icon` (contrast rule).
 - Icons: Hugeicons free set only, through `components/ui/icon.tsx`.
 
@@ -103,7 +103,7 @@ Web only for now. The same `lib/content/home.ts` data can feed a future `/api` f
 ## Known limits / open gaps
 
 G-01 AI-generated illustrative photos, no real photos yet 🟠 · G-02 logo · G-03 DPDP legal pages and cookie banner · G-04 Hindi · G-05 story video ·
-G-06 font subsetting · G-07 CSP · G-08 linked sections not built · G-09 test/CI gates · G-26 machine translations (incl. the day story) ·
+G-06 font subsetting · G-07 CSP · G-09 test/CI gates · G-26 machine translations (incl. the day story) ·
 G-28 motion not yet checked in Firefox/Safari, on a real phone or with Lighthouse. See [known-gaps.md](../known-gaps.md).
 
 ## Key files

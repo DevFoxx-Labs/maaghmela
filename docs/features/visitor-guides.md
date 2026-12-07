@@ -1,6 +1,6 @@
 # Visitor guides (snan dates, Kalpvas, how to reach, places, help, dos & don'ts)
 
-_Last updated: 2026-12-06 · History: [changes/CHANGELOG.md](../../changes/CHANGELOG.md) (entry "2026-12-06 — Phase 1 visitor guides") · Planning: [docs/research/maghmela-com-analysis.md](../research/maghmela-com-analysis.md)_
+_Last updated: 2026-12-07 · History: [changes/CHANGELOG.md](../../changes/CHANGELOG.md) (entry "2026-12-06 — Phase 1 visitor guides") · Planning: [docs/research/maghmela-com-analysis.md](../research/maghmela-com-analysis.md)_
 
 ## What it does and why
 
@@ -26,7 +26,7 @@ They collect **no personal data**, set **no cookies** and make **no third-party 
 | Help & SOS | `/help` | "Magh Mela helpline / emergency number" |
 | Places list + "Places near me" | `/places` | "places to visit Magh Mela / Prayagraj" |
 | One page per place (8) | `/places/triveni-sangam`, `bade-hanuman-mandir`, `akshayvat-patalpuri`, `saraswati-ghat`, `mankameshwar-mandir`, `shankar-viman-mandapam`, `alopi-devi-mandir`, `nagvasuki-mandir` | "Bade Hanuman Mandir Prayagraj", etc. |
-| Guides index | `/guides` | Links to all of the above; "Stay" and "Facilities" show as *Coming soon* (not links) |
+| Guides index | `/guides` | Links to all of the above plus Camps & Stays, On-Ground Essentials, Mela calendar and Living Rituals (2026-12-07, see [discover-and-chronicles.md](discover-and-chronicles.md)) |
 | Snan calendar file | `/snan-dates/calendar.ics` | Returns 404 until dates are confirmed |
 | `sitemap.xml`, `robots.txt` | | All built pages + legal pages with lastmod; `/api/` is disallowed; whole site blocked off production. See [seo-and-search-console.md](seo-and-search-console.md) |
 
@@ -161,7 +161,7 @@ Each guide page (Handbook, Sacred Sites, Snan Parva calendar and its 6 days, Kal
 - **G-19** 🟠: guide pages are English only.
 - **G-04**: the Hindi version of the site is still to come.
 - **G-20** 🟠: place coordinates are approximate, and the place texts haven't been checked by a person.
-- **G-08**: `/search`, `/discover`, `/places` and others still don't exist. The header links to them, so the browser's prefetch logs 404s.
+- **G-08** ✅ fixed 2026-12-07: every linked section now exists ([discover-and-chronicles.md](discover-and-chronicles.md), [site-search.md](site-search.md)).
 
 ## Key files
 

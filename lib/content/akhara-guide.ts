@@ -24,7 +24,7 @@ export function akharaGuide(a: Akhara): Guide {
   return {
     path: akharaPath(a.slug),
     trail: [
-      { label: sections.handbook.label, href: sections.handbook.href },
+      { label: sections.discover.label, href: sections.discover.href },
       { label: AKHARAS_LABEL, href: AKHARAS_PATH },
     ],
     eyebrow: tradition.label,

@@ -61,7 +61,7 @@ export function WorldsSection({
 function WorldCard({ world }: { world: World }) {
   return (
     <Link
-      href={`/discover/${world.slug}`}
+      href={world.href}
       className="group relative flex aspect-[4/3] w-full flex-col justify-end overflow-hidden rounded-xl bg-forest-deep p-5 text-white shadow-[0_8px_24px_-12px_rgb(43_26_18/0.35)] transition-[translate] duration-300 ease-mela hover:-translate-y-1"
     >
       {/* The photo drifts inside its frame while the card crosses the screen (app/motion.css). */}

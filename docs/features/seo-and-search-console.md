@@ -1,6 +1,6 @@
 # SEO and Google Search Console readiness
 
-_Last updated: 2026-12-06 · History: [changes/CHANGELOG.md](../../changes/CHANGELOG.md) (entry "2026-12-06 — SEO and Search Console readiness") · Related: [visitor-guides.md](visitor-guides.md), [legal-and-consent.md](legal-and-consent.md), [brand-identity.md](brand-identity.md)_
+_Last updated: 2026-12-07 · History: [changes/CHANGELOG.md](../../changes/CHANGELOG.md) (entry "2026-12-06 — SEO and Search Console readiness") · Related: [visitor-guides.md](visitor-guides.md), [legal-and-consent.md](legal-and-consent.md), [brand-identity.md](brand-identity.md)_
 
 ## What it does and why
 
@@ -84,7 +84,7 @@ Tokens must match `[A-Za-z0-9_-]{8,128}`; anything else is ignored. Social URLs 
 1. In production set `SITE_URL=https://<domain>`. On staging set `SITE_NOINDEX=true`.
 2. **Add a Domain property** in Search Console (covers http/https/www/apex) and verify by the **DNS TXT record** at the domain registrar. This is the best option: no code and it survives redesigns.
    - _Alternative:_ a URL-prefix property verified by meta tag. Put the token in `GOOGLE_SITE_VERIFICATION` and rebuild.
-3. **Sitemaps** → submit `sitemap.xml`. Status should be "Success", with about 32 URLs discovered.
+3. **Sitemaps** → submit `sitemap.xml`. Status should be "Success", with about 134 URLs discovered (English pages, the Hindi People pages and the legal pages; 2026-12-07).
 4. **URL Inspection** → test the home page, `/snan-dates` and one place page → "Request indexing".
 5. In **Bing Webmaster Tools**, choose "Import from Google Search Console" (or use `BING_SITE_VERIFICATION`). Then submit the sitemap. Bing also feeds DuckDuckGo and Yahoo.
 6. Pick www or apex. Set the same host in `SITE_URL` and either set `SITE_CANONICAL_REDIRECT=true` or add the redirect in the hosting dashboard.
@@ -113,7 +113,7 @@ None. No cookies, no logs, no third-party requests. Search Console reports are a
 
 ## How to test by hand
 
-1. Run `pnpm check:seo`: 8/8 should pass.
+1. Run `pnpm check:seo`: 11/11 should pass.
 2. Run `SITE_URL=https://example.org GOOGLE_SITE_VERIFICATION=testToken_123456 pnpm build && pnpm start`. Then:
    - `curl localhost:3000/robots.txt` shows `Allow: /` and the Sitemap line.
    - `curl localhost:3000/sitemap.xml` lists https URLs with `lastmod`; the legal pages have `xhtml:link` hreflang.
@@ -130,7 +130,7 @@ None. No cookies, no logs, no third-party requests. Search Console reports are a
 
 - **Languages:** see [languages.md](languages.md): `pageMetadata({ lang, translated })`; only reviewed languages are indexed; untranslated versions are `noindex` with the English canonical. (G-21 fixed.)
 - **G-19 🟠:** guide pages are English-only, so there are no Hindi search pages yet. Hindi queries are a big share of Mela searches.
-- **G-08 🟠:** the hero search form posts to `/search`, which doesn't exist yet.
+- **G-08 ✅ (2026-12-07):** `/search` exists and is `noindex, follow` and outside the sitemap ([site-search.md](site-search.md)); every header and home link now opens a real page, checked by `pnpm check:content`.
 - **G-16 🟡:** unknown legal slugs return 200 + `noindex`. Search Console may list them as "soft 404"; that's harmless.
 - **G-17 🟠:** no official dates yet, so no Event rich results. This is the single biggest ranking lever before mid-January.
 - **G-01 🔴:** placeholder images. Real photos with good alt text would help image search and Discover.

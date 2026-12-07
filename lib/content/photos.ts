@@ -32,6 +32,18 @@ import triveniSangam from "@/assets/photos/places/triveni-sangam.webp";
 import badeHanuman from "@/assets/photos/places/bade-hanuman-mandir.webp";
 // Same file as the home page's "A day at the Mela" katha scene.
 import peopleIndex from "@/assets/photos/home/day-katha.webp";
+// The pages below reuse home-page photos: one file, one download, shared cache.
+import discoverHub from "@/assets/photos/home/hero-tents-dusk.webp";
+import melaCity from "@/assets/photos/home/world-mela-city.webp";
+import calendar from "@/assets/photos/home/banner-tent-city-dawn.webp";
+import experiences from "@/assets/photos/home/day-aarti.webp";
+import spiritual from "@/assets/photos/home/interest-spiritual-journeys.webp";
+import rituals from "@/assets/photos/home/interest-rituals-practices.webp";
+import culture from "@/assets/photos/home/interest-culture-arts.webp";
+import geography from "@/assets/photos/home/interest-sacred-geography.webp";
+import storyPeople from "@/assets/photos/home/story-people-of-the-mela.webp";
+import storyHistory from "@/assets/photos/home/world-triveni-sangam.webp";
+import storyDay from "@/assets/photos/home/day-dawn.webp";
 
 export type Photo = {
   src: StaticImageData;
@@ -108,6 +120,61 @@ export const guidePhotos: Record<string, Photo> = {
   "/guides/facilities": {
     src: facilities,
     alt: "Pilgrims fill bottles and brass lotas at a row of steel drinking-water taps near a medical tent.",
+    caption: ILLUSTRATIVE,
+  },
+  "/discover": {
+    src: discoverHub,
+    alt: "Saffron flags flying over the tent city of the Magh Mela at dusk.",
+    caption: ILLUSTRATIVE,
+  },
+  "/discover/mela-city": {
+    src: melaCity,
+    alt: "The Mela City at night seen from above, rows of lit tents and roads on the riverbed.",
+    caption: ILLUSTRATIVE,
+  },
+  "/calendar": {
+    src: calendar,
+    alt: "Pilgrims in shawls walk along a sand lane between tents at sunrise, cooking fires smoking, boats on the river beyond.",
+    caption: ILLUSTRATIVE,
+  },
+  "/experiences": {
+    src: experiences,
+    alt: "Priests in red shawls raise tiered brass lamps at the evening aarti on a ghat, devotees with folded hands behind them.",
+    caption: ILLUSTRATIVE,
+  },
+  "/interests/spiritual-journeys": {
+    src: spiritual,
+    alt: "Barefoot pilgrims in shawls walk in a line across the sand toward the river at dawn.",
+    caption: ILLUSTRATIVE,
+  },
+  "/interests/rituals-practices": {
+    src: rituals,
+    alt: "Two hands release a leaf-cup diya filled with marigold petals onto the river at dawn.",
+    caption: ILLUSTRATIVE,
+  },
+  "/interests/culture-arts": {
+    src: culture,
+    alt: "A bhajan group in a canvas pandal: an elderly man plays the harmonium beside a dholak player, under marigold garlands.",
+    caption: ILLUSTRATIVE,
+  },
+  "/interests/sacred-geography": {
+    src: geography,
+    alt: "Aerial view of the confluence, where a greener river meets a paler one in a curving line, with small boats.",
+    caption: ILLUSTRATIVE,
+  },
+  "/stories/people-of-the-mela": {
+    src: storyPeople,
+    alt: "Portrait of an elderly sadhu with a long white beard and tilak.",
+    caption: ILLUSTRATIVE,
+  },
+  "/stories/history-of-magh-mela": {
+    src: storyHistory,
+    alt: "Aerial view of the Sangam with crowds along the river banks at dusk.",
+    caption: ILLUSTRATIVE,
+  },
+  "/stories/a-day-at-the-mela": {
+    src: storyDay,
+    alt: "A pilgrim standing waist-deep in the river pours water from a brass lota toward the rising sun.",
     caption: ILLUSTRATIVE,
   },
 };

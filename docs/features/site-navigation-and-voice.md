@@ -18,8 +18,8 @@ and it changes everywhere.
 | What it is | Name on the site | Short name (bottom bar) | Address |
 |---|---|---|---|
 | Places to visit | Sacred Sites | Sites | `/places` |
-| Stories | Chronicles | Chronicles | `/stories` (not built yet, G-08) |
-| Experiences | Living Rituals | Rituals | `/experiences` (not built yet, G-08) |
+| Stories | Chronicles | Chronicles | `/stories` |
+| Experiences | Living Rituals | Rituals | `/experiences` |
 | Kalpvas | The Kalpvas Vow | Kalpvas | `/discover/kalpvas` |
 | Bathing days | Snan Parva Calendar | Snan Parva | `/snan-dates` |
 | Map | Mela Atlas | Atlas | `/map` |
@@ -89,7 +89,7 @@ from other sites.
 
 - Desktop header at 1024–1279 px was sized by calculation; it was **not** checked in a real browser
   in this change (the browser extension was not connected). Check step 2 above.
-- G-04 (English chrome on Hindi pages), G-08 (People, Chronicles, Living Rituals pages not built yet).
+- G-04 (English chrome on Hindi pages), G-08 is fixed (2026-12-07): every section in the menus has a page.
 
 ## Key files
 

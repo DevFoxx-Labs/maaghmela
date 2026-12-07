@@ -8,7 +8,16 @@ import assert from "node:assert/strict";
 import { melaEdition, SNAN_SLUGS } from "../lib/content/edition.ts";
 import { getSnanDays, snanFactCheck, sortSnanDays } from "../lib/content/snan.ts";
 import { snanDayGuide } from "../lib/content/snan-day-guide.ts";
-import { akharaGuides, guideIndex, guides, peopleGuides, publicPaths } from "../lib/content/guides.ts";
+import { akharaGuides, guideIndex, guides, interestGuides, peopleGuides, publicPaths, storyGuides } from "../lib/content/guides.ts";
+import { stayGuide } from "../lib/content/stay.ts";
+import { facilitiesGuide } from "../lib/content/facilities.ts";
+import { experiencesGuide } from "../lib/content/experiences.ts";
+import { melaCityGuide } from "../lib/content/mela-city.ts";
+import { calendarGuide } from "../lib/content/mela-calendar.ts";
+import { discoverBrief, discoverFaqs, discoverIntro } from "../lib/content/discover.ts";
+import { sections } from "../lib/content/sections.ts";
+import { buildSearchIndex } from "../lib/search.ts";
+import { MAX_QUERY, normalise, queryTokens, searchEntries } from "../lib/search-match.ts";
 import { PEOPLE_PATH, PEOPLE_TITLES_PATH, people, peoplePath } from "../lib/content/people.ts";
 import { peopleHi } from "../lib/content/people-i18n.ts";
 import { personGuide } from "../lib/content/person-guide.ts";
@@ -31,7 +40,8 @@ import { placeGuide } from "../lib/content/place-guide.ts";
 import { distanceKm, roughDistance, sortByDistance } from "../lib/geo.ts";
 import { formatIndianPhone, normaliseHours, normalisePhone, supportContact, whatsappUrl } from "../lib/support.ts";
 import { activeTabHref } from "../lib/nav.ts";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -39,11 +49,20 @@ const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const SLOTS: Record<string, string[]> = {
   "/snan-dates": ["snan-table"],
   "/help": ["helplines", "share-location"],
+  "/calendar": ["snan-table"],
 };
 const SNAN_DAY_SLOTS = ["snan-date"];
 const PLACE_SLOTS = ["directions"];
 
-const allGuides: Guide[] = [...guides, ...akharaGuides, ...peopleGuides, ...getSnanDays().map(snanDayGuide), ...places.map(placeGuide)];
+const allGuides: Guide[] = [
+  ...guides,
+  ...akharaGuides,
+  ...peopleGuides,
+  ...interestGuides,
+  ...storyGuides,
+  ...getSnanDays().map(snanDayGuide),
+  ...places.map(placeGuide),
+];
 const legalPaths = ["/legal", "/hi/legal", ...notices.flatMap((n) => [`/legal/${n.slug}`, `/hi/legal/${n.slug}`])];
 const knownPaths = new Set([...publicPaths(), ...legalPaths]);
 
@@ -333,7 +352,8 @@ test("photos: every live Handbook card, guide and snan day has a lead photo with
   for (const g of guideIndex.filter((g) => g.available)) assert.ok(keys.has(g.href), `no photo for Handbook card ${g.href}`);
   for (const g of guides) assert.ok(keys.has(g.path), `no photo for guide ${g.path}`);
   for (const d of getSnanDays()) assert.ok(keys.has(d.slug), `no photo for snan day ${d.slug}`);
-  for (const k of keys) assert.ok(knownPaths.has(k) || getSnanDays().some((d) => d.slug === k) || places.some((p) => p.slug === k) || ["/guides/stay", "/guides/facilities"].includes(k), `photo key ${k} matches no page`);
+  for (const k of keys) assert.ok(knownPaths.has(k) || getSnanDays().some((d) => d.slug === k) || places.some((p) => p.slug === k), `photo key ${k} matches no page`);
+  for (const g of [...interestGuides, ...storyGuides]) assert.ok(keys.has(g.path), `no photo for ${g.path}`);
   const entries = src.split(/^ {2}"[^"]+": \{$/m).slice(1);
   assert.equal(entries.length, keys.size);
   for (const e of entries) {
@@ -478,4 +498,96 @@ test("people: only the supported inline syntax (no *italic*, which would show li
       assert.ok(!t.replaceAll("**", "").includes("*"), `${g.path}: lone * in "${t.slice(0, 60)}…" (only **bold** is supported)`);
     }
   }
+});
+
+// ── Pages built 2026-12-07 (G-08): no more links to missing pages ───────────
+
+/** Pages that exist but are deliberately not in the sitemap (noindex). */
+const UNLISTED_PAGES = ["/search"];
+/** Linked only behind a feature flag that is off (features.accounts); no page until accounts exist. */
+const FLAGGED_LINKS = ["/sign-in"];
+
+function sourceFiles(dir: string): string[] {
+  return readdirSync(dir).flatMap((name) => {
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) return sourceFiles(p);
+    return /\.(tsx?|ts)$/.test(name) ? [p] : [];
+  });
+}
+
+test("every internal link in components, routes and home content points to a built page", () => {
+  const files = [...sourceFiles("components"), ...sourceFiles("app"), "lib/content/home.ts", "lib/content/sections.ts"];
+  const LINK = /href(?:=|:\s*)["'`](\/[a-z0-9/_-]*)(?:#[\w-]*)?["'`]/g;
+  const ok = new Set([...knownPaths, ...UNLISTED_PAGES, ...FLAGGED_LINKS]);
+  let checked = 0;
+  for (const f of files) {
+    const src = readFileSync(f, "utf8");
+    for (const m of src.matchAll(LINK)) {
+      const path = m[1] === "/" ? "/" : m[1].replace(/\/$/, "");
+      if (path.startsWith("/api/") || path.startsWith("/_next/") || /\.[a-z0-9]+$/.test(path)) continue;
+      checked++;
+      assert.ok(ok.has(path), `${f}: link to ${path}, which has no page`);
+    }
+  }
+  assert.ok(checked > 30, `only ${checked} links found: is the pattern still right?`);
+  for (const [key, s] of Object.entries(sections)) assert.ok(knownPaths.has(s.href), `section "${key}" (${s.href}) has no page`);
+  for (const b of discoverBrief) assert.ok(knownPaths.has(b.href), `discover brief: ${b.href}`);
+});
+
+test("every Handbook card is live now (no 'coming soon' left)", () => {
+  assert.deepEqual(guideIndex.filter((c) => !c.available).map((c) => c.href), []);
+});
+
+const NEW_GUIDES = [stayGuide, facilitiesGuide, experiencesGuide, melaCityGuide, ...interestGuides, ...storyGuides];
+
+test("new pages: no calendar dates, phone numbers or fares typed in (dates come from edition.ts)", () => {
+  const texts = [...NEW_GUIDES.flatMap((g) => guideTexts(g).map((t) => [g.path, t] as const)), ...[discoverIntro.lead, ...discoverFaqs.flatMap((f) => [f.q, f.a])].map((t) => ["/discover", t] as const)];
+  for (const [path, t] of texts) {
+    assert.ok(!PEOPLE_DATE.test(t), `${path}: a calendar date is typed in ("${t.slice(0, 60)}…")`);
+    assert.ok(!/\d{4}-\d{2}-\d{2}/.test(t), `${path}: ISO date in text`);
+    assert.ok(!/\b\d{10}\b|\+91/.test(t), `${path}: phone number in text`);
+    assert.ok(!/₹\s?\d/.test(t), `${path}: fare or price in text`);
+    assert.ok(!t.replaceAll("**", "").includes("*"), `${path}: lone * (only **bold** is supported)`);
+  }
+  assert.ok(discoverIntro.metaTitle.length <= 70 && discoverIntro.description.length >= 70 && discoverIntro.description.length <= 200);
+});
+
+test("calendar: dates are built from edition.ts and snan days stay labelled provisional", () => {
+  const all = guideTexts(calendarGuide).join(" ");
+  const long = (iso: string) =>
+    new Intl.DateTimeFormat("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
+  for (const iso of [melaEdition.startDate, melaEdition.endDate]) if (iso) assert.ok(all.includes(long(iso)), `calendar is missing ${long(iso)} from edition.ts`);
+  if (melaEdition.bathingDatesStatus === "provisional") {
+    assert.match(calendarGuide.lead, /provisional/i);
+    assert.equal(calendarGuide.factCheck.checkedOn, null, "provisional dates must not be stamped as checked");
+  }
+  assert.ok(calendarGuide.sections.some((s) => s.id === "events") && calendarGuide.sections.some((s) => s.id === "schedule"), "home links to /calendar#events and #schedule");
+});
+
+test("search: normalising, aliases, caps and every-word matching", () => {
+  assert.equal(normalise("  Kalpvās, Mauni-Amavasya! "), "kalpvas mauni amavasya");
+  assert.equal(normalise("माघ मेला"), "माघ मेला", "Devanagari vowel signs are kept");
+  assert.deepEqual(queryTokens("Kalpavas kalpavas Allahabad"), ["kalpvas", "prayagraj"]);
+  assert.ok(queryTokens("a ".repeat(500)).length <= 8);
+  assert.equal(queryTokens("x".repeat(MAX_QUERY + 50))[0].length, MAX_QUERY);
+  assert.deepEqual(queryTokens("<script>alert(1)</script>"), ["script", "alert", "1"]);
+  const index = [
+    { title: "Kalpvas guide", description: "A month by the Sangam", href: "/a", kind: "Guide" as const, terms: "" },
+    { title: "Snan dates", description: "Kalpvas begins on Paush Purnima", href: "/b", kind: "Guide" as const, terms: "" },
+  ];
+  assert.deepEqual(searchEntries(index, "kalpavas").map((e) => e.href), ["/a", "/b"], "title hits rank first");
+  assert.deepEqual(searchEntries(index, "kalpvas paush").map((e) => e.href), ["/b"], "every word must match");
+  assert.deepEqual(searchEntries(index, "   "), []);
+});
+
+test("search index: built pages only, no duplicates, finds the main topics", () => {
+  const index = buildSearchIndex();
+  const hrefs = index.map((e) => e.href);
+  assert.equal(new Set(hrefs).size, hrefs.length, "duplicate search entry");
+  for (const h of hrefs) assert.ok(knownPaths.has(h), `search index lists ${h}, which has no page`);
+  const top = (q: string) => searchEntries(index, q)[0]?.href;
+  assert.equal(top("kalpvas"), "/discover/kalpvas");
+  assert.equal(top("where to stay"), "/guides/stay");
+  assert.ok(searchEntries(index, "मौनी").some((e) => e.href === "/snan-dates/mauni-amavasya"), "Hindi names find their page");
+  assert.ok(JSON.stringify(index).length < 120_000, "search index too large for the page");
 });

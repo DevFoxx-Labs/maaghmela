@@ -2,6 +2,14 @@
 
 Items only the owner can do. Never ticked off without the owner's confirmation.
 
+## 2026-12-07 — New pages (Discover, Chronicles, Stays, Essentials, calendar, search)
+
+Full details: [docs/features/discover-and-chronicles.md](features/discover-and-chronicles.md).
+
+- [ ] After the site is live: Search Console → Sitemaps → resubmit `sitemap.xml` (now about 134 URLs). URL Inspection → "Request indexing" for `/discover`, `/calendar`, `/guides/stay`, `/experiences` and `/stories/history-of-magh-mela`.
+- [ ] Ask a knowledgeable reviewer to read the 14 new pages (G-31), especially Rituals & Practices and the history Chronicle.
+- [ ] When the Mela administration publishes the 2027 figures (sectors, bridges, hospitals) or an official event programme, send them so the Mela City, Essentials and calendar pages can be updated.
+
 ## 2026-12-06 — People section
 
 Full details: [docs/features/people.md](features/people.md).

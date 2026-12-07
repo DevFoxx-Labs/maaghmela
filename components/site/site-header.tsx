@@ -15,8 +15,8 @@ import { getI18n } from "@/lib/i18n/server";
 export async function SiteHeader() {
   const { locale, t } = await getI18n();
   const home = homeContent(t);
-  const worldItems = home.worlds.map((w) => ({ label: w.title, href: `/discover/${w.slug}`, description: w.description }));
-  const interestItems = home.interests.map((i) => ({ label: i.label, href: `/interests/${i.slug}` }));
+  const worldItems = home.worlds.map((w) => ({ label: w.title, href: w.href, description: w.description }));
+  const interestItems = home.interests.map((i) => ({ label: i.label, href: i.href }));
   const languages = LOCALES.map(({ code, native, english, dir }) => ({ code, native, english, dir }));
 
   return (
