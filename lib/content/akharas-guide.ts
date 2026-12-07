@@ -8,6 +8,7 @@ import { AKHARAS_PATH, akharaGeneralSources, akharaPath, akharaTraditions, akhar
 import { AKHARAS_LABEL } from "./akhara-guide.ts";
 import { sections } from "./sections.ts";
 import type { Block, Guide } from "./types.ts";
+import type { Story } from "./story.ts";
 
 const year = melaEdition.year;
 
@@ -348,5 +349,33 @@ export const akharasGuide: Guide = {
     { label: sections.etiquette.label, href: sections.etiquette.href, description: "Customs to honour, crowd and river safety" },
   ],
 };
+
+/**
+ * The overview in the story layout. Every number comes from the akhara records, so the tiles
+ * can never disagree with the 13 pages. The text itself is the guide above, unchanged.
+ */
+export function akharasStory(): Story {
+  const count = (t: AkharaTradition) => akharas.filter((a) => a.tradition === t).length;
+  return {
+    guide: akharasGuide,
+    altName: { text: "अखाड़े", lang: "hi" },
+    badges: [`${akharas.length} recognised orders`, `${Object.keys(akharaTraditions).length} traditions`],
+    tone: "maroon",
+    facts: [
+      { icon: "count", label: "Shaiva (Sanyasi)", value: `${count("shaiva")} akharas, devoted to Shiva` },
+      { icon: "count", label: "Vaishnava (Bairagi)", value: `${count("vaishnava")} Anis, devoted to Rama and Sita` },
+      { icon: "count", label: "Udasin and Nirmal", value: `${count("udasin")} akharas, linked to Sri Chand and the Sikh Gurus' teaching` },
+      { icon: "council", label: "Joint council", value: "Akhil Bharatiya Akhara Parishad, formed after the 1954 Kumbh" },
+      {
+        icon: "magh",
+        label: "At the yearly Magh Mela",
+        value: "Smaller camps of saints, satsang and bhandara. The formal Amrit Snan, Chhavni Pravesh and Naga initiation are Kumbh traditions.",
+        feature: true,
+      },
+    ],
+    chapters: akharasGuide.sections,
+    courtesies: null,
+  };
+}
 
 export { AKHARAS_LABEL };

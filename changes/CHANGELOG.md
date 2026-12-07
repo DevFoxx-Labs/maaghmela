@@ -1,5 +1,16 @@
 # Change log
 
+## 2026-12-07 — Akharas overview in the story layout
+
+**What:** owner request ("akharas overview पेज भी इसी layout में करो"). `/discover/akharas` now uses the story layout. [Feature doc](../docs/features/story-pages.md).
+- **Page:** photo hero with "13 recognised orders · 3 traditions"; tiles with the 7 / 3 / 3 split, the joint council and a highlighted "At the yearly Magh Mela" tile (all counts computed from the akhara records, so they can't drift); nine numbered chapters; FAQ cards; sources.
+- **Layout gains (all story pages):** tables render as cards (one card per row; two-column tables as definition cards; ✓/✗ for cells starting "Yes"/"No"); only the trailing paragraphs of a long chapter fold, and only if they add up to more than ~500 characters, so lists, steps, tables and warnings always stay visible; cards use the full width while paragraphs keep a reading width; `closing` is optional.
+- **Unchanged:** the text (`akharasGuide`), metadata, Article + FAQ + breadcrumb JSON-LD, the sitemap, anchors `#at-the-magh-mela` and `#visiting`. No new packages, images, cookies or third parties.
+
+**Threat model / compliance:** static page; no input or personal data; notices and cookie registry unchanged. Text still goes through `InlineText`.
+
+**Verified:** `tsc --noEmit`, `pnpm lint` clean; `check:content` 24/24, `check:seo` 10/10, `check:i18n` 12/12, `check:theme` 14/14, `check:legal` 11/11, `check:map` 8/8; `pnpm build` OK. Chrome device emulation: no sideways scroll on `/discover/akharas` at 320 px dark, 390 px light, 1440 px light and dark (also re-checked `/discover/akharas/juna-akhara` and `/people/kalpvasis` at 320 px after the fold change). Served HTML has 6 ✓ and 3 ✗ marks on the comparison cards. **Not verified:** real phones, screen readers, Lighthouse before/after.
+
 ## 2026-12-07 — Story layout pilot: People and Akhara pages
 
 **What:** owner request: the People and Akhara pages "read like Wikipedia or a blog", so make them engaging without losing information. New **story layout** for every People profile (34, EN + HI), the People hub and the 13 Akhara pages. [Feature doc](../docs/features/story-pages.md).

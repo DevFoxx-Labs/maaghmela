@@ -1,4 +1,5 @@
 import {
+  Agreement01Icon,
   Alert02Icon,
   ArrowDown01Icon,
   Bookmark01Icon,
@@ -9,11 +10,14 @@ import {
   Home01Icon,
   HandPrayerIcon,
   Idea01Icon,
+  Layers01Icon,
   Location01Icon,
   Route01Icon,
   ScrollIcon,
   SparklesIcon,
   Tag01Icon,
+  Tick02Icon,
+  Cancel01Icon,
   Time04Icon,
   UserMultipleIcon,
   ViewIcon,
@@ -48,10 +52,15 @@ const FACT_ICONS: Record<StoryFactIcon, IconSvgElement> = {
   seat: Home01Icon,
   founded: CampfireIcon,
   snan: UserMultipleIcon,
+  count: Layers01Icon,
+  council: Agreement01Icon,
+  magh: Calendar03Icon,
 };
 
-/** A chapter longer than this (characters) shows its first two blocks and folds the rest. */
+/** A chapter longer than this (characters) folds its trailing paragraphs behind "Read the rest". */
 const FOLD_AFTER_CHARS = 900;
+/** Don't fold a tail shorter than this: a button to reveal two lines is worse than the lines. */
+const MIN_FOLDED_CHARS = 500;
 
 type StoryArticleProps = {
   story: Story;
@@ -195,8 +204,8 @@ export function StoryArticle({ story, photo, structuredData = [], contentLocale 
               {s.sources}
             </h2>
             <div className="mt-4 max-w-3xl space-y-4 leading-relaxed text-ink-muted">
-              {story.closing.heading !== s.sources && <h3 className="font-semibold text-ink">{story.closing.heading}</h3>}
-              {story.closing.blocks.map((b, i) => (
+              {story.closing && story.closing.heading !== s.sources && <h3 className="font-semibold text-ink">{story.closing.heading}</h3>}
+              {story.closing?.blocks.map((b, i) => (
                 <BlockView key={i} block={b} labels={labels} />
               ))}
               <FactCheckNote factCheck={guide.factCheck} labels={labels} />
@@ -271,10 +280,16 @@ function Chapter({
   labels: ArticleLabels;
   s: StoryLabels;
 }) {
-  const total = section.blocks.reduce((sum, b) => sum + blockChars(b), 0);
-  const fold = section.blocks.length > 2 && total > FOLD_AFTER_CHARS;
-  const shown = fold ? section.blocks.slice(0, 2) : section.blocks;
-  const rest = fold ? section.blocks.slice(2) : [];
+  // Fold only the trailing run of plain paragraphs (after at least two blocks), so steps, cards,
+  // tables and warnings always stay visible and only "more of the story" hides.
+  const blocks = section.blocks;
+  const lastStructured = blocks.reduce((last, b, i) => (b.type === "p" ? last : i), -1);
+  const start = Math.max(2, lastStructured + 1);
+  const total = blocks.reduce((sum, b) => sum + blockChars(b), 0);
+  const hidden = blocks.slice(start).reduce((sum, b) => sum + blockChars(b), 0);
+  const fold = start < blocks.length && total > FOLD_AFTER_CHARS && hidden > MIN_FOLDED_CHARS;
+  const shown = fold ? blocks.slice(0, start) : blocks;
+  const rest = fold ? blocks.slice(start) : [];
   return (
     <section
       id={section.id}
@@ -284,7 +299,7 @@ function Chapter({
       <ChapterTitle id={`${section.id}-h`} n={n}>
         {section.heading}
       </ChapterTitle>
-      <div className="mm-rise max-w-[72ch] space-y-5 leading-relaxed text-ink-muted">
+      <div className="mm-rise space-y-5 leading-relaxed text-ink-muted [&>p]:max-w-[72ch] [&>details>div>p]:max-w-[72ch]">
         {shown.map((b, i) => (
           <StoryBlock key={i} block={b} first={i === 0} labels={labels} s={s} />
         ))}
@@ -319,7 +334,7 @@ function StoryBlock({ block, first = false, labels, s }: { block: Block; first?:
     case "ol":
       // Steps as a vertical timeline: numbered dots on a line, each step a card.
       return (
-        <ol className="relative space-y-3 before:absolute before:inset-y-3 before:start-[1.1rem] before:w-px before:bg-line">
+        <ol className="relative max-w-3xl space-y-3 before:absolute before:inset-y-3 before:start-[1.1rem] before:w-px before:bg-line">
           {block.items.map((item, i) => (
             <li key={i} className="relative flex gap-4">
               <span
@@ -337,7 +352,7 @@ function StoryBlock({ block, first = false, labels, s }: { block: Block; first?:
       );
     case "ul":
       return (
-        <ul className="grid gap-3 sm:grid-cols-2">
+        <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {block.items.map((item, i) => (
             <li key={i} className="flex gap-3 rounded-xl border border-line bg-paper-raised px-4 py-3">
               <span aria-hidden="true" className="mt-2 size-2 shrink-0 rounded-full bg-saffron-icon" />
@@ -353,7 +368,7 @@ function StoryBlock({ block, first = false, labels, s }: { block: Block; first?:
       return (
         <aside
           role="note"
-          className={`relative overflow-hidden rounded-xl border p-5 ${
+          className={`relative max-w-3xl overflow-hidden rounded-xl border p-5 ${
             warning ? "border-saffron-icon/50 bg-saffron/10" : "border-forest/25 bg-forest/5 dark:border-line dark:bg-sand"
           }`}
         >
@@ -367,7 +382,70 @@ function StoryBlock({ block, first = false, labels, s }: { block: Block; first?:
         </aside>
       );
     }
+    case "table":
+      return <TableCards block={block} />;
     default:
       return <BlockView block={block} labels={labels} />;
   }
+}
+
+/**
+ * A table as a set of cards, one per row: the first cell is the card's title, the other cells
+ * are labelled with their column heading. Two-column tables (term → meaning) become compact
+ * definition cards. Reads well on a phone, where a wide table would scroll sideways.
+ */
+function TableCards({ block }: { block: Extract<Block, { type: "table" }> }) {
+  const [, ...labels] = block.head;
+  const compact = block.head.length === 2;
+  return (
+    <div>
+      <h3 className="eyebrow mb-3 text-saffron-text">{block.caption}</h3>
+      <ul className={`grid gap-3 sm:grid-cols-2 ${compact ? "" : "xl:grid-cols-3"}`}>
+        {block.rows.map((row, r) => {
+          const [title, ...cells] = row;
+          return (
+            <li key={r} className="flex flex-col rounded-xl border border-line bg-paper-raised p-4">
+              <p className="font-serif text-lg leading-snug font-bold text-ink">
+                <InlineText text={title} />
+              </p>
+              {compact ? (
+                <p className="mt-1 text-sm leading-relaxed">
+                  <InlineText text={cells[0] ?? ""} />
+                </p>
+              ) : (
+                <dl className="mt-3 space-y-2 text-sm">
+                  {cells.map((cell, c) => (
+                    <div key={c} className="rounded-lg bg-sand/70 px-3 py-2">
+                      <dt className="eyebrow text-ink-subtle">{labels[c]}</dt>
+                      <dd className="mt-0.5 flex gap-2 text-ink">
+                        <YesNoMark text={cell} />
+                        <span>
+                          <InlineText text={cell} />
+                        </span>
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+/** A ✓ or ✗ before a cell that answers "Yes…" or "No…" (comparison tables). The word stays in the text. */
+function YesNoMark({ text }: { text: string }) {
+  const yes = /^yes\b/i.test(text);
+  const no = /^no\b/i.test(text);
+  if (!yes && !no) return null;
+  return (
+    <span
+      aria-hidden="true"
+      className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full ${yes ? "bg-forest text-white" : "bg-saffron-icon/15 text-saffron-text"}`}
+    >
+      <Icon icon={yes ? Tick02Icon : Cancel01Icon} size={13} strokeWidth={2.5} />
+    </span>
+  );
 }

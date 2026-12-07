@@ -21,7 +21,10 @@ export type StoryFactIcon =
   | "deity"
   | "seat"
   | "founded"
-  | "snan";
+  | "snan"
+  | "count"
+  | "council"
+  | "magh";
 
 export type StoryFact = {
   icon: StoryFactIcon;
@@ -48,6 +51,6 @@ export type Story = {
   chapters: Section[];
   /** "Meeting them respectfully" and the like, shown as numbered cards. */
   courtesies: { id: string; heading: string; items: string[] } | null;
-  /** Corrections / privacy text shown with the sources at the end. */
-  closing: Section;
+  /** Corrections / privacy text shown with the sources at the end (optional). */
+  closing?: Section;
 };

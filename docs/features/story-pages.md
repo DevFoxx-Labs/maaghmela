@@ -1,6 +1,6 @@
 # Story pages (visual layout for People and Akhara profiles)
 
-_Last updated: 2026-12-07 · History: [changes/CHANGELOG.md](../../changes/CHANGELOG.md) (entry "2026-12-07 — Story layout pilot: People and Akhara pages")_
+_Last updated: 2026-12-07 · History: [changes/CHANGELOG.md](../../changes/CHANGELOG.md) (entries "2026-12-07 — Story layout pilot: People and Akhara pages" and "2026-12-07 — Akharas overview in the story layout")_
 
 ## What it does and why
 
@@ -9,9 +9,9 @@ article or a blog post (title, long paragraphs, a table, more paragraphs). The *
 shows the same facts and the same text in a visual way, so a visitor can take in the page in a few
 seconds and then read only what interests them.
 
-It is a **pilot**: it covers every People profile (34), the People hub and the 13 Akhara pages.
-Other guides (Kalpvas, the Akharas overview, snan days, places, the glossary) still use the
-article layout (G-30).
+It covers every People profile (34), the People hub, the **Akharas overview** and the 13 Akhara
+pages. Other guides (Kalpvas, snan days, places, the People glossary) still use the article
+layout (G-30).
 
 ## Who uses it
 
@@ -36,9 +36,14 @@ article layout (G-30).
 5. **Numbered chapters (01, 02, …):** every second chapter sits on a sand band so the page has a
    rhythm. Inside a chapter: the first paragraph is larger; numbered steps become a **timeline**
    (dots on a line, each step a card); bullet lists become **cards**; callouts become
-   **"Good to know" / "Take care"** highlights. In a long chapter (over ~900 characters and more than
-   two blocks) the rest folds behind **"Read the rest"** (`<details>`; the text is still in the
-   HTML, so search engines and find-in-page see it).
+   **"Good to know" / "Take care"** highlights; **tables become cards**, one per row (first cell as
+   the title, other cells labelled with their column heading; two-column tables as short definition
+   cards; a cell starting "Yes" or "No" gets a ✓ or ✗ mark). Paragraphs keep a reading width;
+   cards use the full width. In a long chapter (over ~900 characters) the **trailing paragraphs**
+   after the last list, table or callout (and after at least two blocks) fold behind **"Read the
+   rest"** when they add up to more than ~500 characters. Lists, steps, tables and warnings never
+   fold. Folded text is in `<details>`, so it is still in the HTML for search engines and
+   find-in-page.
 6. **Meeting them respectfully:** numbered courtesy cards (communities and roles only).
 7. **Questions people ask:** question cards that open in place (two columns on desktop).
 8. **Keep exploring:** next pages as cards; a swipe row on phones.
@@ -57,6 +62,17 @@ Hindi letter, name, other-script name, one line); on phones each group is a **sw
 **timeline** with a centre line, cards alternating left and right on desktop (figures with a page
 are solid cards, other events dashed) → **Who's who** as cards with a "look for" box → **Who to
 go to** as situation cards (the emergency one highlighted) → glossary banner → sources.
+
+## The Akharas overview (`/discover/akharas`)
+
+Photo hero ("13 recognised orders", "3 traditions", both computed from the akhara records) → lead
+→ tiles: how many Shaiva / Vaishnava / Udasin-Nirmal akharas (counted from the records), the joint
+council, and a highlighted "At the yearly Magh Mela" tile → nine numbered chapters. "How many
+akharas are there?" shows the **13 akharas as cards in three groups** (name links to its page,
+presiding deity, main seat); "ranks and offices" is a set of title cards; "Kumbh vs Magh Mela" is a
+set of comparison cards with ✓/✗; the Naga initiation and 2025 snan order are step timelines;
+"Visiting an akhara camp" keeps its courtesy cards and the "Beware of fakes" warning. Anchors
+`#at-the-magh-mela` and `#visiting` still work. English only (G-25).
 
 ## Flow
 
@@ -106,6 +122,7 @@ Web only.
 - [ ] `/people/xuanzang`: no photo → maroon panel with the Hindi watermark; chips show the year and "Documented history".
 - [ ] `/people/bharadwaj`: the "scripture and tradition" note shows under the tiles.
 - [ ] `/discover/akharas/juna-akhara`: deity chip, six tiles, "Read the rest" opens and closes.
+- [ ] `/discover/akharas`: tiles show 7 / 3 / 3; all 13 akhara cards link to their pages; ranks and Kumbh-vs-Magh are cards with ✓/✗; `/discover/akharas#visiting` jumps to chapter 09.
 - [ ] `/people`: five group tiles jump to their groups; on a phone each group swipes sideways; timeline alternates on desktop.
 - [ ] `/hi/people/kalpvasis` and `/hi/people`: every label in Hindi; English name under the title.
 - [ ] 320 px and 390 px, light and dark: nothing scrolls sideways.
@@ -113,14 +130,14 @@ Web only.
 
 ## Known limits / open gaps
 
-- **G-30**: other guide pages still use the article layout; the Akharas overview is the next candidate.
+- **G-30**: other guide pages still use the article layout (Kalpvas, snan days, places, the People glossary, getting there, etiquette, help).
 - **G-01**: only 2 of 34 profiles and no akhara page have a photo; the rest use the colour panel.
 - **G-29 / G-27**: texts not yet fact-checked (the chip says so).
 
 ## Key files
 
 - Layout: `components/story/story-article.tsx` (profile page, fact tiles, chapters, blocks), `components/story/story-parts.tsx` (hero, chip nav, chapter title, swipe cards, tones)
-- Model and builders: `lib/content/story.ts` (`Story` type), `personStory` in `lib/content/person-guide.ts`, `akharaStory` in `lib/content/akhara-guide.ts`
+- Model and builders: `lib/content/story.ts` (`Story` type), `personStory` in `lib/content/person-guide.ts`, `akharaStory` in `lib/content/akhara-guide.ts`, `akharasStory` in `lib/content/akharas-guide.ts`
 - Labels: `lib/i18n/story-labels.ts` (EN + HI)
 - CSS: `story-motif` and `scroll-row` utilities in `app/globals.css`; motion in `app/motion.css`
-- Pages: `app/[lang]/people/page.tsx`, `app/[lang]/people/[slug]/page.tsx`, `app/[lang]/discover/akharas/[slug]/page.tsx`
+- Pages: `app/[lang]/people/page.tsx`, `app/[lang]/people/[slug]/page.tsx`, `app/[lang]/discover/akharas/page.tsx`, `app/[lang]/discover/akharas/[slug]/page.tsx`

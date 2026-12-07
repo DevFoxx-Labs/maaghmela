@@ -1,6 +1,6 @@
 # The Akharas (overview + one page per akhara)
 
-_Last updated: 2026-12-07 · Layout of the 13 akhara pages: [Story pages](story-pages.md) · History: [changes/CHANGELOG.md](../../changes/CHANGELOG.md) (entry "2026-12-06 — The Akharas: overview + 13 akhara pages")_
+_Last updated: 2026-12-07 · Layout of the overview and the 13 akhara pages: [Story pages](story-pages.md) · History: [changes/CHANGELOG.md](../../changes/CHANGELOG.md) (entry "2026-12-06 — The Akharas: overview + 13 akhara pages")_
 
 ## What it does and why
 
@@ -23,7 +23,7 @@ Why: pilgrims and visitors constantly ask "which akhara is this?", "what is a Na
 | Vaishnava (3) | `/discover/akharas/nirmohi-ani-akhara`, `digambar-ani-akhara`, `nirvani-ani-akhara` | "Nirmohi Akhara", etc. |
 | Udasin & Nirmal (3) | `/discover/akharas/bada-udasin-akhara`, `naya-udasin-akhara`, `nirmal-akhara` | "Bada Udasin Akhara", etc. |
 
-**Overview sections:** What is an akhara? → A short history → How many akharas? (three tables linking every akhara page) → The three traditions → Ranks and offices → Naga sadhus and initiation → Chhavni Pravesh and the Amrit Snan (2025 order) → **Akharas at the Magh Mela** (Kumbh vs Magh Mela table; Dandi Bada, Acharya Bada, Khak Chowk) → Visiting an akhara camp (etiquette, fake-sadhu/scam warning) → FAQ.
+**Overview sections** (story layout since 2026-12-07: photo hero, count tiles, numbered chapters, tables shown as cards): What is an akhara? → A short history → How many akharas? (three tables linking every akhara page) → The three traditions → Ranks and offices → Naga sadhus and initiation → Chhavni Pravesh and the Amrit Snan (2025 order) → **Akharas at the Magh Mela** (Kumbh vs Magh Mela comparison; Dandi Bada, Acharya Bada, Khak Chowk) → Visiting an akhara camp (etiquette, fake-sadhu/scam warning) → FAQ.
 
 **Each akhara page** (story layout since 2026-12-07; the overview is still an article): hero (name, Hindi name, deity chip, colour by tradition) → lead → "At a glance" tiles (formal name, also known as, presiding deity, main seat, traditional founding, and a highlighted Kumbh snan group) → History → Belief and practice → (Organisation, where known) → "<Akhara> at Prayagraj" (Kumbh and Magh Mela), as numbered chapters with long text folded behind "Read the rest" → FAQ cards → related: overview + three akharas of the same tradition → Sources, with "Visiting an akhara camp" (links to the overview etiquette).
 
@@ -65,11 +65,11 @@ Web only. English text (like every guide, G-25); other languages show the Englis
 
 ## How to test by hand
 
-- [ ] `/discover/akharas` opens; the table of contents lists 9 sections + FAQ; the three tables link to all 13 pages.
+- [ ] `/discover/akharas` opens; the chapter chips list 9 chapters + FAQ + sources; the tiles say 7 / 3 / 3; the 13 akhara cards link to all 13 pages.
 - [ ] Each of the 13 akhara pages opens, with the hero, the "At a glance" tiles, the breadcrumb (Home › Pilgrim's Handbook › The Akharas › …) and related links.
 - [ ] `/guides` shows "The Akharas" card.
 - [ ] Links to `#at-the-magh-mela` and `#visiting` jump to the right section.
-- [ ] At 320 px: no sideways page scroll; wide tables scroll inside their own box.
+- [ ] At 320 px: no sideways page scroll (tables are cards on this page).
 - [ ] `/discover/akharas/nope` shows the not-found page (`noindex`).
 - [ ] `pnpm check:content` passes (dead links, 13 akharas 7/3/3, SEO lengths).
 
@@ -93,5 +93,6 @@ Web only. English text (like every guide, G-25); other languages show the Englis
 
 ## Change log
 
+- [2026-12-07 — Akharas overview in the story layout](../../changes/CHANGELOG.md)
 - [2026-12-07 — Story layout pilot: People and Akhara pages](../../changes/CHANGELOG.md)
 - [2026-12-06 — The Akharas: overview + 13 akhara pages](../../changes/CHANGELOG.md)
