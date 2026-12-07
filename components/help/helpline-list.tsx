@@ -1,5 +1,6 @@
 import { CallIcon } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
+import { FactStamp } from "@/components/ui/fact-stamp";
 import { melaHelplines, nationalHelplines, telHref } from "@/lib/content/help";
 
 /** Tap-to-call helplines. Mela-specific numbers show "to be added" until the official notice gives them. */
@@ -57,6 +58,7 @@ export function HelplineList() {
               ) : (
                 <span className="text-sm text-ink-subtle">To be added from the official Mela notice</span>
               )}
+              {h.number && <FactStamp fact={h} className="basis-full" />}
             </li>
           ))}
         </ul>

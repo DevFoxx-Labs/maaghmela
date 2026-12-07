@@ -4,11 +4,12 @@ import Link from "@/components/i18n/link";
 import { useRef } from "react";
 import { Cancel01Icon, Menu01Icon } from "@hugeicons/core-free-icons";
 import { Icon } from "@/components/ui/icon";
+import { ThemeToggle } from "./theme-toggle";
 
 type NavItem = { label: string; href: string };
 
 /** Full-height menu for < 1024 px, built on the native modal <dialog> (focus trap + Esc for free). */
-type Strings = { open: string; close: string; title: string; dialog: string; nav: string; discover: string };
+type Strings = { open: string; close: string; title: string; dialog: string; nav: string; discover: string; darkTheme: string };
 
 export function MobileNav({
   strings: t,
@@ -94,6 +95,10 @@ export function MobileNav({
                 </li>
               ))}
             </ul>
+            {/* Below 400 px the header has no room for the theme button (site-header.tsx), so it lives here. */}
+            <div className="mt-4 border-t border-line pt-4 min-[400px]:hidden">
+              <ThemeToggle label={t.darkTheme} variant="row" />
+            </div>
           </nav>
         </div>
       </dialog>

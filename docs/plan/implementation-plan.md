@@ -2,6 +2,8 @@
 
 _Written 2026-12-06 · Turns [solution-plan.md](solution-plan.md) (the "what and why") into work packages: what to build, in which files, with what data, tests and acceptance checks, in what order. Problem IDs (A01, I06, …) refer to [docs/mela-problems.md](../mela-problems.md)._
 
+> **2026-12-07:** re-baselined in [problem-solution-map.md](problem-solution-map.md) §6. F1–F5 and WP-01…WP-05 hadn't started on 7 Dec, and Wave A needs about 35 dev-days against about 28 working days. That document also adds work packages N-1 … N-6 and maps every problem ID to a work package and status.
+
 **Who this is for:** the owner (to approve order and decisions) and the developers and editors who will build it.
 
 ---

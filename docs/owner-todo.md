@@ -2,6 +2,16 @@
 
 Items only the owner can do. Never ticked off without the owner's confirmation.
 
+## 2026-12-07 — Problem-by-problem solution plan
+
+Full plan: [docs/plan/problem-solution-map.md](plan/problem-solution-map.md) §8.
+
+- [ ] Approve the re-baseline: commit today's pages, then no new content pages until 10 Jan 2027; focus on offline, lost person, family card, facilities, Hindi.
+- [ ] Capacity: a second developer for Hindi (WP-04) and facilities (WP-05), **or** accept moving the JS-budget work (F4) to Phase 1 and shipping facilities as a shell only.
+- [ ] Send the official **Mela Seva** app link and helpline number (for the new "Who to call, where to report" section, N-1).
+- [ ] Approve the six new work packages N-1 … N-6.
+- [ ] Decide whether to generate `docs/research/problems.csv` now from the plan's problem map, for the field team to score.
+
 ## 2026-12-07 — New pages (Discover, Chronicles, Stays, Essentials, calendar, search)
 
 Full details: [docs/features/discover-and-chronicles.md](features/discover-and-chronicles.md).

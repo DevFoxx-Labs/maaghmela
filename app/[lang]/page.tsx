@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { HeroSection } from "@/components/home/hero-section";
 import { QuickAccess } from "@/components/home/quick-access";
+import { MelaCountdown } from "@/components/home/mela-countdown";
 import { WorldsSection } from "@/components/home/worlds-section";
 import { InterestBand } from "@/components/home/interest-band";
 import { DayAtTheMela } from "@/components/home/day-at-the-mela";
@@ -48,6 +49,7 @@ export default async function HomePage() {
       <div aria-hidden="true" className="mm-progress" />
       <HeroSection hero={home.hero} />
       <QuickAccess items={home.quickAccess} label={t.home.quickAccessLabel} />
+      <MelaCountdown t={t} intl={info.intl} plan={home.planVisit} />
       <WorldsSection intro={home.worldsIntro} worlds={home.worlds} listLabel={t.chrome.worldsOfMela} />
       <InterestBand
         interests={home.interests}

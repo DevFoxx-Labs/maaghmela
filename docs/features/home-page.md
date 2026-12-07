@@ -1,6 +1,6 @@
 # Home page
 
-_Last updated: 2026-12-06 · Design: [docs/design/DESIGN.md](../design/DESIGN.md) §4 · History: [changes/CHANGELOG.md](../../changes/CHANGELOG.md)_
+_Last updated: 2026-12-08 · Design: [docs/design/DESIGN.md](../design/DESIGN.md) §4 · History: [changes/CHANGELOG.md](../../changes/CHANGELOG.md)_
 
 ## What it does and why
 
@@ -19,8 +19,9 @@ or plan a visit. It is a read-only page. It collects no personal data and sets n
 flowchart TD
   H[Header: logo · Discover menu · Sacred Sites · Mela Atlas · People · Chronicles · Living Rituals · Handbook · search · EN · Snan Parva pill] --> Hero
   Hero[Hero slideshow: title, search box, location, slide controls] --> Q[6 quick links]
-  Q --> W[The many worlds: intro + 4 cards]
-  W --> I[Explore by Interest: green band, 6 chips]
+  Q --> C[Countdown band: The Sangam is calling · days/hours/minutes/seconds · 6 snan days]
+  C --> W[The many worlds: intro + 4 cards]
+  W --> I[Explore by Interest: brand band, 6 photo tiles]
   I --> D[A day at the Mela: pinned scroll story, 5 moments]
   D --> T[Story card · Calendar card · Map card]
   T --> P[Plan Your Visit: 4 guides + button]
@@ -38,6 +39,16 @@ flowchart TD
 6. **Story card:** shows "Read the story". When a video is added to the data it will show "Watch Story (m:ss)" (G-05).
 7. **A day at the Mela:** as the visitor scrolls, the screen holds still while five moments of one winter day pass by: the first dip before sunrise, boats among the gulls, katha in the camps, crowds on the pontoon bridges at sunset, and evening aarti with floating lamps. A saffron "sun" line fills along the bottom. When they keep scrolling, the page moves on. With "reduce motion" on (or in an older browser) the same five moments are a simple grid of photo cards.
 
+8. **Countdown band ("The Sangam is calling")**, right under the quick links, on a night-blue band with a rising sun glow:
+   - **Before the Mela:** big tiles count the days, hours, minutes and seconds to **00:00 India time on the opening day** (`startDate`, from the official source in `lib/content/edition.ts`). The line under the heading says "Until the Mela opens at Triveni Sangam on 15 January 2027."
+   - **During the Mela:** the line says "Day 12 of 51 at Triveni Sangam", plus "Today is …" on a snan day and "Next snan day: …, date". The tiles count down to the next snan day.
+   - **After the Mela:** "Magh Mela 2027 has ended…" and the tiles show zeros. Change `edition.ts` for the next year and the band follows.
+   - **Snan path:** the six main snan days in date order, each a link to its page. Past days are filled saffron, the next one sends out a ring, and a line fills up to today. Because these dates are from the panchang, the band says **"Snan dates are provisional…"** while `bathingDatesStatus` is `provisional`.
+   - Two buttons: the Snan Parva Calendar and the Pilgrim’s Handbook.
+   - **How it works:** the page is prerendered, so the server sends the band with dashes (`––`) in the tiles. In the browser the clock fills in at once (no layout shift: the tiles have their final size). It ticks once a second **only while the band is on screen and the tab is visible**. Screen readers get one plain sentence ("38 days, 0 hours and 10 minutes to go."), not the ticking digits.
+   - **Pause button** (round, top right of the tiles): stops the clock, the rising sparks, the sun's glow and the ring on the next snan day (WCAG 2.2.2).
+   - If `startDate` or `endDate` is `null`, the band is not shown at all.
+
 ## Motion
 
 The page is animated with **CSS only** (scroll-driven animations; no JavaScript library). Everything is in `app/motion.css`, and the rules are in DESIGN.md §7.
@@ -47,14 +58,15 @@ The page is animated with **CSS only** (scroll-driven animations; no JavaScript 
 | Whole page | A thin saffron bar along the top fills as you scroll |
 | Hero | Eyebrow, title, text and search arrive one after another on load; then, as you scroll, title and search rise and fade, the photo drifts slower and zooms a little; the active photo slowly zooms (Ken Burns); marigold petals drift down (half as many on phones) |
 | Quick links | Items rise in one after another and their icons hop in; icons bounce on hover |
+| Countdown band | Title word by word; tiles pop in one after another; each digit rolls down into place when it changes; the hour/minute/second tiles have a saffron line that shrinks as time passes; the sun glow rises from the horizon as the band scrolls in and gently breathes; diya sparks drift up (half as many on phones); the snan-path line fills up to today; the next snan day pings |
 | Many worlds | Intro rises, the title appears word by word, cards rise in turn (and lift on hover), photos drift inside their frames; on phones the card in the middle of the row is full size and the others shrink back |
-| Interest band | Chips slide in one by one (from the other side in Urdu/Kashmiri/Sindhi); a faint river ripple drifts behind |
+| Interest band | Heading rises; the six photo tiles rise in one by one; photos zoom slightly on hover; a faint river ripple drifts behind |
 | A day at the Mela | Pinned story (above) |
 | Story / calendar / map | Cards tip up out of the page one after another; the portrait settles; the bells swing; three pins drop onto the map and send out a ripple; cards lift and photos zoom on hover |
 | Plan your yatra | Title word by word, items rise, icons pop, a light sweeps across the Handbook button |
 | Closing banner | Photo moves slower than the page; the headline rises word by word, then the line and button; a light sweeps across the button |
 
-- **Pause:** the slideshow's pause button also stops the petals and the Ken Burns zoom. They are the only animations that run on their own; everything else follows the scrollbar.
+- **Pause:** the slideshow's pause button also stops the petals and the Ken Burns zoom. The countdown band has its own pause button for its sparks, glow, ring and clock; its loops also stop while the band is off screen. Everything else follows the scrollbar.
 - **Reduce motion / older browsers:** nothing is hidden, moved or pinned, there are no petals, and the page looks like the plain design.
 - **All eyebrow rules** (the short line after a small heading) draw out as they come into view.
 - **Changing it:** a heading animates word by word with `<SplitWords text={…} />`; a section opts in by adding a class (`mm-rise`, `mm-slide`, `mm-pop`, `mm-tilt`, `mm-shine`, plus `style={{ "--i": n }}` for the stagger). To add a moment to the day story, add an entry to `dayAtTheMela.moments` and `home.day.moments` in **every** language file, then change the `460vh` height and the `20%` step in `motion.css` (each moment = 100 % ÷ count).
@@ -94,9 +106,12 @@ Web only for now. The same `lib/content/home.ts` data can feed a future `/api` f
 - [ ] Press the slideshow pause button: the petals and the slow zoom stop too.
 - [ ] Phone (390 px): the day captions and sun line sit above the bottom tab bar; the world-card row grows the middle card.
 - [ ] Urdu (`/ur`): chips slide in from the left, the progress bar and sun line fill from the right.
+- [ ] Countdown: the tiles show dashes for a moment, then the real time; seconds tick and digits roll. The countdown matches 00:00 IST on the opening day (check with your PC clock set to another time zone too). The pause button stops the ticking, sparks and glow, and its label changes to "Resume countdown". Scroll the band off screen: in DevTools → Performance, no timer fires every second.
+- [ ] Countdown during / after the Mela: temporarily set `startDate` to yesterday and check "Day 2 of …" and "Next snan day"; set `endDate` to yesterday and check the "has ended" line. Undo afterwards.
+- [ ] Countdown at 320 px and in Tamil/Malayalam (`/ta`, `/ml`): the four tiles stay in one row and the labels wrap inside them; in `/ur` the digits still read left to right and the path line fills from the right.
 - [ ] Desktop: Discover opens the panel; Esc closes it and focus returns to "Discover".
 - [ ] At 390 px: ☰ opens the menu; Tab stays inside it; Esc closes it.
-- [ ] Widths 320 / 390 / 768 / 1536: no sideways page scroll. The world cards and interest chips scroll sideways inside their own rows on mobile.
+- [ ] Widths 320 / 390 / 768 / 1536: no sideways page scroll. The world cards and interest tiles scroll sideways inside their own rows below 640 px.
 - [ ] Dark mode (OS setting): colours switch and text stays readable.
 - [ ] Keyboard only: "Skip to content" appears on the first Tab, and every link and button shows a focus ring.
 
@@ -115,6 +130,9 @@ G-28 motion not yet checked in Firefox/Safari, on a real phone or with Lighthous
 | Design tokens, dark mode | `app/globals.css` |
 | All landing-page animation | `app/motion.css` |
 | Day story / petals | `components/home/day-at-the-mela.tsx`, `components/home/marigold-petals.tsx` |
+| Countdown band (server part / clock) | `components/home/mela-countdown.tsx`, `components/home/countdown-board.tsx` |
+| Countdown maths (IST, phases, path fill; tested in `check:content`) | `lib/countdown.ts` |
+| Countdown text (23 languages) | `lib/i18n/messages/*.ts` → `home.countdown` |
 | Day story text (23 languages) | `lib/i18n/messages/*.ts` → `home.day` |
 | All home content and links | `lib/content/home.ts` |
 | Site facts, flags, locales | `lib/site-config.ts` |

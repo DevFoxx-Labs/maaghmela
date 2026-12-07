@@ -59,6 +59,8 @@ export const en = {
     home: "Home",
     signIn: "Sign In",
     snanPill: "Snan Parva {year}",
+    /** Header light/dark switch: a toggle button, so name the dark state (pressed = dark). */
+    darkTheme: "Dark theme",
   },
 
   language: {
@@ -225,6 +227,33 @@ export const en = {
           title: "Aarti and floating lamps",
           body: "Lamps are raised at the ghats and leaf-cup diyas drift on the river as the tent city lights up.",
         },
+      ],
+    },
+    /** Countdown band under the quick-access strip. The eyebrow and "Days" reuse `calendar`. */
+    countdown: {
+      title: "The Sangam is calling",
+      before: "Until the Mela opens at Triveni Sangam on {date}.",
+      live: "Day {day} of {total} at Triveni Sangam.",
+      nextSnan: "Next snan day: {name}, {date}.",
+      todaySnan: "Today is {name}.",
+      ended: "Magh Mela {year} has ended. The next dates appear here once the official notice is out.",
+      hours: "Hours",
+      minutes: "Minutes",
+      seconds: "Seconds",
+      remaining: "{days} days, {hours} hours and {minutes} minutes to go.",
+      pause: "Pause countdown",
+      resume: "Resume countdown",
+      pathLabel: "The six main snan days",
+      provisional: "Snan dates are provisional (Hindu panchang) until the official Mela notice.",
+      cta: "Open the {snan}",
+      /** Same order as SNAN_SLUGS in lib/content/edition.ts. */
+      snanNames: [
+        "Makar Sankranti",
+        "Paush Purnima",
+        "Mauni Amavasya",
+        "Basant Panchami",
+        "Maghi Purnima",
+        "Maha Shivratri",
       ],
     },
     highlightsLabel: "Highlights",

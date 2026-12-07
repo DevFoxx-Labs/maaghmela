@@ -6,6 +6,7 @@ import { guidePhotos } from "@/lib/content/photos";
 import { helpGuide } from "@/lib/content/help";
 import { HelplineList } from "@/components/help/helpline-list";
 import { ShareLocationButton } from "@/components/help/share-location-button";
+import { ReportRouter } from "@/components/help/report-router";
 import { SupportContact } from "@/components/site/support-contact";
 
 const guide = helpGuide;
@@ -23,6 +24,7 @@ export default function HelpPage() {
         <SupportContact />
       </>
     ),
+    "report-router": <ReportRouter />,
     "share-location": <ShareLocationButton />,
   };
   return <GuideArticle guide={guide} slots={slots} photo={guidePhotos[guide.path]} />;

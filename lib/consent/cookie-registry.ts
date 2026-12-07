@@ -10,6 +10,7 @@
  */
 import type { Lang } from "../legal/types.ts";
 import { LOCALE_COOKIE } from "../i18n/locales.ts";
+import { THEME_KEY } from "../theme/color-scheme.ts";
 
 export type StorageItem = {
   name: string;
@@ -28,7 +29,7 @@ export type CookieCategory = {
 };
 
 /** Bump when items or categories change, so stored choices are asked again. */
-export const COOKIE_POLICY_VERSION = "2026-12-06";
+export const COOKIE_POLICY_VERSION = "2026-12-07";
 
 export const CONSENT_COOKIE = "mm_consent";
 
@@ -79,6 +80,19 @@ export const cookieCategories: CookieCategory[] = [
         lifetime: {
           en: "Until you tap \"Remove my camp\" or clear your browser data",
           hi: "जब तक आप \"मेरा कैंप हटाएँ\" न दबाएँ या ब्राउज़र डेटा न मिटाएँ",
+        },
+      },
+      {
+        name: THEME_KEY,
+        provider: "This website",
+        kind: "localStorage",
+        purpose: {
+          en: "Remembers whether you chose the light or dark look with the sun/moon button, when it differs from your device setting. Set only when you tap that button. It stays on your device and is never sent to us.",
+          hi: "सूरज/चाँद बटन से आपने हल्का या गहरा रूप चुना, यह याद रखती है, जब वह आपके डिवाइस की सेटिंग से अलग हो। केवल तब लगती है जब आप वह बटन दबाते हैं। यह आपके डिवाइस पर रहती है और हमें कभी नहीं भेजी जाती।",
+        },
+        lifetime: {
+          en: "Until you switch back to your device's setting or clear your browser data",
+          hi: "जब तक आप फिर से डिवाइस की सेटिंग वाला रूप न चुनें या ब्राउज़र डेटा न मिटाएँ",
         },
       },
     ],

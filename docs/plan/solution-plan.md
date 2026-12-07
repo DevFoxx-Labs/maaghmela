@@ -2,6 +2,8 @@
 
 _Written 2026-12-06 · Based on [docs/mela-problems.md](../mela-problems.md) (problem inventory A–Q) and [docs/research/maghmela-com-analysis.md](../research/maghmela-com-analysis.md) · Status: **draft for the owner's decisions** (see §13)_
 
+> **2026-12-07:** for the status of every problem ID, the six added work packages (N-1 … N-6) and the re-baselined schedule, see [problem-solution-map.md](problem-solution-map.md).
+
 This plan turns the problem inventory into a set of things we will build, in what order, how, and how we will know they work. Every problem ID (A01, I06, …) in this document refers to the tables in `mela-problems.md`.
 
 ---

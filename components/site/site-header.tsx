@@ -5,6 +5,7 @@ import { Logo } from "./logo";
 import { DiscoverMenu } from "./discover-menu";
 import { MobileNav } from "./mobile-nav";
 import { LanguageSwitcher } from "./language-switcher";
+import { ThemeToggle } from "./theme-toggle";
 import { features } from "@/lib/site-config";
 import { homeContent, melaEdition } from "@/lib/content/home";
 import { sections } from "@/lib/content/sections";
@@ -57,6 +58,9 @@ export async function SiteHeader() {
             <Icon icon={Search01Icon} size={22} />
           </Link>
 
+          {/* Below 400 px the four buttons don't fit beside the logo: the toggle moves into the menu (mobile-nav.tsx). */}
+          <ThemeToggle label={t.chrome.darkTheme} className="hidden min-[400px]:grid" />
+
           <LanguageSwitcher current={locale} languages={languages} strings={t.language} />
 
           {/* Signature call to action: the snan calendar is the first thing a pilgrim plans around. */}
@@ -85,6 +89,7 @@ export async function SiteHeader() {
               dialog: t.chrome.mainMenu,
               nav: t.chrome.mobileNav,
               discover: t.sections.discover.label,
+              darkTheme: t.chrome.darkTheme,
             }}
             items={home.mainNav}
             discover={[{ label: t.chrome.exploreMela, href: sections.discover.href }, ...worldItems]}

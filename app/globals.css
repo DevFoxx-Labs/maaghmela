@@ -3,6 +3,22 @@
 @import "./motion.css";
 
 /*
+ * `dark:` = the "night at the ghats" theme (DESIGN.md §3.3, docs/features/theme-switch.md):
+ * the header switch sets <html data-theme="dark|light">; without it the device setting decides.
+ * Used by every `dark:` class and by the `@variant dark` token blocks below.
+ */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(html:not([data-theme="light"]), html:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
+/*
  * Magh Mela design tokens — see docs/design/DESIGN.md §3.
  * Contrast pairs were measured (WCAG AA). Bright saffron is decorative only:
  * use `saffron-text` for text and `saffron-icon` for icons on paper.
@@ -27,9 +43,9 @@
   color-scheme: light;
 }
 
-/* "Night at the ghats" — follows the OS setting (DESIGN.md §3.3). */
-@media (prefers-color-scheme: dark) {
-  :root {
+/* "Night at the ghats" — device setting or the header switch (DESIGN.md §3.3). */
+:root {
+  @variant dark {
     --paper: #14110f;
     --paper-raised: #1e1916;
     --sand: #2a221c;
@@ -126,8 +142,8 @@ html[data-palette="ujjwal"] {
 }
 
 /* "Night at the ghats" for the saffron palettes: diya glow on a warm dark. */
-@media (prefers-color-scheme: dark) {
-  html[data-palette="kesariya"] {
+html[data-palette="kesariya"] {
+  @variant dark {
     --paper: #16100c;
     --paper-raised: #201711;
     --sand: #2c1f16;
@@ -143,7 +159,9 @@ html[data-palette="ujjwal"] {
     --saffron-text: #ffb15c;
     --maroon: #5a1a0e;
   }
-  html[data-palette="triveni"] {
+}
+html[data-palette="triveni"] {
+  @variant dark {
     --paper: #12100d;
     --paper-raised: #1c1814;
     --sand: #27211b;
@@ -159,7 +177,9 @@ html[data-palette="ujjwal"] {
     --saffron-text: #ffb15c;
     --maroon: #5e1f12;
   }
-  html[data-palette="geru"] {
+}
+html[data-palette="geru"] {
+  @variant dark {
     --paper: #170f0b;
     --paper-raised: #22160f;
     --sand: #2e1d14;
@@ -175,7 +195,9 @@ html[data-palette="ujjwal"] {
     --saffron-text: #ffb347;
     --maroon: #9e2219;
   }
-  html[data-palette="ujjwal"] {
+}
+html[data-palette="ujjwal"] {
+  @variant dark {
     --paper: #170f09;
     --paper-raised: #221710;
     --sand: #2f2016;

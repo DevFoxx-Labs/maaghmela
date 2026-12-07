@@ -1,5 +1,91 @@
 # Change log
 
+## 2026-12-08 — "Explore by Interest" redesigned; header fits 320 px
+
+**What:** owner requests ("redesign explore by interest section of landing page", "header overflow भी fix कर दो"). Design: [DESIGN.md §4.5](../docs/design/DESIGN.md); feature doc: [home-page.md](../docs/features/home-page.md).
+- **Interest band:** the 80 px strip of small chips is now a band of six **photo tiles**:
+  - each tile has a 4:3 photo with a scrim, a white serif label, a ring arrow and its number 01–06;
+  - below 640 px the tiles scroll sideways; 2 columns from 640 px, 3 from 1024 px; from 1280 px the heading sits beside a 3 × 2 grid;
+  - only the existing translated labels and title are used, so the change works in all 23 languages with nothing new to translate.
+- **Photos:** the six interest masters were re-cut at 720 px wide (they were 400 px) from the same originals (`optimise-photos.py`), each 50–105 KB. They load lazily below the fold as AVIF/WebP at the tile's width.
+- **Header at 320 px:** the new theme button made the header 344 px wide on phones. Below 400 px the button now moves into the phone menu as a labelled row ("Dark theme"). From 400 px it stays in the header.
+- No new packages, cookies or third parties. Hugeicons free only; theme tokens; CSS-only motion (`mm-rise`, `mm-card-rise`, `mm-rule`), off with reduced motion.
+
+**Threat model / compliance:** static markup, no input, no personal data. The notices and the cookie registry are unchanged (the theme choice was already covered by the theme-switch work).
+
+**Verified:**
+- `tsc --noEmit` and `pnpm lint` clean; `check:theme` 15/15, `check:content` 35/35, `check:i18n` 12/12.
+- Dev server, headless Chrome with device emulation, on the home page:
+  - the page is exactly as wide as the screen at 320 px dark (header fix confirmed), 390 px light, 1024 px dark and 1440 px light;
+  - no console errors;
+  - the section was checked by screenshot at all four widths.
+- **Not verified:** real phones, Lighthouse before/after, opening the theme row inside the phone menu. The header re-check on `/guides` and `/stories` was interrupted; the home page at 320 px passed.
+
+## 2026-12-08 — Animated countdown to the Mela on the home page
+
+**What:** owner request ("add a countdown for maagh mela in landing page… engaging and animated"). A new full-width band "The Sangam is calling" sits under the quick links. [Feature doc](../docs/features/home-page.md) · DESIGN.md §4.3a.
+- Counts days, hours, minutes and seconds to **00:00 IST on the official opening day** (`startDate` in `lib/content/edition.ts`, from the Incredible India source). During the Mela: "Day n of N", "Today is …" and a countdown to the next snan day. After it: "has ended". Hidden while the dates are `null`.
+- Six snan days on a path (links to their pages): past days filled, the next one pings, the line fills to today. Labelled **provisional** while `bathingDatesStatus` is `provisional` (project rule). No Event schema added.
+- Animation (`app/motion.css`, `mm-count*`, `mm-digit*`, `mm-ember`): digits roll in when they change, tiles pop in, the sun glow rises with scroll and breathes, diya sparks drift up, the snan line fills. Transform/opacity only; all motion off with reduced motion. Time loops stop with the band's **pause button** (WCAG 2.2.2) and while the band is off screen.
+- `lib/countdown.ts`: new pure `istMidnightMs`, `splitDuration`, `melaCountdown`, `pathProgress`. `components/home/mela-countdown.tsx` (server) + `countdown-board.tsx` (client island; the clock is read only in the browser via `useSyncExternalStore`, because Cache Components prerenders the page). Ticks once a second only while on screen and the tab is visible. Screen readers get one sentence, not the ticking digits.
+- `home.countdown` text in all 23 languages (22 machine-assisted, awaiting native review: G-26). The eyebrow and "Days" reuse `home.calendar`.
+
+**Threat model / compliance:** no input, no server endpoint, no storage, no cookies, no third parties. The only risk is showing a wrong date: dates come only from `edition.ts` (the existing `check:content` rules), snan dates are labelled provisional, and the countdown uses IST and not the visitor's time zone (tested). Notices and cookie registry unchanged (nothing new to declare). No new packages. Free Hugeicons only (`Calendar03Icon`, `PauseIcon`, `PlayIcon`, `InformationCircleIcon`).
+
+**Verified:**
+- `tsc --noEmit` and `pnpm lint` clean. `pnpm check` all pass; `check:content` has a new test (1 s before IST midnight, opening day = day 1 of 51, next snan sorted by date, last day, ended, unknown, path fill).
+- Dev server: `/`, `/hi`, `/ur` server-render the band (heading, 6 snan links, provisional note). Headless Chrome at 1440 px (dark device theme): clock filled in and ticking (38 d 00 h 10 m at 23:50 IST on 7 Dec), lead tile, bars, path and note render as designed.
+
+**Not verified:** narrow phones (headless Chrome on Windows won't make a window narrower than about 500 px, so the 360 px screenshot was unusable), light theme, RTL visuals, Firefox/Safari, reduced motion in a browser, screen reader, Lighthouse before/after numbers (G-28). `pnpm build` not run.
+
+## 2026-12-07 — Light/dark theme switch
+
+**What:** owner request ("add light/dark toggle theme switch"). A sun/moon button in the header switches the look; by default the site still follows the device. [Feature doc](../docs/features/theme-switch.md).
+
+- `lib/theme/color-scheme.ts` (storage key `mm_theme`, head script, `setTheme`/`subscribeTheme`); `components/site/theme-toggle.tsx` (toggle button, `aria-pressed`, free Hugeicons `Moon02Icon`/`Sun03Icon`).
+- `app/globals.css`: new `@custom-variant dark` (`data-theme="dark"`, or the device setting unless `data-theme="light"`). All dark token blocks use `@variant dark`, so every existing `dark:` class follows the switch.
+- Head script in `app/[lang]/layout.tsx` applies a saved choice before first paint (no flash).
+- Header logo now switches by CSS (`dark:`) instead of `<picture media>`. **Bug found and fixed during the change:** the first version kept `<picture media="(prefers-color-scheme: dark)">`, so with the device in dark mode and the switch on light, the white logo showed on the light header.
+- Mela map style follows the switch, not only the device.
+- `chrome.darkTheme` label in all 23 languages (machine-assisted, awaiting native review like the rest).
+
+**Threat model / compliance:** no server input. The only stored value is read from localStorage and allow-listed to `light`/`dark` before reaching the DOM. The inline script is a static string, covered by the current CSP (`'unsafe-inline'`, G-32). DPDP: `mm_theme` (localStorage, strictly necessary, set only on tap and only when it differs from the device) added to the cookie registry; `COOKIE_POLICY_VERSION` → 2026-12-07 (Cookie Policy table EN + HI regenerated from the registry). No new packages, cookies to servers or third parties.
+
+**Verified:**
+- `tsc --noEmit`, `pnpm lint` clean; `pnpm check` all pass (`check:theme` 15/15 with a new switch test, `check:legal` 11/11, `check:i18n` 12/12).
+- Headless Chrome on the dev server: device light → colour logo, moon; device dark → reverse logo, sun; device dark + tap → `data-theme="light"`, `mm_theme=light`, colour logo shown and reverse hidden, same after reload.
+
+**Not verified:** `pnpm build` (stopped by the owner mid-run), 320 px header fit, `/map` style switch in a browser, screen reader, Lighthouse.
+
+## 2026-12-07 — Chronicles index redesigned
+
+**What:** owner request ("redesign /stories route"). `/stories` is now a magazine front instead of a card grid. [Feature doc](../docs/features/discover-and-chronicles.md#the-chronicles-index-stories).
+- **Masthead:** title, lead, totals (3 long reads · 16 chapters · about 10 minutes), and an "In this issue" box with jump links (≥ 1024 px).
+- **Cover:** a full-width photo cover for the featured story, with English and Hindi titles, read time, chapter count and a button.
+- **More chronicles:** numbered editorial rows (02, 03) with photos alternating sides; each lists its chapters as deep links into the story.
+- **Go deeper:** a band linking to People, Sacred Geography, Rituals & Practices and Living Rituals.
+- **Read times** are now counted from the text (`readMinutes` in `lib/content/stories.ts`). The hand-typed "About 6/5/4 min read" badges overstated them; the counted values are 3/4/3. The badges on the story pages update with it.
+- Same URL, metadata, BreadcrumbList + ItemList JSON-LD and sitemap entry. No new packages, images, cookies or third parties; free Hugeicons (`Clock01Icon`, `Layers01Icon`, `BookOpen01Icon`); theme tokens only; CSS-only motion (`mm-rise`, `mm-img-parallax`, off with reduced motion).
+
+**Threat model / compliance:** static page, no input, no personal data. Notices and cookie registry unchanged.
+
+**Verified:**
+- `tsc --noEmit` and `pnpm lint` clean.
+- `check:content` 34/34, `check:seo` 11/11, `check:theme` 14/14 (the counts include tests the parallel session added).
+- On the running dev server (port 3000), headless Chrome with device emulation:
+  - no console errors and no failed requests at 320 px dark, 390 px light, 1440 px light and dark;
+  - full-page screenshots reviewed at 1440 px and 390 px.
+- **Found, not caused by this change:** at 320 px the site header is 344 px wide on every page (`/guides`, `/help` too). The uncommitted header change from the parallel session adds a fourth 44 px button; that file was left for that work to fix.
+- A separate production build was not usable: the HTML and CSS came from different builds, because other work was running in the same `.next` at the same time.
+- **Not verified:** real phones, Lighthouse numbers.
+
+## 2026-12-07 — Problem-by-problem solution plan
+
+- Added `docs/plan/problem-solution-map.md`. It maps all 249 problems in `docs/mela-problems.md` (A01–Q12) to a building block (nine reusable ones, B1–B9), a work package, a status and a phase. Counted from the tables: 24 built, 75 partly built, 110 planned, 17 routed to the official owner, 23 not ours.
+- It adds six content-only work packages for problems that had no owner: N-1 "Who to call, where to report" (Mela Seva, CEIR, e-RaktKosh…), N-2 fair prices, N-3 phrase cards, N-4 responsible pilgrim, N-5 family/elderly tags, N-6 text versions of announcements.
+- It re-baselines Phase 0. On 7 Dec, F1–F5 and WP-01…WP-05 had not started, and Wave A needs about 35 dev-days against about 28 working days. It recommends committing the current pages, freezing new content pages until 10 Jan, and adding a second developer (or moving F4).
+- `solution-plan.md` and `implementation-plan.md` link to it. Owner decisions are in `docs/owner-todo.md`. Documentation only; no code, data, tracker or processor changed.
+
 ## 2026-12-07 — All linked pages built (no more 404s)
 
 **What:** owner request ("जो पेजेस अभी नहीं बने हैं … वो सारे पेजेस डिटेल्ड डेटा के साथ क्रिएट कर दो … SEO रेडी … गूगल सर्च कंसोल पर इंडेक्स"). Every page the header, home page and Handbook linked to now exists (G-08 fixed). Feature docs: [discover-and-chronicles.md](../docs/features/discover-and-chronicles.md), [site-search.md](../docs/features/site-search.md).

@@ -6,7 +6,7 @@
 | **Reference** | [reference/home-desktop-v1.jpg](reference/home-desktop-v1.jpg) (desktop, 1536 × 1024) |
 | **Stack** | Next.js 16.5 (App Router) · React 19.3 · Tailwind CSS 4.3 · TypeScript |
 | **Icons** | Hugeicons free set only (`@hugeicons/react` + `@hugeicons/core-free-icons`) |
-| **Last updated** | 2026-12-06 |
+| **Last updated** | 2026-12-08 |
 
 This document turns the mockup into a buildable spec: brand feel, design tokens, layout grid,
 every home-page section, the shared components, responsive behaviour, accessibility,
@@ -138,7 +138,7 @@ Values were sampled from the mockup and adjusted to pass WCAG AA. Contrast ratio
 **Palettes (2026-12-06):** the values above are the `classic` palette and the default. Four saffron palettes (`kesariya`, `triveni`, `geru`, `ujjwal`) redefine the same tokens. Pick one with `SITE_PALETTE`. Values, meanings and rules are in [docs/features/colour-palettes.md](../features/colour-palettes.md). In those palettes, `--forest` means "primary button", `--forest-deep` means "brand band" and `--maroon` means "featured card".
 
 ### 3.3 Dark mode
-The mockup is light-only. **Decision:** ship a "night at the ghats" dark theme, following `prefers-color-scheme` with a manual toggle in the footer.
+The mockup is light-only. **Decision:** ship a "night at the ghats" dark theme, following `prefers-color-scheme`, with a sun/moon toggle in the header (2026-12-07, [theme-switch.md](../features/theme-switch.md)). Use the `dark:` variant; it covers both the device setting and the toggle. Never write `@media (prefers-color-scheme: dark)` directly.
 
 | Token | Dark value | Check |
 |---|---|---|
@@ -282,6 +282,14 @@ Order from top to bottom, with the mockup's approximate desktop height.
 - **Hover:** the icon lifts 2 px and the label gets a saffron underline.
 - **Mobile:** a 3 × 2 grid with no vertical dividers and a hairline grid instead. Tap targets are at least 48 px.
 
+### 4.3a Countdown band "The Sangam is calling" (added 2026-12-07)
+- Full-bleed night band (`--forest-deep` mixed 42 % with black) with faint stars, a saffron sun glow rising from the bottom edge, drifting diya sparks and the river ripple (`mm-waves`).
+- **Left:** eyebrow "MAGH MELA {year}" with rule, H2 "The Sangam is calling" (word by word), a one-line status ("Until the Mela opens…" / "Day n of N…" / "has ended"), then an `inverse` button (Snan Parva Calendar) and a `ghost-inverse` button (Handbook).
+- **Right:** target line (`Calendar03Icon` + date) with a round pause button (`size-11`), then four tiles in one row at every width (Days · Hours · Minutes · Seconds; serif, tabular figures, `clamp(1.75rem,7vw,3.5rem)`). The Days tile is the lead (saffron border and glow). Hours/minutes/seconds tiles carry a 2 px saffron line showing what is left of that unit. The tiles are `dir="ltr"` in RTL languages.
+- **Below:** the six snan days as a path (6 columns ≥ 768 px; 3 / 2 columns below, without the line). Past = filled saffron node, next = ringed node that pings, line fills to today. Provisional note under it while the snan dates are provisional.
+- **Data:** opening date and snan days only from `lib/content/edition.ts`; the countdown targets 00:00 IST. Band hidden while the dates are `null`.
+- **Motion** (§7): digits roll in on change; tiles `mm-pop`; sun rise and path fill are scroll-linked; sparks, glow and ping are time loops that stop with the band's pause button and while the band is off screen. Reduced motion: no sparks, no rolling, no glow, static fill.
+
 ### 4.4 "The many worlds of Magh Mela" (~ 200 px)
 - **Desktop:** the intro column takes 3 of 12 columns and the 4 world cards take 9.
 - **Intro:** the eyebrow "EXPLORE MAGH MELA" followed by a 40 px saffron rule, the H2, body text ("From the sacred Sangam to the vibrant Mela City…"), and a **primary pill** "Explore the Mela →". Faint tent and flag line-art sits behind the bottom-left at 10–15 % opacity (decorative, `aria-hidden`).
@@ -292,16 +300,25 @@ Order from top to bottom, with the mockup's approximate desktop height.
   - Hover: the image scales to 1.04 with `transform` and the arrow ring fills white.
 - **Tablet:** the intro sits above a 2 × 2 grid. **Mobile:** the intro is followed by a horizontal scroll-snap row (cards 78 % wide, with the next one peeking in).
 
-### 4.5 Explore by Interest band (~ 80 px)
-- Full-bleed `--forest` band. The serif heading "Explore by Interest" is white on the left, with a 1 px `white/30` vertical rule after it.
-- There are 6 **interest chips** (`InterestChip`). Each has a 4:3 thumbnail (about 84 × 52) on the left and a two-line label in white. The chip has a 1 px `white/40` border, `rounded-lg`, and a `white/5` fill. On hover the fill becomes `white/12` and the border solid white.
-  - Spiritual Journeys
-  - Rituals & Practices
-  - Culture & Arts
-  - People & Communities
-  - The Mela City
-  - Sacred Geography
-- **Tablet and smaller:** the heading goes on top and the chips scroll horizontally with snap and edge fades.
+### 4.5 Explore by Interest band (redesigned 2026-12-08)
+- Full-bleed brand band (`--forest-deep`, "brand band" in the saffron palettes) with the faint river ripple (`mm-waves`).
+- **Heading:** the serif "Explore by / Interest" in white (first line `white/80`), with a short `white/50` rule under it.
+- **Six photo tiles** (`InterestBand`), each a link:
+  - 4:3 photo (16:10 at 640–1023 px), `rounded-xl`, `ring-white/15`;
+  - bottom scrim (`rgb(20 12 6 / .85 → 0)`) under a white serif label and a 32 px ring arrow;
+  - the number 01–06 on a small dark chip at the top, so it reads on any photo.
+- The photos are decorative (`alt=""`): the label names the link.
+- **Hover:** the tile lifts 4 px and the photo zooms 6 % inside its frame. The focus outline is white.
+- **Layout:**
+  - below 640 px, the tiles scroll sideways with snap (78 % wide);
+  - 2 columns from 640 px, 3 from 1024 px;
+  - from 1280 px, the heading takes 3 of 12 columns beside a 3 × 2 grid.
+- Labels come from `home.interests` in every language file: no other text, so nothing new to translate.
+- Photo masters are 720 px wide (`scripts/images/optimise-photos.py`) and load lazily (below the fold).
+- Links:
+  - Spiritual Journeys, Rituals & Practices, Culture & Arts and Sacred Geography → `/interests/<slug>`;
+  - People & Communities → `/people`;
+  - The Mela City → `/discover/mela-city`.
 
 ### 4.5a A day at the Mela (pinned scroll story; added 2026-12-06)
 - A dark band (`maroon` mixed 45 % with black) with an eyebrow, the H2 "From the first dip to the last lamp" and one intro line. It is followed by **five moments**: before sunrise (first dip), morning (boats among the gulls), midday (katha in the camps), sunset (pontoon bridges) and evening (aarti and floating lamps). Each moment has a time label, an `h3` and one sentence. The photos are decorative (`alt=""`), because the caption describes the scene.
@@ -370,6 +387,7 @@ On `--forest-deep`, with text in `--forest-ink`.
 | `WorldCard` | Server | Image card with scrim and arrow ring |
 | `InterestBand` / `InterestChip` | Server | |
 | `DayAtTheMela` | Server | Pinned scroll story (§4.5a); CSS only, static grid fallback |
+| `MelaCountdown` + `CountdownBoard` | Server + client island | Countdown band (§4.3a); the clock runs only in the browser, on screen, unpaused |
 | `MarigoldPetals` | Server markup in the hero | Decorative CSS petals; hidden with reduced motion; pause with the slideshow |
 | `FeaturedStoryCard` + `VideoFacade` | Server + client facade | Video loads on click |
 | `MelaCalendarCard` / `StatItem` | Server | Data-driven dates |
@@ -416,6 +434,7 @@ It must work at **320 px** with no horizontal scroll on the page. Horizontal row
   - **Scroll-linked details:** page progress bar, bells swinging, map pins dropping and rippling, section titles rising word by word (`SplitWords`), eyebrow rules drawing out, trio cards tipping up (`rotateX` with perspective), icons hopping in, a light sweep across key buttons.
   - **Hero load-in:** eyebrow, title, text and search arrive once, staggered (0.8 s).
   - **Hover:** cards lift 4 px; photos zoom 4–10 % inside a clipping frame (a zooming photo must always sit in an `overflow-hidden` frame).
+  - **Countdown band (§4.3a):** rolling digits, rising diya sparks, a breathing sun glow and a ping on the next snan day. Its loops stop with the band's own pause button and while it is off screen.
   - **Hero ambience:** a slow Ken Burns zoom (1 → 1.06) and drifting marigold petals. These are the only time-based loops and both stop with the slideshow's pause button (WCAG 2.2.2).
 - Only `transform` and `opacity` are animated (hover utilities use the separate `translate`/`scale` properties, so they combine).
 - **Durations:** 150 ms for hovers and 400–700 ms for the slide fade, with `cubic-bezier(.2,.7,.2,1)`. Scroll effects follow the scroll, so they have no duration.

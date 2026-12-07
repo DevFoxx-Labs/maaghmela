@@ -39,6 +39,7 @@ import {
 } from "@/lib/map/camp-store";
 import { bearingDeg, compassWord, distanceKm, insideBounds, walkDistance, type LatLng } from "@/lib/geo";
 import { campMessage } from "@/lib/location-message";
+import { currentTheme, subscribeTheme } from "@/lib/theme/color-scheme";
 
 type River = { id: string; name: string; nameHi: string; lat: number; lng: number };
 
@@ -110,9 +111,9 @@ export function MelaMapExplorer({ points, rivers }: { points: MapPoint[]; rivers
   // ── Load MapLibre after first paint ─────────────────────────────────────────
   useEffect(() => {
     let cancelled = false;
-    const scheme = window.matchMedia("(prefers-color-scheme: dark)");
-    const style = () => melaMapStyle(scheme.matches ? "dark" : "light", window.location.origin);
-    const onScheme = () => mapRef.current?.setStyle(style());
+    // Follows the theme switch and the device setting (docs/features/theme-switch.md).
+    const style = () => melaMapStyle(currentTheme(), window.location.origin);
+    let unsubscribeTheme = () => {};
 
     import("maplibre-gl")
       .then((ml) => {
@@ -166,7 +167,7 @@ export function MelaMapExplorer({ points, rivers }: { points: MapPoint[]; rivers
           syncLabels();
           setStatus("ready");
         });
-        scheme.addEventListener("change", onScheme);
+        unsubscribeTheme = subscribeTheme(() => map.setStyle(style()));
         setEls({ points: pointEls, rivers: riverEls, me: meEl, camp: campEl });
       })
       .catch(() => {
@@ -176,7 +177,7 @@ export function MelaMapExplorer({ points, rivers }: { points: MapPoint[]; rivers
 
     return () => {
       cancelled = true;
-      scheme.removeEventListener("change", onScheme);
+      unsubscribeTheme();
       mapRef.current?.remove();
       mapRef.current = null;
       markers.current = { points: {} };

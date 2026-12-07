@@ -1,6 +1,6 @@
 # Discover, interests, Chronicles, Living Rituals, calendar, stays and essentials
 
-_Last updated: 2026-12-07 · History: [changes/CHANGELOG.md](../../changes/CHANGELOG.md) (entry "2026-12-07 — All linked pages built (no more 404s)") · Related: [visitor-guides.md](visitor-guides.md), [story-pages.md](story-pages.md), [site-search.md](site-search.md), [seo-and-search-console.md](seo-and-search-console.md)_
+_Last updated: 2026-12-07 · History: [changes/CHANGELOG.md](../../changes/CHANGELOG.md) (entries "2026-12-07 — All linked pages built (no more 404s)" and "2026-12-07 — Chronicles index redesigned") · Related: [visitor-guides.md](visitor-guides.md), [story-pages.md](story-pages.md), [site-search.md](site-search.md), [seo-and-search-console.md](seo-and-search-console.md)_
 
 ## What it does and why
 
@@ -27,7 +27,7 @@ They collect **no personal data**, set **no cookies** and make **no third-party 
 | Rituals & Practices | `/interests/rituals-practices` | "Magh Mela rituals", "pind daan Prayag", "veni daan" | Article |
 | Culture & Arts | `/interests/culture-arts` | "Magh Mela culture", "katha", "food" | Article |
 | Sacred Geography | `/interests/sacred-geography` | "Triveni Sangam", "temples near Sangam" | Article |
-| Chronicles index | `/stories` | "Magh Mela stories" | Index (featured story + cards) |
+| Chronicles index | `/stories` | "Magh Mela stories" | Magazine front: masthead + "In this issue", photo cover, numbered rows with chapter deep links, "Go deeper" band |
 | People of the Mela | `/stories/people-of-the-mela` | "people of Magh Mela" | Story |
 | History of the Magh Mela | `/stories/history-of-magh-mela` | "history of Magh Mela" | Story (timeline) |
 | A Day at the Mela | `/stories/a-day-at-the-mela` | "Magh Mela experience" | Story |
@@ -76,6 +76,22 @@ flowchart LR
    - the Kalpvas month, from Paush Purnima to Maghi Purnima.
 
    It reuses the snan table, the countdown and the `.ics` download. The "Events and discourses" section says plainly that we list only events their organisers have announced in public.
+
+### The Chronicles index (`/stories`)
+
+A magazine front, built from `stories` in `lib/content/stories.ts` (nothing typed on the page):
+1. **Masthead:** title, lead and totals (long reads, chapters, minutes). From 1024 px, an "In this issue" box lists the stories as jump links.
+2. **Cover:** the featured story fills the width:
+   - photo with a dark scrim (white text in both themes), title in English and Hindi, summary;
+   - read time and chapter count, and a "Read the story" button.
+
+   Its photo is the page's LCP and loads first.
+3. **More chronicles:** one numbered row per story (02, 03…), photo alternating left and right, with:
+   - the summary, read time and chapter count;
+   - **"Inside this story"**: every chapter as a link to its anchor in the story (`/stories/<slug>#<chapter-id>`).
+4. **Go deeper:** a brand band linking to People, Sacred Geography, Rituals & Practices and Living Rituals.
+
+**Read times** are counted from the story text at 200 words a minute (`readMinutes`), so they can't drift from the content. Adding a story to `storyList` adds it to every part of the page.
 
 ## Rules and limits
 

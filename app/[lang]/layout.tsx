@@ -7,6 +7,7 @@ import { ConsentProvider } from "@/components/consent/consent-provider";
 import { LocaleProvider } from "@/components/i18n/locale-provider";
 import { siteConfig } from "@/lib/site-config";
 import { sitePalette } from "@/lib/theme/palette";
+import { THEME_INIT_SCRIPT } from "@/lib/theme/color-scheme";
 import { robotsMetadata, verificationMetadata } from "@/lib/seo";
 import { LOCALE_CODES } from "@/lib/i18n/locales";
 import { fontClasses } from "@/lib/i18n/fonts";
@@ -58,7 +59,13 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
       data-script={info.script}
       data-palette={palette.id}
       className={`${fontClasses(info.script)} antialiased`}
+      // The theme script below may add data-theme before React hydrates.
+      suppressHydrationWarning
     >
+      <head>
+        {/* Saved light/dark choice, applied before first paint (no flash): lib/theme/color-scheme.ts. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       {/* Bottom padding = mobile tab bar height, so it never covers the footer. */}
       <body className="flex min-h-dvh flex-col pb-[calc(4.25rem+env(safe-area-inset-bottom))] lg:pb-0">
         <a

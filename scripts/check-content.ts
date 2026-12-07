@@ -27,12 +27,13 @@ import { peopleTitlesGuide } from "../lib/content/people-titles.ts";
 import { peopleTitlesGuideHi } from "../lib/content/hi/people-titles.ts";
 import { peopleComingSoon, peopleHubFactCheck, peopleIntro, recogniseRows, timelineEvents, whoToAskRows } from "../lib/content/people-hub.ts";
 import { akharaPath, akharas } from "../lib/content/akharas.ts";
-import { melaHelplines, nationalHelplines, telHref } from "../lib/content/help.ts";
+import { helpGuide, melaHelplines, melaSeva, nationalHelplines, reportChannels, telHref } from "../lib/content/help.ts";
+import { freshness, isExpired, sourcedProblems, type Sourced } from "../lib/content/sourced.ts";
 import type { Block, Guide } from "../lib/content/types.ts";
 import { parseInline, isSafeHref } from "../lib/legal/inline.ts";
 import { notices } from "../lib/legal/index.ts";
 import { buildIcs, escapeIcsText, googleCalendarUrl, nextDay } from "../lib/calendar.ts";
-import { daysBetween, istDate, nextEvent } from "../lib/countdown.ts";
+import { daysBetween, istDate, melaCountdown, nextEvent, pathProgress, splitDuration } from "../lib/countdown.ts";
 import { serializeJsonLd } from "../lib/seo.ts";
 import { locationMessage } from "../lib/location-message.ts";
 import { directionsUrl, placePath, places } from "../lib/content/places.ts";
@@ -48,7 +49,7 @@ const ISO = /^\d{4}-\d{2}-\d{2}$/;
 /** Slots each page provides (keep in sync with the page files). */
 const SLOTS: Record<string, string[]> = {
   "/snan-dates": ["snan-table"],
-  "/help": ["helplines", "share-location"],
+  "/help": ["helplines", "report-router", "share-location"],
   "/calendar": ["snan-table"],
 };
 const SNAN_DAY_SLOTS = ["snan-date"];
@@ -126,6 +127,71 @@ test("Mela-specific helplines stay empty until supplied; numbers are digits only
   }
   assert.equal(telHref("+91 81234-56789"), "tel:+918123456789");
   assert.equal(nationalHelplines.filter((h) => h.primary).length, 1, "exactly one primary helpline");
+});
+
+// ── Sourced facts (F3) ───────────────────────────────────────────────────────
+
+/** Every Sourced fact in the content. Add new ones here (facilities, updates…) as they arrive. */
+const sourcedFacts: [string, Sourced][] = [
+  ...melaHelplines.map((h): [string, Sourced] => [`melaHelplines: ${h.label}`, h]),
+  ["melaSeva", melaSeva],
+  ...reportChannels.map((c): [string, Sourced] => [`reportChannels: ${c.id}`, c.fact]),
+];
+
+test("sourced facts follow the rules and none has expired (the daily CI run catches expiry)", () => {
+  const today = istDate(Date.now());
+  for (const [name, fact] of sourcedFacts) assert.deepEqual(sourcedProblems(fact, today), [], name);
+});
+
+test("sourced-fact rules really catch bad facts", () => {
+  const today = "2027-01-20";
+  const ok: Sourced = { status: "official", source: { label: "Notice", href: "https://example.gov.in" }, checkedOn: "2027-01-10", validUntil: "2027-03-06" };
+  assert.deepEqual(sourcedProblems(ok, today), []);
+  assert.equal(sourcedProblems({ ...ok, source: null }, today).length, 1, "official without source");
+  assert.equal(sourcedProblems({ ...ok, source: { label: "x", href: "http://x.in" } }, today).length, 1, "http source");
+  assert.equal(sourcedProblems({ ...ok, checkedOn: "10/01/2027" }, today).length, 1, "bad date");
+  assert.equal(sourcedProblems({ ...ok, checkedOn: "2027-02-01" }, today).length, 1, "checked in the future");
+  assert.equal(sourcedProblems({ ...ok, validUntil: "2027-01-19" }, today).length, 1, "expired");
+  assert.equal(sourcedProblems({ ...ok, status: "field-verified", checkedOn: null }, today).length, 1, "field-verified unchecked");
+  assert.equal(sourcedProblems({ status: "unpublished", source: null, checkedOn: "2027-01-10" }, today).length, 1, "unpublished but checked");
+  assert.ok(isExpired({ ...ok, validUntil: "2027-01-19" }, today));
+  assert.ok(!isExpired({ ...ok, validUntil: "2027-01-20" }, today), "valid through the last day");
+  assert.equal(freshness({ status: "unpublished", source: null, checkedOn: null }).tone, "pending");
+});
+
+test("a Mela helpline with a number must come from an official source (High risk)", () => {
+  for (const h of melaHelplines) {
+    if (h.number === null) assert.equal(h.status, "unpublished", `${h.label}: no number means unpublished`);
+    else {
+      assert.ok(h.status === "official" || h.status === "field-verified", `${h.label}: a number needs an official source`);
+      assert.ok(h.source, `${h.label}: source required`);
+    }
+  }
+  if (melaSeva.number !== null) assert.match(melaSeva.number, /^\+?\d{3,13}$/, "Mela Seva number");
+  if (melaSeva.number || melaSeva.appUrl) assert.equal(melaSeva.status, "official", "Mela Seva details need the official notice as source");
+  if (melaSeva.appUrl) assert.match(melaSeva.appUrl, /^https:\/\//);
+});
+
+test("who-to-call cards: unique, actionable, official links only", () => {
+  const ids = reportChannels.map((c) => c.id);
+  assert.equal(new Set(ids).size, ids.length, "duplicate card id");
+  const anchors = new Set(helpGuide.sections.map((s) => s.id));
+  const officialHosts = new Set(
+    reportChannels.flatMap((c) => (c.fact.source ? [new URL(c.fact.source.href).host] : [])).concat(melaSeva.appUrl ? [new URL(melaSeva.appUrl).host] : []),
+  );
+  for (const c of reportChannels) {
+    assert.ok(c.situation && c.advice, c.id);
+    // A card with no button must still tell people what to do (Mela Seva before it's published).
+    if (c.actions.length === 0) assert.match(c.advice, /until then/i, `${c.id}: no action and no fallback advice`);
+    for (const a of c.actions) {
+      if (a.kind === "call") assert.match(a.number, /^\+?\d{3,13}$/, `${c.id}: ${a.number}`);
+      else if (a.href.startsWith("#")) assert.ok(anchors.has(a.href.slice(1)), `${c.id}: anchor ${a.href} missing on /help`);
+      else {
+        assert.match(a.href, /^https:\/\//, `${c.id}: ${a.href}`);
+        assert.ok(officialHosts.has(new URL(a.href).host), `${c.id}: ${a.href} is not one of the official sources on the cards`);
+      }
+    }
+  }
 });
 
 test("no page claims a fact check without a date and sources", () => {
@@ -244,6 +310,45 @@ test("countdown uses the date in India, not UTC", () => {
   assert.equal(nextEvent(events, "2027-01-15")?.daysLeft, 0);
   assert.equal(nextEvent(events, "2027-01-16")?.name, "b");
   assert.equal(nextEvent(events, "2027-03-01"), null);
+});
+
+test("home countdown: opens at 00:00 IST, counts to the next snan day while live, then ends", () => {
+  const edition = {
+    startDate: "2027-01-15",
+    endDate: "2027-03-06",
+    snanDays: [
+      { slug: "b", date: "2027-02-06" },
+      { slug: "a", date: "2027-01-15" },
+      { slug: "c", date: "2027-03-06" },
+    ],
+  };
+  assert.deepEqual(splitDuration(90_061_000), { days: 1, hours: 1, minutes: 1, seconds: 1 });
+  assert.deepEqual(splitDuration(-5), { days: 0, hours: 0, minutes: 0, seconds: 0 });
+
+  // 1 s before midnight IST on the opening day (= 18:29:59 UTC the day before).
+  const before = melaCountdown(Date.parse("2027-01-14T18:29:59Z"), edition);
+  assert.equal(before.phase, "before");
+  assert.deepEqual(before.phase === "before" && before.remaining, { days: 0, hours: 0, minutes: 0, seconds: 1 });
+  const early = melaCountdown(Date.parse("2026-12-07T06:30:00Z"), edition);
+  assert.equal(early.phase === "before" && early.remaining.days, 38);
+
+  const opening = melaCountdown(Date.parse("2027-01-14T18:30:00Z"), edition);
+  assert.equal(opening.phase, "live");
+  if (opening.phase === "live") {
+    assert.equal(opening.day, 1);
+    assert.equal(opening.totalDays, 51);
+    assert.equal(opening.today?.slug, "a", "snan days are sorted by date");
+    assert.equal(opening.next?.slug, "b");
+  }
+  const lastDay = melaCountdown(Date.parse("2027-03-06T12:00:00Z"), edition);
+  assert.ok(lastDay.phase === "live" && lastDay.today?.slug === "c" && lastDay.next === null);
+  assert.equal(melaCountdown(Date.parse("2027-03-06T18:30:00Z"), edition).phase, "ended");
+  assert.equal(melaCountdown(0, { ...edition, startDate: null }).phase, "unknown");
+
+  const dates = ["2027-01-15", "2027-01-25", "2027-02-04"];
+  assert.equal(pathProgress(Date.parse("2027-01-01T00:00:00Z"), dates), 0);
+  assert.equal(pathProgress(Date.parse("2027-01-19T18:30:00Z"), dates), 0.25, "half way to the 2nd of 3 dates");
+  assert.equal(pathProgress(Date.parse("2027-03-01T00:00:00Z"), dates), 1);
 });
 
 test("location message is built from validated coordinates only", () => {

@@ -289,12 +289,12 @@ const dayGuide: Guide = {
   ],
 };
 
-/** The Chronicles, in display order (the featured story first). */
-export const stories: Story[] = [
+/** The Chronicles, in display order (the featured story first). Read times are added below. */
+const storyList: Story[] = [
   {
     guide: peopleGuide,
     altName: { text: "मेले के लोग", lang: "hi" },
-    badges: ["Featured story", "About 6 min read"],
+    badges: ["Featured story"],
     tone: "forest",
     facts: [
       { icon: "count", label: "Profiles", value: "Saints, Kalpvasis, priests, boatmen, workers and travellers, each with its own page" },
@@ -308,7 +308,7 @@ export const stories: Story[] = [
   {
     guide: historyGuide,
     altName: { text: "माघ मेले का इतिहास", lang: "hi" },
-    badges: ["Chronicle", "About 5 min read"],
+    badges: ["Chronicle"],
     tone: "maroon",
     facts: [
       { icon: "knownFrom", label: "Oldest eyewitness account", value: "Xuanzang, about 643 CE, at King Harsha's assembly at Prayag" },
@@ -323,7 +323,7 @@ export const stories: Story[] = [
   {
     guide: dayGuide,
     altName: { text: "मेले में एक दिन", lang: "hi" },
-    badges: ["Chronicle", "About 4 min read"],
+    badges: ["Chronicle"],
     tone: "sand",
     facts: [
       { icon: "when", label: "Before sunrise", value: "The first dip and arghya to the sun" },
@@ -335,6 +335,25 @@ export const stories: Story[] = [
     courtesies: null,
   },
 ];
+
+/** Words in a story's visible text (lead, chapters, FAQ), markup removed. */
+export function storyWords(g: Guide): number {
+  const blockText = g.sections.flatMap((sec) =>
+    sec.blocks.flatMap((b) => {
+      if (b.type === "p" || b.type === "callout") return [b.text, b.type === "callout" ? (b.title ?? "") : ""];
+      if (b.type === "ul" || b.type === "ol" || b.type === "checklist") return b.items;
+      if (b.type === "table") return [...b.head, ...b.rows.flat()];
+      return [];
+    }),
+  );
+  const text = [g.lead, ...blockText, ...g.faqs.flatMap((f) => [f.q, f.a])].join(" ").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\*\*/g, "");
+  return text.split(/\s+/).filter(Boolean).length;
+}
+
+/** Minutes to read at 200 words a minute, at least 1. Counted from the text, never typed in. */
+export const readMinutes = (g: Guide): number => Math.max(1, Math.ceil(storyWords(g) / 200));
+
+export const stories: Story[] = storyList.map((s) => ({ ...s, badges: [...s.badges, `About ${readMinutes(s.guide)} min read`] }));
 
 export const storyGuides: Guide[] = stories.map((s) => s.guide);
 

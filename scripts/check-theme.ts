@@ -15,35 +15,45 @@ const TOKENS = [
 ] as const;
 type Tokens = Record<string, string>;
 
-/** Walks the stylesheet and collects custom properties per selector, light vs dark media. */
+/**
+ * Walks the stylesheet and collects custom properties per selector, light vs dark. Dark =
+ * inside `@variant dark { … }` (the theme switch, docs/features/theme-switch.md) or inside a
+ * prefers-color-scheme: dark media block. Each nesting level keeps its own declarations.
+ */
 function parseBlocks(css: string): { selector: string; dark: boolean; vars: Tokens }[] {
   const out: { selector: string; dark: boolean; vars: Tokens }[] = [];
   const clean = css.replace(/\/\*[\s\S]*?\*\//g, "");
-  const stack: string[] = [];
-  let prelude = "";
-  let body = "";
+  const stack: { prelude: string; body: string }[] = [];
+  let text = "";
   for (const ch of clean) {
     if (ch === "{") {
-      stack.push(prelude.trim());
-      prelude = "";
-      body = "";
+      stack.push({ prelude: text.trim(), body: "" });
+      text = "";
     } else if (ch === "}") {
-      const selector = stack.pop() ?? "";
+      const top = stack.pop();
+      if (!top) continue;
+      top.body += text;
+      text = "";
       const vars: Tokens = {};
-      for (const m of body.matchAll(/--([a-z-]+)\s*:\s*([^;]+);/g)) vars[m[1]] = m[2].trim().toLowerCase();
-      if (Object.keys(vars).length) out.push({ selector, dark: stack.some((s) => s.includes("prefers-color-scheme: dark")), vars });
-      body = "";
-      prelude = "";
+      for (const m of top.body.matchAll(/--([a-z-]+)\s*:\s*([^;]+);/g)) vars[m[1]] = m[2].trim().toLowerCase();
+      if (!Object.keys(vars).length) continue;
+      const variant = top.prelude === "@variant dark";
+      const selector = variant ? (stack.at(-1)?.prelude ?? "") : top.prelude;
+      const dark = variant || stack.some((s) => s.prelude.includes("prefers-color-scheme: dark"));
+      out.push({ selector, dark, vars });
     } else {
-      prelude += ch;
-      body += ch;
-      if (ch === ";") prelude = "";
+      text += ch;
+      if (ch === ";") {
+        if (stack.length) stack[stack.length - 1].body += text;
+        text = "";
+      }
     }
   }
   return out;
 }
 
-const blocks = parseBlocks(readFileSync(new URL("../app/globals.css", import.meta.url), "utf8"));
+const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
+const blocks = parseBlocks(css);
 const block = (selector: string, dark: boolean) => blocks.find((b) => b.selector === selector && b.dark === dark)?.vars;
 const sel = (id: PaletteId) => (id === "classic" ? ":root" : `html[data-palette="${id}"]`);
 
@@ -96,6 +106,22 @@ test("every palette has a complete light and dark token block", () => {
       assert.match(dark[t] ?? "", /^#[0-9a-f]{6}$/, `${id} dark --${t}`);
     }
   }
+});
+
+/** Theme switch (docs/features/theme-switch.md): header override + device fallback. */
+test("dark variant follows the theme switch and the device setting", async () => {
+  const { THEME_INIT_SCRIPT, THEME_KEY } = await import("../lib/theme/color-scheme.ts");
+  assert.match(css, /@custom-variant dark \{/, "custom dark variant defined");
+  assert.match(css, /\[data-theme="dark"\]/, "forced dark selector");
+  assert.match(css, /html:not\(\[data-theme="light"\]\)/, "forced light beats the device setting");
+  // Without JS the device setting still applies: no dark token block may need data-theme only.
+  assert.ok(!/@media \(prefers-color-scheme: dark\)\s*\{\s*(:root|html\[data-palette)/.test(css), "dark tokens use @variant dark");
+  assert.ok(THEME_INIT_SCRIPT.includes(JSON.stringify(THEME_KEY)), "init script reads THEME_KEY");
+  // Only the two known values can reach the attribute.
+  assert.match(THEME_INIT_SCRIPT, /t==="light"\|\|t==="dark"/);
+  const { cookieCategories } = await import("../lib/consent/cookie-registry.ts");
+  const necessary = cookieCategories.find((c) => c.id === "necessary")!;
+  assert.ok(necessary.items.some((i) => i.name === THEME_KEY), "mm_theme listed in the Cookie Policy");
 });
 
 test("theme-color / manifest colours match the CSS", () => {

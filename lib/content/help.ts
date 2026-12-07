@@ -6,6 +6,7 @@
 import { melaEdition } from "./edition.ts";
 import type { Guide } from "./types.ts";
 import { sections } from "./sections.ts";
+import type { Sourced } from "./sourced.ts";
 
 export type Helpline = {
   /** Digits only (plus an optional leading +): used for the tel: link. */
@@ -29,21 +30,160 @@ export const nationalHelplines: Helpline[] = [
   { number: "1930", label: "Cyber fraud helpline", description: "If you were cheated online or by a fake booking." },
 ];
 
-export type MelaHelpline = { label: string; description: string; number: string | null };
+export type MelaHelpline = { label: string; description: string; number: string | null } & Sourced;
+
+/** Mela-specific facts end with this edition (null until the official dates are known). */
+const EDITION_END = melaEdition.endDate;
 
 /**
- * Numbers set up by the Mela administration for this edition. Fill from the official notice;
+ * Numbers set up by the Mela administration for this edition. Fill from the official notice:
+ * set `number`, `status: "official"`, `source` (the notice) and `checkedOn` after a test call.
+ * High risk: a wrong number is a safety incident — two-person review in the PR (plan §5.2).
  * null renders as "to be added from the official notice".
  */
+const unpublished = { status: "unpublished", source: null, checkedOn: null, validUntil: EDITION_END } as const;
 export const melaHelplines: MelaHelpline[] = [
-  { label: "Mela police control room", description: "Police help inside the Mela area.", number: null },
-  { label: "Lost and found (Khoya-Paya) centre", description: "Report or find a lost person.", number: null },
-  { label: "Mela central hospital", description: "Medical help inside the Mela area.", number: null },
+  { label: "Mela police control room", description: "Police help inside the Mela area.", number: null, ...unpublished },
+  { label: "Lost and found (Khoya-Paya) centre", description: "Report or find a lost person.", number: null, ...unpublished },
+  { label: "Mela central hospital", description: "Medical help inside the Mela area.", number: null, ...unpublished },
 ];
+
+/**
+ * Mela Seva: the Mela administration's complaint service (2,279 complaints in 2026, most about
+ * water, sanitation and power). Its app link and helpline come from the official notice only
+ * (owner-todo 2026-12-07); until then the "camp problem" card gives the fallback advice.
+ */
+export const melaSeva: { appUrl: string | null; number: string | null } & Sourced = {
+  appUrl: null,
+  number: null,
+  ...unpublished,
+};
 
 export function telHref(number: string): string {
   return `tel:${number.replace(/[^\d+]/g, "")}`;
 }
+
+// ── Who to call, where to report (problem-solution-map N-1) ──────────────────────────────
+// We route each situation to the official service that can act on it. We never take
+// complaints or missing-person reports ourselves (solution-plan §6).
+
+export type ReportAction = { kind: "call"; number: string; label: string } | { kind: "link"; href: string; label: string };
+
+export type ReportChannel = {
+  id: string;
+  icon: "danger" | "lost" | "woman" | "camp" | "fraud" | "phone" | "train" | "blood" | "suspicious";
+  situation: string;
+  /** Plain text: what to do, in order. */
+  advice: string;
+  actions: ReportAction[];
+  /** Provenance of the main channel on the card. */
+  fact: Sourced;
+};
+
+const SRC = {
+  e112: { label: "112 India", href: "https://112.gov.in" },
+  cyber: { label: "National Cyber Crime Reporting Portal", href: "https://cybercrime.gov.in" },
+  sanchar: { label: "Sanchar Saathi (Department of Telecommunications)", href: "https://sancharsaathi.gov.in" },
+  rail: { label: "Rail Madad (Indian Railways)", href: "https://railmadad.indianrailways.gov.in" },
+  blood: { label: "e-RaktKosh (Ministry of Health)", href: "https://eraktkosh.mohfw.gov.in" },
+  upPolice: { label: "Uttar Pradesh Police", href: "https://uppolice.gov.in" },
+} as const;
+
+/** A national number from the list above, so a number is typed in exactly one place. */
+function call(number: string): ReportAction {
+  const h = nationalHelplines.find((x) => x.number === number);
+  if (!h) throw new Error(`Helpline ${number} is not in nationalHelplines`);
+  return { kind: "call", number: h.number, label: `Call ${h.number}` };
+}
+
+const official = (source: { label: string; href: string }): Sourced => ({ status: "official", source, checkedOn: null });
+
+function melaSevaActions(): ReportAction[] {
+  const actions: ReportAction[] = [];
+  if (melaSeva.number) actions.push({ kind: "call", number: melaSeva.number, label: `Call Mela Seva ${melaSeva.number}` });
+  if (melaSeva.appUrl) actions.push({ kind: "link", href: melaSeva.appUrl, label: "Open Mela Seva" });
+  return actions;
+}
+
+export const reportChannels: ReportChannel[] = [
+  {
+    id: "danger",
+    icon: "danger",
+    situation: "Someone is hurt, in danger, or there's a fire",
+    advice: "Call 112. It connects to police, fire and ambulance. For an ambulance you can also call 108.",
+    actions: [call("112"), call("108")],
+    fact: official(SRC.e112),
+  },
+  {
+    id: "lost",
+    icon: "lost",
+    situation: "Someone in your group is lost",
+    advice:
+      "Go to your meeting point first. Then go to the nearest lost-and-found (Khoya-Paya) centre or police post and ask for an announcement. For a child, also call 1098. The Mela's own Khoya-Paya numbers will be added here from the official notice.",
+    actions: [{ kind: "link", href: "#lost-person", label: "What to do, step by step" }, call("1098"), call("112")],
+    fact: melaHelplines[1],
+  },
+  {
+    id: "woman",
+    icon: "woman",
+    situation: "A woman is harassed or feels unsafe",
+    advice: "Call 1090, the Uttar Pradesh Women Power Line, or 181. If she is in danger right now, call 112.",
+    actions: [call("1090"), call("181"), call("112")],
+    fact: official(SRC.upPolice),
+  },
+  {
+    id: "camp",
+    icon: "camp",
+    situation: "Tent, power, water, toilet or garbage problem",
+    advice:
+      "These are fixed by the Mela administration through Mela Seva, its complaint service. Its link and number will be added here from the official notice. Until then, tell your camp operator or the nearest Mela help desk or police post.",
+    actions: melaSevaActions(),
+    fact: melaSeva,
+  },
+  {
+    id: "fraud",
+    icon: "fraud",
+    situation: "Cheated by a fake booking, payment request or call",
+    advice:
+      "Call 1930 at once: the sooner you call, the better the chance of stopping the money. Then report it online. Never share an OTP with anyone, even someone who says they are police or have found a family member.",
+    actions: [call("1930"), { kind: "link", href: SRC.cyber.href, label: "Report on cybercrime.gov.in" }],
+    fact: official(SRC.cyber),
+  },
+  {
+    id: "phone",
+    icon: "phone",
+    situation: "Phone or documents lost or stolen",
+    advice:
+      "Tell the nearest police post. Ask your mobile operator to block the SIM, then block the phone on Sanchar Saathi, the Government of India service, so no one else can use it.",
+    actions: [{ kind: "link", href: SRC.sanchar.href, label: "Block a lost phone (Sanchar Saathi)" }],
+    fact: official(SRC.sanchar),
+  },
+  {
+    id: "train",
+    icon: "train",
+    situation: "Problem on a train or at a station",
+    advice: "Call 139 or use Rail Madad for help, safety and complaints on Indian Railways.",
+    actions: [call("139"), { kind: "link", href: SRC.rail.href, label: "Open Rail Madad" }],
+    fact: official(SRC.rail),
+  },
+  {
+    id: "blood",
+    icon: "blood",
+    situation: "Blood needed urgently",
+    advice:
+      "Ask the treating hospital's blood bank first. e-RaktKosh, the Government of India blood bank portal, shows which blood banks near you have stock.",
+    actions: [{ kind: "link", href: SRC.blood.href, label: "Find blood on e-RaktKosh" }],
+    fact: official(SRC.blood),
+  },
+  {
+    id: "suspicious",
+    icon: "suspicious",
+    situation: "Suspicious object or activity",
+    advice: "Don't touch it. Move people away, then call 112 or tell the nearest police post.",
+    actions: [call("112")],
+    fact: official(SRC.e112),
+  },
+];
 
 export const helpGuide: Guide = {
   path: "/help",
@@ -54,7 +194,7 @@ export const helpGuide: Guide = {
   description:
     "Emergency numbers for the Magh Mela, Prayagraj, what to do if someone in your group is lost, how to share your location, and safe bathing and medical tips.",
   lead: "In any emergency, call **112**. It connects to police, fire and ambulance. If someone in your group is lost, go to the nearest police post or lost-and-found centre and ask for an announcement. Below are the helplines to save, a button to share your location, and what to do in common situations.",
-  updated: "2026-12-06",
+  updated: "2026-12-07",
   factCheck: {
     checkedOn: null,
     sources: [
@@ -68,6 +208,17 @@ export const helpGuide: Guide = {
       id: "emergency-numbers",
       heading: "Emergency numbers",
       blocks: [{ type: "slot", name: "helplines" }],
+    },
+    {
+      id: "who-to-call",
+      heading: "Who to call, where to report",
+      blocks: [
+        {
+          type: "p",
+          text: "Find your situation below. Each card shows the official service that can act on it. We are an independent guide: we don't take complaints or missing-person reports ourselves, so nothing gets stuck with us on the way.",
+        },
+        { type: "slot", name: "report-router" },
+      ],
     },
     {
       id: "share-location",

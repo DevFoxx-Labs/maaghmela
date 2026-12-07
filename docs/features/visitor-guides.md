@@ -59,12 +59,27 @@ flowchart LR
 
 **Help page:**
 1. A large **Call 112** button sits near the top (tap to call on phones), then the other national helplines.
-2. **Mela helplines** (police control room, lost & found centre, central hospital) say "To be added from the official Mela notice" until filled.
-3. **Share my location:**
+2. **Mela helplines** (police control room, lost & found centre, central hospital) say "To be added from the official Mela notice" until filled. Once filled, each number shows its source under it ("Official source · checked 12 Jan 2027 · Mela notice").
+3. **Who to call, where to report** (added 2026-12-07; plan item N-1). There is one card per situation. Each card says what to do, gives one-tap buttons to the official service, and ends with a small stamp saying where that fact comes from:
+
+   | Situation | Goes to |
+   |---|---|
+   | Hurt, danger, fire | 112, 108 |
+   | Someone lost | the step-by-step section on the same page, 1098, 112 (Mela Khoya-Paya numbers once official) |
+   | Woman harassed or unsafe | 1090, 181, 112 |
+   | Tent, power, water, toilet, garbage | **Mela Seva** (link and number once official). Until then: camp operator, Mela help desk or police post |
+   | Fake booking or payment | 1930, cybercrime.gov.in |
+   | Phone or documents lost | police post, mobile operator, Sanchar Saathi (block the phone) |
+   | Train or station | 139, Rail Madad |
+   | Blood needed | hospital blood bank, e-RaktKosh |
+   | Suspicious object | 112 |
+
+   We never take complaints or missing-person reports ourselves; every card hands over to the official service. Each card has an anchor (`/help#report-camp`, `#report-lost`…) for posters and QR codes.
+4. **Share my location:**
    - the visitor taps the button and the browser asks for permission;
    - the phone builds a message with a Google Maps link and opens the phone's share sheet (WhatsApp, SMS…), or shows the message with a **Copy** button.
    - **Nothing is sent to our server.** It works only on our own pages (`Permissions-Policy: geolocation=(self)`).
-4. Steps for a lost person, medical help, safe bathing and fraud reporting (1930).
+5. Steps for a lost person, medical help, safe bathing and fraud reporting (1930).
 
 On phones, "On this page" is collapsed so the first section (e.g. Call 112) stays near the top.
 
@@ -97,7 +112,9 @@ On phones, "On this page" is collapsed so the first section (e.g. Call 112) stay
 | Snan dates, Mela start/end | `lib/content/edition.ts` (`bathingDates`, `startDate`, `endDate`) | "To be confirmed"; no countdown, calendar links or `.ics` | Dates, weekday, countdown, calendar links. **Now filled:** start/end official, snan days provisional |
 | Source of start/end | `edition.ts` `sourceNotice`, `sourceUrl`, `checkedOn` | **Required** as soon as any date is set; `pnpm check:content` fails otherwise | Listed under "Sources" as "(Mela start and end dates)"; whole-Mela Event schema. Now: Incredible India page, checked 2026-12-06 |
 | Snan-day status | `edition.ts` `bathingDatesStatus`, `bathingSourceNotice`, `bathingSourceUrl` | `"provisional"`: "Provisional" labels, no snan Event schema, no "Checked on" | `"official"` (needs both source fields, checked): labels gone, notice first under Sources, "Checked on …", snan Events |
-| Mela helplines | `lib/content/help.ts` `melaHelplines[].number` | "To be added from the official Mela notice" | Tap-to-call number |
+| Mela helplines | `lib/content/help.ts` `melaHelplines[]`: set `number`, `status: "official"`, `source` (the notice) and `checkedOn` (after a test call). **High risk**: two-person review in the PR | "To be added from the official Mela notice"; `check:content` fails if a number is set without an official source | Tap-to-call number with a source stamp |
+| Mela Seva (complaint service) | `lib/content/help.ts` `melaSeva`: `appUrl`, `number`, `status: "official"`, `source` | "Camp problem" card explains the fallback (operator, help desk, police post) | "Call Mela Seva" / "Open Mela Seva" buttons on the card |
+| Expiry of Mela facts | `validUntil` on every Mela-specific fact (= Mela end date) | — | After that date the daily CI run fails until an editor updates the facts for the next edition |
 | Per-page fact check | each guide's `factCheck.checkedOn` | "We are still checking these details…" | "Checked on <date> against official sources" |
 | Site origin for sitemap/canonical | env `SITE_URL` | URLs use `http://localhost:3000` | Real URLs |
 | Support contact | env `SUPPORT_PHONE`, `SUPPORT_WHATSAPP`, `SUPPORT_HOURS` | No Call/WhatsApp buttons anywhere | Buttons on `/help` and in the footer. Only `+91` + 10-digit numbers are accepted; anything else counts as unset |
