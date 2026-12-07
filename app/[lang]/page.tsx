@@ -49,7 +49,7 @@ export default async function HomePage() {
       <div aria-hidden="true" className="mm-progress" />
       <HeroSection hero={home.hero} />
       <QuickAccess items={home.quickAccess} label={t.home.quickAccessLabel} />
-      <MelaCountdown t={t} intl={info.intl} plan={home.planVisit} />
+      <MelaCountdown t={t} intl={info.intl} />
       <WorldsSection intro={home.worldsIntro} worlds={home.worlds} listLabel={t.chrome.worldsOfMela} />
       <InterestBand
         interests={home.interests}

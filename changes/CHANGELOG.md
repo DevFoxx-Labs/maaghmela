@@ -1,5 +1,18 @@
 # Change log
 
+## 2026-12-08 — Countdown redesigned as a slim flip-clock strip
+
+**What:** owner feedback on the countdown band ("doesn't look good, redesign it, take a reference, keep the height to a minimum"). The 21st.dev MCP was not connected in this session, so no catalog component was used; the design follows the common split-flap countdown-strip pattern. [Feature doc](../docs/features/home-page.md) · DESIGN.md §4.3a.
+- **Height:** about 470 → about 157 px at 1440 px (one row); at 1024 px about 220 px (two rows); phones stacked and centred.
+- Split-flap digit cards (hinge line, darker top half) that flip down when a digit changes; blinking saffron colons; a soft saffron aura behind the clock. The large tiles, sun, sparks, star field and river ripple are gone.
+- The six-column snan path became a six-dot rail under the clock (links, name and date in `title` and for screen readers) plus a "next snan day" chip. The provisional note stays.
+- One button (Snan Parva Calendar); the Handbook button was dropped. The unused `home.countdown.cta` string was removed from all 23 language files.
+- Pause button now small, beside the seconds (hit area enlarged to 52 px).
+
+**Verified:** `tsc --noEmit`, `pnpm lint` clean; `pnpm check` all pass. Headless Chrome on the dev server at 1440, 1024 and 500 px (dark device theme): clock ticks, flip animation caught mid-turn, no overlap after fixing a squeezed title at 1440 px (right column given a fixed 25rem width).
+
+**Not verified:** 320–390 px (headless Chrome on Windows won't go narrower than about 500 px), light theme, RTL, Firefox/Safari, reduced motion in a browser, Lighthouse. Still gap G-33.
+
 ## 2026-12-08 — "Explore by Interest" redesigned; header fits 320 px
 
 **What:** owner requests ("redesign explore by interest section of landing page", "header overflow भी fix कर दो"). Design: [DESIGN.md §4.5](../docs/design/DESIGN.md); feature doc: [home-page.md](../docs/features/home-page.md).

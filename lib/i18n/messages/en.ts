@@ -245,7 +245,6 @@ export const en = {
       resume: "Resume countdown",
       pathLabel: "The six main snan days",
       provisional: "Snan dates are provisional (Hindu panchang) until the official Mela notice.",
-      cta: "Open the {snan}",
       /** Same order as SNAN_SLUGS in lib/content/edition.ts. */
       snanNames: [
         "Makar Sankranti",

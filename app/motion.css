@@ -551,206 +551,172 @@
   }
 }
 
-/* ───────────── Countdown band (DESIGN.md §4.3a) ─────────────
-   Static base: night sky, a sun glow on the horizon, digit tiles, a snan path with a fill line.
-   Motion: digits roll in when they change, diya sparks rise, the sun breathes and the next snan
-   node pings (time loops, paused by the band's pause button and while off screen); the sun
-   rises and the path fills as the band scrolls in. */
-@keyframes mm-digit-in {
-  from { opacity: 0; transform: translateY(-75%); }
+/* ───────────── Countdown strip (DESIGN.md §4.3a) ─────────────
+   One slim row: split-flap digit cards, a six-dot snan rail, the next snan day.
+   Motion: a changed digit flips down from the hinge, the colons blink, a soft saffron aura
+   breathes behind the clock and the next snan dot pings (time loops, stopped by the strip's
+   pause button and while off screen); the rail fills as the strip scrolls in. */
+@keyframes mm-flip {
+  from { opacity: 0.2; transform: perspective(240px) rotateX(-92deg); }
   to { opacity: 1; transform: none; }
 }
-@keyframes mm-ember {
-  0% { opacity: 0; transform: translate3d(0, 0, 0) scale(1); }
-  12% { opacity: 0.95; }
-  75% { opacity: 0.6; }
-  100% { opacity: 0; transform: translate3d(var(--dx), -78cqh, 0) scale(0.35); }
+@keyframes mm-blink {
+  0%, 100% { opacity: 0.85; }
+  50% { opacity: 0.25; }
 }
-@keyframes mm-glow {
-  from { opacity: 0.75; transform: scale(0.96); }
-  to { opacity: 1; transform: scale(1.04); }
+@keyframes mm-aura {
+  from { opacity: 0.7; transform: translate(-50%, -50%) scale(0.92); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
 }
-@keyframes mm-count-sun {
-  from { opacity: 0.35; transform: translate(-50%, 38%) scale(0.8); }
-  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
-}
-@keyframes mm-count-fill {
+@keyframes mm-rail-fill {
   from { transform: scaleX(0); }
   to { transform: scaleX(var(--fill, 0)); }
 }
 
-.mm-count-sky {
+/* Saffron light behind the clock, like dawn over the river. */
+.mm-count-aura {
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  opacity: 0.55;
-  pointer-events: none;
-  background:
-    radial-gradient(1px 1px at 12% 18%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 27% 42%, #fff 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 44% 12%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 63% 30%, #fff 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 79% 16%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 91% 38%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 6% 64%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 55% 56%, #fff 50%, transparent 51%);
-}
-.mm-count-sun {
-  position: absolute;
-  inset-inline-start: 50%;
-  bottom: -46%;
-  z-index: -1;
-  width: min(120vw, 70rem);
-  aspect-ratio: 1;
-  transform: translate(-50%, 0);
-  pointer-events: none;
-}
-[dir="rtl"] .mm-count-sun {
-  inset-inline-start: auto;
   left: 50%;
-}
-.mm-count-glow {
-  position: absolute;
-  inset: 0;
+  top: 50%;
+  z-index: -1;
+  width: min(60rem, 140vw);
+  height: 22rem;
+  transform: translate(-50%, -50%);
   border-radius: 50%;
   background: radial-gradient(
-    circle,
-    color-mix(in oklab, var(--saffron) 55%, transparent) 0%,
-    color-mix(in oklab, var(--saffron) 22%, transparent) 28%,
-    transparent 60%
+    closest-side,
+    color-mix(in oklab, var(--saffron) 26%, transparent),
+    color-mix(in oklab, var(--saffron) 8%, transparent) 55%,
+    transparent
   );
+  pointer-events: none;
 }
-.mm-count-tile {
+
+/* Split-flap card: darker top half, lighter bottom half, a hinge line across the middle. */
+.mm-flap {
   position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(1.75rem, 7.4vw, 2.625rem);
+  height: clamp(2.375rem, 10vw, 3.5rem);
   overflow: hidden;
-  border-radius: 0.75rem;
-  border: 1px solid rgb(255 255 255 / 0.15);
-  background: rgb(255 255 255 / 0.06);
-  padding: 0.875rem 0.125rem 0.875rem;
-  text-align: center;
+  border-radius: 0.375rem;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.1) 0 50%, rgb(255 255 255 / 0.15) 50% 100%);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.12),
+    0 6px 14px -6px rgb(0 0 0 / 0.6);
+  font-family: var(--font-serif);
+  font-size: clamp(1.375rem, 6vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
-.mm-count-tile.is-lead {
-  border-color: color-mix(in oklab, var(--saffron) 65%, transparent);
-  background: color-mix(in oklab, var(--saffron) 14%, transparent);
-  box-shadow: 0 0 32px -8px color-mix(in oklab, var(--saffron) 70%, transparent);
-}
-.mm-digit-slot {
-  display: inline-block;
-  overflow: hidden;
-  padding-block: 0.08em;
-}
-.mm-digit {
-  display: inline-block;
-}
-/* How much of the hour / minute is left: a saffron line along the tile's foot. */
-.mm-count-bar {
+.mm-flap::after {
+  content: "";
   position: absolute;
-  inset: auto 0 0 0;
-  height: 2px;
-  background: var(--saffron);
-  transform-origin: 0 50%;
-  transform: scaleX(var(--p, 0));
+  inset: 50% 0 auto;
+  height: 1px;
+  background: rgb(0 0 0 / 0.45);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.06);
 }
-.mm-count-track {
-  display: none;
+.mm-flip {
+  display: block;
+  transform-origin: 50% 100%;
 }
-@media (width >= 48rem) {
-  /* Runs from the first node's centre to the last one's (6 equal columns). */
-  .mm-count-track {
-    display: block;
-    position: absolute;
-    top: 0.75rem;
-    inset-inline: calc(100% / 12);
-    height: 2px;
-    background: rgb(255 255 255 / 0.2);
-  }
+.mm-colon {
+  padding-top: clamp(0.4rem, 1.6vw, 0.6rem);
+  font-family: var(--font-serif);
+  font-size: clamp(1.125rem, 4.5vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--saffron);
 }
-.mm-count-fill {
+
+/* Snan rail: six dots on a hairline that fills up to today. */
+.mm-rail-track {
+  position: absolute;
+  inset-inline-start: 0.75rem;
+  top: 50%;
+  height: 1px;
+  background: rgb(255 255 255 / 0.2);
+}
+.mm-rail-fill {
   display: block;
   height: 100%;
-  background: linear-gradient(90deg, color-mix(in oklab, var(--saffron) 40%, transparent), var(--saffron));
+  background: var(--saffron);
   transform-origin: 0 50%;
   transform: scaleX(var(--fill, 0));
 }
-[dir="rtl"] .mm-count-fill {
+[dir="rtl"] .mm-rail-fill {
   transform-origin: 100% 50%;
-  background: linear-gradient(270deg, color-mix(in oklab, var(--saffron) 40%, transparent), var(--saffron));
 }
-.mm-count-node {
+/* 44 px hit area around each 24 px dot link. */
+.mm-rail-dot {
   position: relative;
-  z-index: 1;
-  width: 1rem;
-  height: 1rem;
-  margin-top: 0.25rem;
-  border-radius: 9999px;
-  border: 2px solid rgb(255 255 255 / 0.65);
-  background: color-mix(in oklab, var(--forest-deep) 42%, black);
 }
-.mm-count-node.is-done {
-  border-color: var(--saffron);
-  background: var(--saffron);
-}
-.mm-count-node.is-next {
-  border-color: var(--saffron);
-  box-shadow: 0 0 0 4px color-mix(in oklab, var(--saffron) 30%, transparent);
-}
-.mm-count-node::after {
+.mm-rail-dot::before {
   content: "";
   position: absolute;
-  inset: -2px;
-  border-radius: 9999px;
-  border: 2px solid var(--saffron);
-  opacity: 0;
+  inset: -10px;
 }
-.mm-embers {
+.mm-rail-node {
+  position: relative;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: color-mix(in oklab, var(--forest-deep) 38%, black);
+  box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.55);
+  transition: transform 150ms;
+}
+.mm-rail-dot:hover .mm-rail-node {
+  transform: scale(1.4);
+}
+.mm-rail-node.is-done {
+  background: var(--saffron);
+  box-shadow: 0 0 0 1.5px var(--saffron);
+}
+.mm-rail-node.is-next,
+.mm-live-dot {
+  background: var(--saffron);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--saffron) 35%, transparent);
+}
+.mm-live-dot {
+  position: relative;
+  width: 0.5rem;
+  height: 0.5rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+}
+.mm-rail-node.is-next::after,
+.mm-live-dot::after {
+  content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-  container-type: size;
-  display: none;
-}
-.mm-ember {
-  position: absolute;
-  bottom: -4px;
-  inset-inline-start: var(--x);
-  width: 4px;
-  height: 4px;
   border-radius: 9999px;
-  background: #ffcf6e;
-  box-shadow: 0 0 8px 2px rgb(255 170 60 / 0.75);
+  border: 1.5px solid var(--saffron);
   opacity: 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .mm-embers { display: block; }
-  @media (width < 48rem) {
-    .mm-ember:nth-child(even) { display: none; }
-  }
-  .mm-ember { animation: mm-ember var(--d) linear var(--delay) infinite; }
-  .mm-count-glow { animation: mm-glow 5s ease-in-out infinite alternate; }
-  .mm-count-node.is-next::after { animation: mm-pulse 2.2s ease-out infinite; }
-  .mm-digit { animation: mm-digit-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-  .mm-count-bar { transition: transform 0.9s linear; }
-  .mm-count-fill { transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .mm-flip { animation: mm-flip 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .mm-colon { animation: mm-blink 2s ease-in-out infinite; }
+  .mm-count-aura { animation: mm-aura 6s ease-in-out infinite alternate; }
+  .mm-rail-node.is-next::after,
+  .mm-live-dot::after { animation: mm-pulse 2.2s ease-out infinite; }
+  .mm-rail-fill { transition: transform 1s cubic-bezier(0.2, 0.7, 0.2, 1); }
   /* Pause button, off screen, and the server render (before JS): every loop stops. */
-  .mm-count:not([data-playing="true"]) .mm-ember,
-  .mm-count:not([data-playing="true"]) .mm-count-glow,
-  .mm-count:not([data-playing="true"]) .mm-count-node::after {
+  .mm-count:not([data-playing="true"]) .mm-colon,
+  .mm-count:not([data-playing="true"]) .mm-count-aura,
+  .mm-count:not([data-playing="true"]) .mm-rail-node.is-next::after,
+  .mm-count:not([data-playing="true"]) .mm-live-dot::after {
     animation-play-state: paused;
   }
 
   @supports (animation-timeline: view()) {
-    .mm-count-sun {
-      animation: mm-count-sun linear both;
+    .mm-rail-fill {
+      animation: mm-rail-fill linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 50%;
-    }
-    .mm-count-fill {
-      animation: mm-count-fill linear both;
-      animation-timeline: view();
-      animation-range: entry 60% cover 60%;
+      animation-range: entry 40% cover 45%;
     }
   }
 }

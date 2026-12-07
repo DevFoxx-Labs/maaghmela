@@ -282,13 +282,13 @@ Order from top to bottom, with the mockup's approximate desktop height.
 - **Hover:** the icon lifts 2 px and the label gets a saffron underline.
 - **Mobile:** a 3 × 2 grid with no vertical dividers and a hairline grid instead. Tap targets are at least 48 px.
 
-### 4.3a Countdown band "The Sangam is calling" (added 2026-12-07)
-- Full-bleed night band (`--forest-deep` mixed 42 % with black) with faint stars, a saffron sun glow rising from the bottom edge, drifting diya sparks and the river ripple (`mm-waves`).
-- **Left:** eyebrow "MAGH MELA {year}" with rule, H2 "The Sangam is calling" (word by word), a one-line status ("Until the Mela opens…" / "Day n of N…" / "has ended"), then an `inverse` button (Snan Parva Calendar) and a `ghost-inverse` button (Handbook).
-- **Right:** target line (`Calendar03Icon` + date) with a round pause button (`size-11`), then four tiles in one row at every width (Days · Hours · Minutes · Seconds; serif, tabular figures, `clamp(1.75rem,7vw,3.5rem)`). The Days tile is the lead (saffron border and glow). Hours/minutes/seconds tiles carry a 2 px saffron line showing what is left of that unit. The tiles are `dir="ltr"` in RTL languages.
-- **Below:** the six snan days as a path (6 columns ≥ 768 px; 3 / 2 columns below, without the line). Past = filled saffron node, next = ringed node that pings, line fills to today. Provisional note under it while the snan dates are provisional.
-- **Data:** opening date and snan days only from `lib/content/edition.ts`; the countdown targets 00:00 IST. Band hidden while the dates are `null`.
-- **Motion** (§7): digits roll in on change; tiles `mm-pop`; sun rise and path fill are scroll-linked; sparks, glow and ping are time loops that stop with the band's pause button and while the band is off screen. Reduced motion: no sparks, no rolling, no glow, static fill.
+### 4.3a Countdown strip "The Sangam is calling" (added 2026-12-07, slimmed 2026-12-08)
+- **One slim strip, not a section** (owner: "minimum height"): about 160 px on desktop, about 300 px on phones. Night band (`--forest-deep` mixed 38 % with black), hairline borders top and bottom, a soft saffron aura behind the clock.
+- **≥ 1280 px, one row:** title block (saffron eyebrow "MAGH MELA {year}" with rule, serif h3-size H2, one status line) · split-flap clock · next snan chip + "Snan Parva Calendar" button (`inverse`, `sm`) with the provisional note under them (25rem column). **768–1279 px:** title + clock, then a row with the note, chip and button. **< 768 px:** everything centred and stacked.
+- **Clock:** one split-flap card per digit (darker top half, hinge line), saffron colons, small uppercase unit labels; `dir="ltr"` in RTL languages. A small round pause button sits after the seconds (44 px hit area).
+- **Snan rail:** six 8 px dots on a hairline under the clock (links with name + date in `title` and for screen readers); past dots saffron, the next one pings; the line fills up to today. The chip names the next snan day.
+- **Data:** opening date and snan days only from `lib/content/edition.ts`; the countdown targets 00:00 IST. Strip hidden while the dates are `null`.
+- **Motion** (§7): a changed digit flips down from the hinge; colons blink; aura breathes; next dot pings; rail fills on scroll. Loops stop with the pause button and while off screen; none with reduced motion.
 
 ### 4.4 "The many worlds of Magh Mela" (~ 200 px)
 - **Desktop:** the intro column takes 3 of 12 columns and the 4 world cards take 9.
@@ -387,7 +387,7 @@ On `--forest-deep`, with text in `--forest-ink`.
 | `WorldCard` | Server | Image card with scrim and arrow ring |
 | `InterestBand` / `InterestChip` | Server | |
 | `DayAtTheMela` | Server | Pinned scroll story (§4.5a); CSS only, static grid fallback |
-| `MelaCountdown` + `CountdownBoard` | Server + client island | Countdown band (§4.3a); the clock runs only in the browser, on screen, unpaused |
+| `MelaCountdown` + `CountdownBoard` | Server + client island | Countdown strip (§4.3a); the clock runs only in the browser, on screen, unpaused |
 | `MarigoldPetals` | Server markup in the hero | Decorative CSS petals; hidden with reduced motion; pause with the slideshow |
 | `FeaturedStoryCard` + `VideoFacade` | Server + client facade | Video loads on click |
 | `MelaCalendarCard` / `StatItem` | Server | Data-driven dates |
@@ -434,7 +434,7 @@ It must work at **320 px** with no horizontal scroll on the page. Horizontal row
   - **Scroll-linked details:** page progress bar, bells swinging, map pins dropping and rippling, section titles rising word by word (`SplitWords`), eyebrow rules drawing out, trio cards tipping up (`rotateX` with perspective), icons hopping in, a light sweep across key buttons.
   - **Hero load-in:** eyebrow, title, text and search arrive once, staggered (0.8 s).
   - **Hover:** cards lift 4 px; photos zoom 4–10 % inside a clipping frame (a zooming photo must always sit in an `overflow-hidden` frame).
-  - **Countdown band (§4.3a):** rolling digits, rising diya sparks, a breathing sun glow and a ping on the next snan day. Its loops stop with the band's own pause button and while it is off screen.
+  - **Countdown strip (§4.3a):** split-flap digits flip on change, colons blink, the aura behind the clock breathes and the next snan dot pings. Its loops stop with the strip's own pause button and while it is off screen.
   - **Hero ambience:** a slow Ken Burns zoom (1 → 1.06) and drifting marigold petals. These are the only time-based loops and both stop with the slideshow's pause button (WCAG 2.2.2).
 - Only `transform` and `opacity` are animated (hover utilities use the separate `translate`/`scale` properties, so they combine).
 - **Durations:** 150 ms for hovers and 400–700 ms for the slide fade, with `cubic-bezier(.2,.7,.2,1)`. Scroll effects follow the scroll, so they have no duration.

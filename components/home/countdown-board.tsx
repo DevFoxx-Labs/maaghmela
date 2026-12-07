@@ -131,16 +131,17 @@ export function CountdownBoard({ year, startDate, endDate, openingLabel, snans, 
     >
       <div aria-hidden="true" className="mm-count-aura" />
 
-      <div className="container-mela grid items-center gap-x-8 gap-y-4 py-5 md:py-6 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+      <div className="container-mela grid items-center gap-x-8 gap-y-4 py-5 md:grid-cols-[minmax(0,1fr)_auto] md:py-6 xl:grid-cols-[minmax(0,1fr)_auto_25rem]">
         {/* 1 · Title and status */}
-        <div className="min-w-0">
+        <div className="min-w-0 text-center md:text-start">
           {intro}
           {/* Reserved height: the text changes after hydration without moving anything. */}
-          <p className="mt-1 min-h-[2.6em] text-[0.875rem] leading-snug text-white/80 lg:max-w-sm">{status}</p>
+          <p className="mt-1 min-h-[2.6em] text-[0.875rem] leading-snug text-white/80 md:max-w-sm">{status}</p>
         </div>
 
         {/* 2 · Flip clock + snan rail */}
         <div className="mm-rise flex flex-col items-center justify-self-center" style={{ "--i": 1 } as CSSProperties}>
+          <div className="flex items-start gap-2 sm:gap-3">
           <div aria-hidden="true" dir="ltr" className="flex items-start gap-1.5 sm:gap-2">
             <FlipUnit value={remaining?.days} label={s.days} />
             <Colon />
@@ -150,14 +151,24 @@ export function CountdownBoard({ year, startDate, endDate, openingLabel, snans, 
             <Colon />
             <FlipUnit value={remaining?.seconds} label={s.seconds} />
           </div>
+            <button
+              type="button"
+              onClick={() => setPaused((p) => !p)}
+              aria-label={paused ? s.resume : s.pause}
+              title={paused ? s.resume : s.pause}
+              className="mm-rail-dot -me-1 grid size-8 shrink-0 self-start mt-1.5 sm:mt-3 place-items-center rounded-full border border-white/20 text-white/80 transition-colors duration-150 hover:bg-white hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron-icon"
+            >
+              <Icon icon={paused ? PlayIcon : PauseIcon} size={16} />
+            </button>
+          </div>
           {remaining && (
             <p className="sr-only">
               {format(s.remaining, { days: remaining.days, hours: remaining.hours, minutes: remaining.minutes })}
             </p>
           )}
 
-          <ol aria-label={s.pathLabel} className="mm-rail relative mt-3 flex w-full items-center justify-between">
-            <span aria-hidden="true" className="mm-rail-track">
+          <ol aria-label={s.pathLabel} className="mm-rail relative mt-3 flex w-full items-center justify-between pe-10 sm:pe-11">
+            <span aria-hidden="true" className="mm-rail-track end-[calc(0.75rem+2.5rem)] sm:end-[calc(0.75rem+2.75rem)]">
               <span className="mm-rail-fill" style={{ "--fill": fill } as CSSProperties} />
             </span>
             {snans.map((d) => {
@@ -183,7 +194,7 @@ export function CountdownBoard({ year, startDate, endDate, openingLabel, snans, 
         </div>
 
         {/* 3 · Next snan + actions */}
-        <div className="flex flex-wrap items-center gap-2 lg:justify-end">
+        <div className="flex flex-wrap items-center justify-center gap-2 md:col-span-2 md:justify-between xl:col-span-1 xl:justify-end">
           {next && (
             <Link
               href={next.href}
@@ -198,17 +209,8 @@ export function CountdownBoard({ year, startDate, endDate, openingLabel, snans, 
             </Link>
           )}
           {action}
-          <button
-            type="button"
-            onClick={() => setPaused((p) => !p)}
-            aria-label={paused ? s.resume : s.pause}
-            title={paused ? s.resume : s.pause}
-            className="grid size-11 shrink-0 place-items-center rounded-full border border-white/20 text-white/80 transition-colors duration-150 hover:bg-white hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron-icon"
-          >
-            <Icon icon={paused ? PlayIcon : PauseIcon} size={16} />
-          </button>
           {provisional && (
-            <p className="flex basis-full items-center gap-1.5 text-[0.6875rem] leading-snug text-white/60 lg:justify-end">
+            <p className="flex basis-full items-center justify-center gap-1.5 text-[0.6875rem] leading-snug text-white/60 md:order-first md:basis-auto md:justify-start xl:order-none xl:basis-full xl:justify-end">
               <Icon icon={InformationCircleIcon} size={13} className="shrink-0 text-saffron" />
               <span>{s.provisional}</span>
             </p>

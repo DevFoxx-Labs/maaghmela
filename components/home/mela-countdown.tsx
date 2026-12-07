@@ -3,7 +3,6 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { SplitWords } from "@/components/ui/split-words";
 import { bathingDatesOfficial, melaEdition, SNAN_SLUGS } from "@/lib/content/edition";
 import { sections } from "@/lib/content/sections";
-import type { HomeContent } from "@/lib/content/home";
 import { format } from "@/lib/i18n/format";
 import type { Messages } from "@/lib/i18n/messages/en";
 import { CountdownBoard, type CountdownSnan } from "./countdown-board";
@@ -12,7 +11,6 @@ type Props = {
   t: Messages;
   /** Intl locale, e.g. "ta-IN". */
   intl: string;
-  plan: HomeContent["planVisit"];
 };
 
 const utcDate = (iso: string) => new Date(`${iso}T00:00:00Z`);
@@ -21,7 +19,7 @@ const utcDate = (iso: string) => new Date(`${iso}T00:00:00Z`);
  * "The Sangam is calling" countdown band (DESIGN.md §4.3a). Dates come only from
  * lib/content/edition.ts; nothing renders until the official start and end dates are recorded.
  */
-export function MelaCountdown({ t, intl, plan }: Props) {
+export function MelaCountdown({ t, intl }: Props) {
   const { year, startDate, endDate, bathingDates } = melaEdition;
   if (!startDate || !endDate) return null;
 
@@ -47,26 +45,21 @@ export function MelaCountdown({ t, intl, plan }: Props) {
       s={{ ...c, days: t.home.calendar.days }}
       intro={
         <>
-          <Eyebrow rule className="mm-rise text-white/85">
+          <Eyebrow rule className="mm-rise justify-center text-saffron md:justify-start">
             {format(t.home.calendar.eyebrow, { year })}
           </Eyebrow>
           <h2
             id="countdown-title"
-            className="mt-3 max-w-2xl font-serif text-[clamp(1.875rem,3.4vw,2.75rem)] leading-[1.1] font-bold text-balance"
+            className="mt-1.5 font-serif text-[clamp(1.375rem,2.2vw,1.75rem)] leading-tight font-bold text-balance"
           >
             <SplitWords text={c.title} />
           </h2>
         </>
       }
-      actions={
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <ButtonLink href={sections.snan.href} variant="inverse" className="mm-shine">
-            {format(c.cta, { snan: t.sections.snan.label })}
-          </ButtonLink>
-          <ButtonLink href={plan.cta.href} variant="ghost-inverse">
-            {plan.cta.label}
-          </ButtonLink>
-        </div>
+      action={
+        <ButtonLink href={sections.snan.href} variant="inverse" size="sm" className="mm-shine">
+          {t.sections.snan.label}
+        </ButtonLink>
       }
     />
   );
