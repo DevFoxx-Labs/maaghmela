@@ -1,5 +1,28 @@
 # Change log
 
+## 2026-12-07 — Story layout pilot: People and Akhara pages
+
+**What:** owner request: the People and Akhara pages "read like Wikipedia or a blog", so make them engaging without losing information. New **story layout** for every People profile (34, EN + HI), the People hub and the 13 Akhara pages. [Feature doc](../docs/features/story-pages.md).
+- **Profile pages:** big hero (photo under a scrim, or a colour panel with the Hindi name as a watermark and a CSS sun/ripple motif); lead with a saffron bar; "At a glance" as icon tiles with one highlighted full-width fact; sticky chapter chips; numbered chapters on alternating sand bands; numbered steps as a timeline, bullet lists as cards, callouts as "Good to know / Take care"; long chapters fold behind "Read the rest" (`<details>`, text stays in the HTML); courtesy cards; question cards; "Keep exploring" swipe row; sources and corrections at the end.
+- **People hub:** five group tiles, profile cards with a Hindi-letter monogram (swipe rows on phones), alternating centre-line timeline, "Who's who" and "Who to go to" as cards instead of tables.
+- **Same content, same SEO:** `personStory` / `akharaStory` wrap the existing `personGuide` / `akharaGuide`, so text, metadata, JSON-LD (Article, FAQ, breadcrumbs, Person/Organization) and the sitemap are unchanged. The Akharas overview, glossary and other guides keep the article layout (G-30).
+- **No new packages, images, cookies or third parties.** Hugeicons free only; theme tokens only (all palettes + dark); no pill shapes.
+
+**Threat model / compliance:** static server-rendered pages; no input, no personal data, no new processors, so notices and the cookie registry are unchanged. All text still goes through `InlineText` (no raw HTML). Motion is CSS only and off with reduced motion.
+
+**Verified:**
+- `tsc --noEmit`, `pnpm lint` clean; `check:content` 24/24, `check:seo` 10/10, `check:i18n` 12/12, `check:theme` 14/14 (caught and fixed pill-shaped chips), `check:legal` 11/11, `check:map` 8/8; `pnpm build` OK.
+- Dev server, Chrome with device emulation (CDP): no sideways scroll at 320 px (dark) and 390 px (light) on `/people`, `/hi/people`, `/people/kalpvasis`, `/hi/people/kalpvasis`, `/hi/people/xuanzang`, `/discover/akharas/juna-akhara`; 1440 px light and dark checked by screenshot.
+- **Not verified:** real phones, screen readers, Lighthouse numbers before/after (not measured).
+
+## 2026-12-07 — Video prompts for a 40-second promo film (Google Flow / Veo)
+
+**What:** owner request. New [docs/design/video-prompts.md](../docs/design/video-prompts.md): five 8-second shots (optional sixth) that animate images already made from `image-prompts.md` (L01, R06, H04, C02, R01, H02/L14) with Flow's Frames to Video, plus the Flow steps, editing notes and a fix table. Docs only; no code, no packages, no site behaviour change.
+
+**Threat model / compliance:** no personal data. Reputational risk of AI footage passing as real is covered by the "AI-generated / illustrative" label and platform disclosure note (G-01). Text and Mela dates are added in the editor from `lib/content/edition.ts`, never generated.
+
+**Verified:** not applicable (no code). Prompts not yet tested in Flow.
+
 ## 2026-12-06 — People: the rest of the plan (15 more pages)
 
 **What:** owner request ("build all the remaining pages"). The People plan is now built: 34 profiles in five groups. [Feature doc](../docs/features/people.md).

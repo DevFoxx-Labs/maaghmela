@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getLocale } from "@/lib/i18n/server";
-import { GuideArticle } from "@/components/guide/guide-article";
-import { akharaGuide } from "@/lib/content/akhara-guide";
+import { StoryArticle } from "@/components/story/story-article";
+import { akharaGuide, akharaStory } from "@/lib/content/akhara-guide";
 import { akharas, getAkhara } from "@/lib/content/akharas";
 import { absoluteUrl, guideMetadata } from "@/lib/seo";
 
@@ -21,7 +21,8 @@ export default async function AkharaPage({ params }: PageProps<"/[lang]/discover
   const { slug } = await params;
   const akhara = getAkhara(slug);
   if (!akhara) notFound();
-  const guide = akharaGuide(akhara);
+  const story = akharaStory(akhara);
+  const { guide } = story;
 
   // A religious order: schema.org has no closer type than Organization. No address or people (unchecked).
   const orgLd = {
@@ -33,5 +34,5 @@ export default async function AkharaPage({ params }: PageProps<"/[lang]/discover
     url: absoluteUrl(guide.path),
   };
 
-  return <GuideArticle guide={guide} structuredData={[orgLd]} />;
+  return <StoryArticle story={story} structuredData={[orgLd]} />;
 }

@@ -4,6 +4,7 @@ import { certaintyLabels, getPerson, PEOPLE_PATH, peopleGroups, peoplePath, pers
 import { certaintyLabelsHi, localizedPerson, peopleGroupsHi } from "./people-i18n.ts";
 import { sections } from "./sections.ts";
 import type { Guide, Section } from "./types.ts";
+import type { Story, StoryFact } from "./story.ts";
 
 /** Template words for each language (the page's own text comes from the content files). */
 const T = {
@@ -130,5 +131,65 @@ export function personGuide(entry: PersonEntry, locale: PeopleLocale = "en"): Gu
     sections: [atAGlance, ...p.sections, ...meeting, corrections],
     faqs: p.faqs,
     related: p.related,
+  };
+}
+
+/** Colour family per People group (hero, monograms). */
+export const PEOPLE_GROUP_TONE: Record<PersonEntry["group"], Story["tone"]> = {
+  "sacred-orders": "maroon",
+  "keepers-of-sangam": "forest",
+  "mela-city": "forest",
+  pilgrims: "sand",
+  history: "maroon",
+};
+
+/** The same page as `personGuide`, arranged for the visual story layout. */
+export function personStory(entry: PersonEntry, locale: PeopleLocale = "en"): Story {
+  const t = T[locale];
+  const english = getPerson(entry.slug) ?? entry;
+  const p = localizedPerson(english, locale);
+  const guide = personGuide(entry, locale);
+  const certainty = locale === "hi" ? certaintyLabelsHi : certaintyLabels;
+  const altName = locale === "hi" ? { text: english.name, lang: "en" } : { text: p.nameHi, lang: "hi" };
+  let facts: StoryFact[];
+  let badges: string[];
+  let factsNote: string | undefined;
+  if (p.history) {
+    const h = p.history;
+    badges = [h.when, certainty[h.certainty].label];
+    facts = [
+      ...(h.alsoKnownAs ? [{ icon: "aka" as const, label: t.alsoKnownAs, value: h.alsoKnownAs }] : []),
+      { icon: "lived", label: t.lived, value: h.lived },
+      { icon: "knownFrom", label: t.knownFrom, value: h.knownFrom },
+      { icon: "certainty", label: t.certainty, value: certainty[h.certainty].label },
+      { icon: "connection", label: t.connection, value: h.connection, feature: true },
+    ];
+    factsNote = h.certainty !== "history" ? certainty[h.certainty].note : undefined;
+  } else {
+    const g = p.glance!;
+    badges = []; // the group is already the eyebrow
+    facts = [
+      ...(g.alsoKnownAs ? [{ icon: "aka" as const, label: t.alsoKnownAs, value: g.alsoKnownAs }] : []),
+      { icon: "tradition", label: t.tradition, value: g.tradition },
+      { icon: "where", label: t.where, value: g.whereAtMela },
+      { icon: "when", label: t.when, value: g.whenPresent },
+      { icon: "recognise", label: t.recognise, value: g.recognise, feature: true },
+    ];
+  }
+  const historical = Boolean(p.history);
+  return {
+    guide,
+    altName,
+    badges,
+    tone: PEOPLE_GROUP_TONE[p.group],
+    facts,
+    factsNote,
+    chapters: p.sections,
+    courtesies: p.etiquette.length ? { id: "meeting-them", heading: t.meeting, items: p.etiquette } : null,
+    closing: {
+      id: "corrections",
+      heading: historical ? t.corrections : t.correctionsPrivacy,
+      blocks: [{ type: "p", text: historical ? t.correctionsHistory : t.correctionsGroup }],
+    },
   };
 }

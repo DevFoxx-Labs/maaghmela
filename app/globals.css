@@ -280,6 +280,25 @@ html:not([data-script="latn"]) :is(h1, h2, h3, h4) {
   transform: scaleX(-1);
 }
 
+/*
+ * Story hero motif (profile pages without a photo): a warm sun glow and faint concentric rings,
+ * like ripples on the Sangam. Gradients only: no image request, no layout cost.
+ */
+@utility story-motif {
+  background-image:
+    radial-gradient(circle at 88% 12%, color-mix(in oklab, var(--saffron) 42%, transparent), transparent 42%),
+    repeating-radial-gradient(circle at 100% 0%, transparent 0 26px, color-mix(in oklab, currentColor 7%, transparent) 26px 27px);
+}
+/* Horizontal chip rows and swipe rows: scrollable, no visible bar. */
+@utility scroll-row {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 /* Below-the-fold sections skip layout until near the viewport (DESIGN.md §10). */
 @utility defer-render {
   content-visibility: auto;

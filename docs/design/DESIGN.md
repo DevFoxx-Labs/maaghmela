@@ -381,6 +381,7 @@ On `--forest-deep`, with text in `--forest-ink`.
 | `Button` | Server | Variants: `primary` (forest), `secondary` (outline ink), `inverse` (white on dark), `ghost-inverse` (outline white); sizes `sm`/`md`/`lg`; optional trailing arrow |
 | `IconButton` | Server | Round; `aria-label` required |
 | `Section`, `Container` | Server | Spacing and container tokens |
+| `StoryArticle`, `StoryHero`, `FactTiles`, `ChipNav`, `ChapterTitle`, `SwipeCards` | Server | Profile "story" layout (People, Akharas): photo or colour hero, icon fact tiles, sticky chapter chips, numbered chapters, swipe rows. See `docs/features/story-pages.md` |
 
 **Button spec:** rounded rectangle, `rounded-lg` (8 px), never a pill. `md` is `h-10 px-5`, `label` type and an 8 px icon gap. The focus ring is a 2 px offset in `--saffron-icon`. Disabled is 50 % opacity with no pointer events. The trailing arrow moves 2 px right on hover.
 

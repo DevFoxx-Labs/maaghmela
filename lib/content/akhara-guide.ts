@@ -3,6 +3,7 @@ import { melaEdition } from "./edition.ts";
 import { AKHARAS_PATH, akharaFactCheck, akharaPath, akharaTraditions, akharas, type Akhara } from "./akharas.ts";
 import { sections } from "./sections.ts";
 import type { Guide } from "./types.ts";
+import type { Story } from "./story.ts";
 
 /** Label used in breadcrumbs and links for the overview page. */
 export const AKHARAS_LABEL = "The Akharas";
@@ -63,5 +64,37 @@ export function akharaGuide(a: Akhara): Guide {
       { label: AKHARAS_LABEL, href: AKHARAS_PATH, description: "What an akhara is, its history, and all 13 orders" },
       ...siblings.slice(0, 3).map((s) => ({ label: s.name, href: akharaPath(s.slug), description: s.summary })),
     ],
+  };
+}
+
+const TRADITION_TONE: Record<Akhara["tradition"], Story["tone"]> = {
+  shaiva: "maroon",
+  vaishnava: "forest",
+  udasin: "sand",
+};
+
+/** The same page as `akharaGuide`, arranged for the visual story layout. */
+export function akharaStory(a: Akhara): Story {
+  const guide = akharaGuide(a);
+  const glance = guide.sections.find((s) => s.id === "at-a-glance");
+  const note = glance?.blocks.find((b) => b.type === "callout");
+  const visiting = guide.sections.find((s) => s.id === "visiting")!;
+  return {
+    guide,
+    altName: { text: a.nameHi, lang: "hi" },
+    badges: [`Ishta devata: ${a.glance.deity}`], // the tradition is already the eyebrow
+    tone: TRADITION_TONE[a.tradition],
+    facts: [
+      { icon: "formal", label: "Formal name", value: a.fullName },
+      ...(a.glance.alsoKnownAs ? [{ icon: "aka" as const, label: "Also known as", value: a.glance.alsoKnownAs }] : []),
+      { icon: "deity", label: "Presiding deity (ishta devata)", value: a.glance.deity },
+      { icon: "seat", label: "Main seat", value: a.glance.seat },
+      { icon: "founded", label: "Founded (tradition)", value: a.glance.founded },
+      { icon: "snan", label: "At the Kumbh Amrit Snan", value: a.glance.snanGroup, feature: true },
+    ],
+    factsNote: note && note.type === "callout" ? note.text : undefined,
+    chapters: a.sections,
+    courtesies: null,
+    closing: visiting,
   };
 }

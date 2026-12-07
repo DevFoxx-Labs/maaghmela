@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { GuideArticle } from "@/components/guide/guide-article";
+import { StoryArticle } from "@/components/story/story-article";
 import { getLocale } from "@/lib/i18n/server";
 import type { Locale } from "@/lib/i18n/locales";
 import { guidePhotos } from "@/lib/content/photos";
 import { getPerson, people, PEOPLE_LOCALES, type PeopleLocale } from "@/lib/content/people";
-import { personGuide } from "@/lib/content/person-guide";
+import { personGuide, personStory } from "@/lib/content/person-guide";
 import { absoluteUrl, guideMetadata } from "@/lib/seo";
 
 /** The People pages exist in English and Hindi; every other language sees English. */
@@ -32,7 +32,8 @@ export default async function PersonPage({ params }: PageProps<"/[lang]/people/[
   const person = getPerson(slug);
   if (!person) notFound();
   const locale = contentLocale(await getLocale());
-  const guide = personGuide(person, locale);
+  const story = personStory(person, locale);
+  const { guide } = story;
   const h = person.history;
   const personLd =
     h && h.certainty === "history"
@@ -49,8 +50,8 @@ export default async function PersonPage({ params }: PageProps<"/[lang]/people/[
         ]
       : [];
   return (
-    <GuideArticle
-      guide={guide}
+    <StoryArticle
+      story={story}
       structuredData={personLd}
       photo={guidePhotos[guide.path]}
       contentLocale={locale}
