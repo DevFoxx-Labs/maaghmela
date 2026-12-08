@@ -11,10 +11,14 @@ import {
   UserSearch01Icon,
   WomanIcon,
   ArrowDown01Icon,
+  ArrowRight01Icon,
 } from "@hugeicons/core-free-icons";
+import Link from "@/components/i18n/link";
 import { Icon } from "@/components/ui/icon";
 import { FactStamp } from "@/components/ui/fact-stamp";
 import { reportChannels, telHref, type ReportAction, type ReportChannel } from "@/lib/content/help";
+import { helpUiText, reportChannelTextHi, type HelpUiLang } from "@/lib/content/hi/help-ui";
+import { format } from "@/lib/i18n/format";
 
 const ICONS: Record<ReportChannel["icon"], typeof CallIcon> = {
   danger: Alert02Icon,
@@ -31,13 +35,21 @@ const ICONS: Record<ReportChannel["icon"], typeof CallIcon> = {
 const ACTION =
   "inline-flex min-h-11 items-center gap-2 rounded-lg border border-line bg-paper px-3 py-2 text-sm font-semibold text-ink hover:border-saffron-icon";
 
-function Action({ action }: { action: ReportAction }) {
+function Action({ action, newTab }: { action: ReportAction; newTab: string }) {
   if (action.kind === "call") {
     return (
       <a href={telHref(action.number)} className={ACTION}>
         <Icon icon={CallIcon} size={16} className="text-saffron-icon" />
         {action.label}
       </a>
+    );
+  }
+  if (action.href.startsWith("/")) {
+    return (
+      <Link href={action.href} className={ACTION}>
+        <Icon icon={ArrowRight01Icon} size={16} className="text-saffron-icon" />
+        {action.label}
+      </Link>
     );
   }
   if (action.href.startsWith("#")) {
@@ -52,7 +64,7 @@ function Action({ action }: { action: ReportAction }) {
     <a href={action.href} target="_blank" rel="noopener noreferrer" className={ACTION}>
       <Icon icon={LinkSquare02Icon} size={16} className="text-saffron-icon" />
       {action.label}
-      <span className="sr-only"> (opens in a new tab)</span>
+      <span className="sr-only"> {newTab}</span>
     </a>
   );
 }
@@ -62,10 +74,26 @@ function Action({ action }: { action: ReportAction }) {
  * pointing to the official service that acts on it, with where that fact comes from.
  * Static: no input, no personal data, works offline once the page is saved.
  */
-export function ReportRouter() {
+export function ReportRouter({ lang = "en" }: { lang?: HelpUiLang }) {
+  const ui = helpUiText[lang];
+  // Hindi words by card id; numbers, links and sources always come from reportChannels.
+  const cards =
+    lang === "hi"
+      ? reportChannels.map((c) => {
+          const hi = reportChannelTextHi[c.id];
+          return {
+            ...c,
+            situation: hi.situation,
+            advice: hi.advice,
+            actions: c.actions.map((a) =>
+              a.kind === "call" ? { ...a, label: format(ui.callNumber, { number: a.number }) } : { ...a, label: hi.links[a.href] ?? a.label },
+            ),
+          };
+        })
+      : reportChannels;
   return (
     <ul className="grid gap-3 md:grid-cols-2">
-      {reportChannels.map((c) => (
+      {cards.map((c) => (
         <li key={c.id} id={`report-${c.id}`} className="flex flex-col gap-3 rounded-xl border border-line bg-paper-raised p-4">
           <div className="flex items-start gap-3">
             <span className="grid size-10 shrink-0 place-items-center rounded-full bg-sand text-saffron-icon">
@@ -79,11 +107,11 @@ export function ReportRouter() {
           {c.actions.length > 0 && (
             <div className="flex flex-wrap gap-2">
               {c.actions.map((a) => (
-                <Action key={a.kind === "call" ? `tel-${a.number}` : a.href} action={a} />
+                <Action key={a.kind === "call" ? `tel-${a.number}` : a.href} action={a} newTab={ui.newTab} />
               ))}
             </div>
           )}
-          <FactStamp fact={c.fact} className="mt-auto" />
+          <FactStamp fact={c.fact} className="mt-auto" lang={lang} />
         </li>
       ))}
     </ul>

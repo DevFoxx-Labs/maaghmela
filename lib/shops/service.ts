@@ -354,3 +354,16 @@ export async function moderateShop(
     await audit(staff.id, `shop.${decision}`, `shop:${shopId}`, { revision: Boolean(rev), from: shop.status }, ctx.ip, tx);
   });
 }
+
+// ── Field team ──────────────────────────────────────────────────────────────
+
+/** A field agent may add shops only for owners they signed up themselves, within 48 hours. */
+export async function agentMayActFor(agentId: number, vendorId: number): Promise<boolean> {
+  const [row] = await db()<{ ok: boolean }[]>`
+    SELECT EXISTS (
+      SELECT 1 FROM consent_records c JOIN users u ON u.id = c.user_id
+      WHERE c.user_id = ${vendorId} AND c.actor_id = ${agentId} AND c.purpose = 'vendor_account'
+        AND c.status = 'granted' AND c.created_at > now() - interval '48 hours' AND u.status = 'active'
+    ) AS ok`;
+  return row?.ok === true;
+}

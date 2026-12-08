@@ -1,0 +1,213 @@
+/**
+ * Safety features (WP-02 lost flow, WP-03 family card) — `pnpm check:safety` (Node 24, no packages).
+ * Guards: lost-flow texts match in English and Hindi and use only known helplines; SMS links;
+ * the family card cleans every field, never leaves the device and is off-by-default in storage.
+ */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { FAMILY_CARD_PATH, LOST_LOCALES, LOST_PATH, khoyaPaya, lostTexts, type LostText } from "../lib/content/lost.ts";
+import { melaHelplines, nationalHelplines } from "../lib/content/help.ts";
+import { publicPages, publicPaths } from "../lib/content/guides.ts";
+import { essentialPaths } from "../lib/offline/config.ts";
+import { isSafeHref, parseInline } from "../lib/legal/inline.ts";
+import { locationMessage, smsHref } from "../lib/location-message.ts";
+import {
+  CARD_FIELDS,
+  CARD_LIMITS,
+  cleanField,
+  cleanPhone,
+  cleanText,
+  clearCards,
+  emptyCard,
+  isPrintable,
+  loadCards,
+  parseCards,
+  phoneProblem,
+  saveCards,
+  type FamilyCard,
+} from "../lib/family-card/card.ts";
+import { imageFileName } from "../lib/family-card/draw.ts";
+import { makerTexts } from "../lib/family-card/text.ts";
+import { cookieCategories, FAMILY_CARDS_KEY } from "../lib/consent/cookie-registry.ts";
+import { privacyNotice } from "../lib/legal/notices/privacy.ts";
+
+const known = new Set(publicPaths());
+
+function lostStrings(t: LostText): string[] {
+  return [
+    t.lead,
+    t.fraud.text,
+    ...t.someone.steps.flatMap((s) => [s.title, s.text]),
+    ...t.me.steps.flatMap((s) => [s.title, s.text]),
+    ...t.tellThem.items,
+    ...t.before.items,
+  ];
+}
+
+// ── Lost flow ────────────────────────────────────────────────────────────────
+
+test("lost flow: English and Hindi have the same steps, calls and links", () => {
+  const { en, hi } = lostTexts;
+  assert.equal(en.someone.steps.length, hi.someone.steps.length);
+  assert.equal(en.me.steps.length, hi.me.steps.length);
+  assert.equal(en.tellThem.items.length, hi.tellThem.items.length);
+  assert.equal(en.before.items.length, hi.before.items.length);
+  const calls = (t: LostText) => [...t.someone.steps, ...t.me.steps].map((s) => (s.calls ?? []).join(","));
+  assert.deepEqual(calls(en), calls(hi), "the same numbers in the same steps");
+  const links = (t: LostText) => lostStrings(t).flatMap((x) => parseInline(x).flatMap((k) => (k.type === "link" ? [k.href] : [])));
+  assert.deepEqual(links(en), links(hi), "the same links in the same places");
+  assert.deepEqual([...LOST_LOCALES], ["en", "hi"]);
+});
+
+test("lost flow: only known helplines, only safe links to built pages, no typed phone numbers", () => {
+  const national = new Set(nationalHelplines.map((h) => h.number));
+  for (const t of Object.values(lostTexts)) {
+    for (const s of [...t.someone.steps, ...t.me.steps]) for (const n of s.calls ?? []) assert.ok(national.has(n), n);
+    for (const text of lostStrings(t)) {
+      for (const tok of parseInline(text)) {
+        if (tok.type !== "link") continue;
+        assert.ok(isSafeHref(tok.href), tok.href);
+        if (tok.href.startsWith("/")) assert.ok(known.has(tok.href), `${tok.href} is not a built page`);
+      }
+      assert.ok(!/\b\d{10}\b|\+91/.test(text), `phone number typed into the text: "${text.slice(0, 50)}"`);
+      // Bold numbers in the text must be real helplines (a typo here would send people to a stranger).
+      for (const m of text.matchAll(/\*\*(\d{3,5})\*\*/g)) assert.ok(national.has(m[1]), `**${m[1]}** is not a known helpline`);
+    }
+  }
+});
+
+test("lost flow: the Khoya-Paya number comes only from the official helpline record", () => {
+  assert.equal(khoyaPaya, melaHelplines[1]);
+  assert.match(melaHelplines[1].label, /Khoya-Paya/);
+  if (khoyaPaya.number === null) assert.equal(khoyaPaya.status, "unpublished");
+});
+
+test("lost flow and family card are real, indexed-in-two-languages pages that work offline", () => {
+  for (const p of [LOST_PATH, FAMILY_CARD_PATH]) {
+    assert.ok(known.has(p), `${p} missing from publicPages`);
+    assert.ok(essentialPaths().includes(p), `${p} missing from the offline essential pack`);
+    assert.deepEqual(publicPages().find((x) => x.path === p)?.translated, LOST_LOCALES);
+  }
+  for (const f of ["app/[lang]/help/lost/page.tsx", "app/[lang]/family-card/page.tsx"]) {
+    const src = readFileSync(f, "utf8");
+    assert.match(src, /pageMetadata\(/, f);
+    assert.match(src, /ContentInLanguages available=\{LOST_LOCALES\}/, f);
+  }
+  const help = readFileSync("components/help/helpline-list.tsx", "utf8");
+  assert.match(help, /href="\/help\/lost"/, "Help needs the 'Someone is lost?' button");
+});
+
+test("SMS link: pre-filled body, recipient chosen by the visitor, length capped", () => {
+  const msg = locationMessage(25.4308, 81.8862, 12);
+  const href = smsHref(msg);
+  assert.ok(href.startsWith("sms:?&body="));
+  assert.equal(decodeURIComponent(href.slice("sms:?&body=".length)), msg);
+  assert.ok(!/[\s&?#]/.test(href.slice("sms:?&body=".length)), "body must be URL-encoded");
+  assert.ok(smsHref("x".repeat(5000)).length < 700);
+});
+
+// ── Family card ──────────────────────────────────────────────────────────────
+
+test("family card: text cleaning strips control and direction tricks, keeps Indian scripts", () => {
+  assert.equal(cleanText("  Ravi\n\tKumar  ", 60), "Ravi Kumar");
+  assert.equal(cleanText("98\u202E7654\u202C3210", 60), "9876543210", "bidi override removed");
+  assert.equal(cleanText("a\u0000b\u007Fc", 60), "a b c");
+  assert.equal(cleanText("क्\u200Dष", 60), "क्\u200Dष", "ZWJ kept");
+  assert.equal(Array.from(cleanText("अ".repeat(100), 60)).length, 60, "capped by characters");
+  assert.equal(cleanText(42, 60), "");
+  assert.equal(cleanText({ toString: () => "x" }, 60), "");
+});
+
+test("family card: phone numbers are digits only, 6–15 of them", () => {
+  for (const ok of ["9876543210", "+91 98765 43210", "0532-2408149", "112233"]) assert.ok(cleanPhone(ok), ok);
+  for (const bad of ["12345", "1234567890123456", "98765abc10", "javascript:alert(1)", "+91+98765", "", "tel:112"]) {
+    assert.equal(cleanPhone(bad), "", bad);
+  }
+  assert.equal(phoneProblem(""), null);
+  assert.equal(phoneProblem("12ab"), "invalid");
+});
+
+test("family card: stored data is re-validated and capped", () => {
+  assert.deepEqual(parseCards("nope"), []);
+  assert.deepEqual(parseCards([null, 1, "x", {}]), []);
+  const many = Array.from({ length: 20 }, (_, i) => ({ id: `a${i}`, name: `P${i}`, phone1: "9876543210" }));
+  assert.equal(parseCards(many).length, CARD_LIMITS.cards);
+  const dup = parseCards([{ id: "same", name: "A" }, { id: "same", name: "B" }]);
+  assert.notEqual(dup[0].id, dup[1].id, "duplicate ids are replaced");
+  const [c] = parseCards([{ id: "<img src=x>", name: "<b>x</b>", phone1: "123", medical: "m".repeat(999) }]);
+  assert.match(c.id, /^[a-z0-9]+$/i, "unsafe id replaced");
+  assert.equal(c.name, "<b>x</b>", "kept as plain text (React escapes it), never HTML");
+  assert.equal(c.phone1, "", "invalid phone dropped");
+  assert.equal(c.medical.length, CARD_LIMITS.medical);
+  assert.ok(isPrintable({ ...emptyCard(), name: "Ravi", phone1: "9876543210" }));
+  assert.ok(!isPrintable({ ...emptyCard(), name: "Ravi", phone1: "123" }));
+  assert.ok(!isPrintable({ ...emptyCard(), name: "", phone1: "9876543210" }));
+  assert.ok(!isPrintable({ ...emptyCard(), name: "Ravi", phone1: "9876543210", phone2: "bad" }));
+  for (const f of CARD_FIELDS) assert.ok(cleanField(f, "x".repeat(500)).length <= 200, f);
+});
+
+test("family card: storage only through the opt-in helpers, and Delete really deletes", () => {
+  const mem = new Map<string, string>();
+  const store = { getItem: (k: string) => mem.get(k) ?? null, setItem: (k: string, v: string) => void mem.set(k, v), removeItem: (k: string) => void mem.delete(k) };
+  const card: FamilyCard = { ...emptyCard(), name: "Ravi", phone1: "9876543210" };
+  assert.ok(saveCards([card, emptyCard()], store));
+  assert.equal(JSON.parse(mem.get(FAMILY_CARDS_KEY)!).length, 1, "empty cards are not stored");
+  assert.equal(loadCards(store)[0].name, "Ravi");
+  saveCards([emptyCard()], store);
+  assert.ok(!mem.has(FAMILY_CARDS_KEY), "saving nothing removes the key");
+  saveCards([card], store);
+  clearCards(store);
+  assert.ok(!mem.has(FAMILY_CARDS_KEY));
+  mem.set(FAMILY_CARDS_KEY, "{broken");
+  assert.deepEqual(loadCards(store), []);
+  mem.set(FAMILY_CARDS_KEY, JSON.stringify([card]) + " ".repeat(60_000));
+  assert.deepEqual(loadCards(store), [], "oversized stored value ignored");
+  const blocked = { getItem: () => null, setItem: () => { throw new Error("quota"); }, removeItem: () => { throw new Error("blocked"); } };
+  assert.equal(saveCards([card], blocked), false);
+  clearCards(blocked); // must not throw
+});
+
+test("family card: nothing leaves the device (no network calls in the maker)", () => {
+  for (const f of ["components/family-card/family-card-maker.tsx", "lib/family-card/card.ts", "lib/family-card/draw.ts"]) {
+    const src = readFileSync(f, "utf8");
+    assert.ok(!/\bfetch\(|sendBeacon|XMLHttpRequest|WebSocket|["']use server["']|navigator\.share/.test(src), `${f} must not send data anywhere`);
+  }
+  const maker = readFileSync("components/family-card/family-card-maker.tsx", "utf8");
+  // "Remember" starts from initialFrom(): false on the server and with nothing stored; true only
+  // when cards were saved before (which only happens after the visitor ticked it).
+  assert.match(maker, /if \(snapshot === SERVER\) return \{ cards: \[emptyCard\("", "c0"\)\], remember: false \}/, "server form: Remember off");
+  assert.match(maker, /return \{ cards: \[emptyCard\(campFromRaw\(campRaw \|\| null\)\?\.label \?\? "", "c0"\)\], remember: false \}/, "nothing stored: Remember off");
+  assert.match(maker, /useState<boolean>\(initial\.remember\)/, "Remember comes only from initialFrom()");
+  assert.ok(!/defaultChecked|useState<boolean>\(true\)/.test(maker), "'Remember on this phone' must be off by default");
+  assert.match(maker, /if \(remember\) saveCards/, "cards are written to storage only while 'Remember' is ticked");
+  assert.match(maker, /if \(!on\) clearCards\(\)/, "unticking deletes the stored cards");
+});
+
+test("family card: listed as on-device storage and explained in the Privacy Notice (EN + HI)", () => {
+  const item = cookieCategories.flatMap((c) => c.items.map((i) => ({ ...i, cat: c.id }))).find((i) => i.name === FAMILY_CARDS_KEY);
+  assert.ok(item, "registry entry missing");
+  assert.equal(item.kind, "localStorage");
+  assert.equal(item.cat, "necessary");
+  assert.match(item.purpose.en, /never sent to us/);
+  const en = JSON.stringify(privacyNotice.en);
+  const hi = JSON.stringify(privacyNotice.hi);
+  assert.match(en, /family cards you make/i);
+  assert.match(en, /never sent to us/);
+  assert.match(en, /health data/);
+  assert.match(hi, /परिवार कार्ड/);
+});
+
+test("family card: English and Hindi page texts match; download names are safe", () => {
+  const { en, hi } = makerTexts;
+  assert.deepEqual(Object.keys(en).sort(), Object.keys(hi).sort());
+  assert.deepEqual(Object.keys(en.fields).sort(), Object.keys(hi.fields).sort());
+  assert.equal(en.tips.length, hi.tips.length);
+  for (const t of [en, hi]) {
+    assert.match(t.person, /\{n\}/);
+    assert.match(t.maxReached, /\{n\}/);
+  }
+  assert.equal(imageFileName({ ...emptyCard(), name: "Ravi Kumar" }, 0), "family-card-ravi-kumar.png");
+  assert.equal(imageFileName({ ...emptyCard(), name: "रवि" }, 2), "family-card-card-3.png");
+  assert.equal(imageFileName({ ...emptyCard(), name: "../../etc/passwd" }, 0), "family-card-etc-passwd.png");
+});

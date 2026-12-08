@@ -17,3 +17,11 @@ export function campMessage(lat: number, lng: number, label: string): string {
   const where = label ? ` (${label})` : "";
   return `Our camp at the Magh Mela${where}: https://www.google.com/maps?q=${lat.toFixed(5)},${lng.toFixed(5)}`;
 }
+
+/**
+ * `sms:` link with the message pre-filled; the visitor picks the recipient in their SMS app.
+ * `sms:?&body=` opens the composer on both Android and iOS. SMS needs no mobile data.
+ */
+export function smsHref(body: string): string {
+  return `sms:?&body=${encodeURIComponent(body.slice(0, 600))}`;
+}

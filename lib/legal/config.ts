@@ -26,6 +26,7 @@ export function legalVars(): Record<string, string> {
     hostingProvider: env("LEGAL_HOSTING_PROVIDER", "Hosting provider"),
     hostingRegion: env("LEGAL_HOSTING_REGION", "Server location"),
     emailProvider: env("LEGAL_EMAIL_PROVIDER", "Email provider"),
+    smsProvider: env("LEGAL_SMS_PROVIDER", "SMS provider"),
     jurisdictionCity: env("LEGAL_JURISDICTION_CITY", "City for courts"),
     // Proposed commitments (owner to confirm). DPDP Rules 2025 set an outer limit; ours are shorter.
     ackHours: "48",

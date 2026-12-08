@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
-import { guideMetadata } from "@/lib/seo";
-import { getLocale } from "@/lib/i18n/server";
-import { GuideArticle } from "@/components/guide/guide-article";
+import { LocalizedGuidePage, localizedGuideMetadata } from "@/components/guide/localized-guide-page";
 import { guidePhotos } from "@/lib/content/photos";
 import { gettingThereGuide } from "@/lib/content/getting-there";
 
-const guide = gettingThereGuide;
-
 export async function generateMetadata(): Promise<Metadata> {
-  return guideMetadata(guide, await getLocale());
+  return localizedGuideMetadata(gettingThereGuide);
 }
 
+/** English and Hindi (WP-04); other languages show English with a note. */
 export default function GettingTherePage() {
-  return <GuideArticle guide={guide} photo={guidePhotos[guide.path]} />;
+  return <LocalizedGuidePage guide={gettingThereGuide} photo={guidePhotos[gettingThereGuide.path]} />;
 }

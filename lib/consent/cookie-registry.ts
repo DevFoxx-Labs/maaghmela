@@ -36,6 +36,9 @@ export const CONSENT_COOKIE = "mm_consent";
 /** localStorage key for the "My camp" spot on the Mela map (device only, user-requested). */
 export const MAP_CAMP_KEY = "mm_map_camp";
 
+/** localStorage key for family cards (WP-03): only if the visitor ticks "Remember on this phone". */
+export const FAMILY_CARDS_KEY = "mm_family_cards";
+
 /** Cache Storage used by the offline service worker (public/sw.js, WP-01). Public pages and map only. */
 export const OFFLINE_CACHE_NAMES = "mm-pages-v1, mm-static-v1, mm-images-v1, mm-meta-v1, mm-tiles-<map build>";
 
@@ -99,6 +102,19 @@ export const cookieCategories: CookieCategory[] = [
         },
       },
       {
+        name: FAMILY_CARDS_KEY,
+        provider: "This website",
+        kind: "localStorage",
+        purpose: {
+          en: "Keeps the family cards you made (names, family phone numbers, where you stay, meeting point, languages and any medical note you typed), so you can print them again. Set only if you tick \"Remember on this phone\". It stays on your device and is never sent to us.",
+          hi: "आपके बनाए परिवार कार्ड (नाम, परिवार के फ़ोन नंबर, ठहरने की जगह, मिलने की जगह, भाषाएँ और कोई चिकित्सा नोट जो आपने लिखा) रखती है, ताकि आप उन्हें फिर से छाप सकें। केवल तब लगती है जब आप \"इस फ़ोन पर याद रखें\" चुनें। यह आपके डिवाइस पर रहती है और हमें कभी नहीं भेजी जाती।",
+        },
+        lifetime: {
+          en: "Until you untick \"Remember on this phone\", tap \"Delete all\" or clear your browser data",
+          hi: "जब तक आप \"इस फ़ोन पर याद रखें\" का निशान न हटाएँ, \"सब हटाएँ\" न दबाएँ या ब्राउज़र डेटा न मिटाएँ",
+        },
+      },
+      {
         name: THEME_KEY,
         provider: "This website",
         kind: "localStorage",
@@ -109,6 +125,19 @@ export const cookieCategories: CookieCategory[] = [
         lifetime: {
           en: "Until you switch back to your device's setting or clear your browser data",
           hi: "जब तक आप फिर से डिवाइस की सेटिंग वाला रूप न चुनें या ब्राउज़र डेटा न मिटाएँ",
+        },
+      },
+      {
+        name: "mm_session",
+        provider: "This website",
+        kind: "cookie",
+        purpose: {
+          en: "Keeps a shop owner or our staff signed in to the shops directory. Set only when you sign in with a one-time code; visitors who don't sign in never get it. It holds a random code, not your number or name.",
+          hi: "दुकानदार या हमारे स्टाफ़ को दुकान निर्देशिका में साइन-इन रखती है। केवल तब लगती है जब आप एक बार के कोड से साइन इन करते हैं; साइन-इन न करने वाले श्रद्धालुओं को यह कभी नहीं लगती। इसमें एक रैंडम कोड होता है, आपका नंबर या नाम नहीं।",
+        },
+        lifetime: {
+          en: "30 days for shop owners, 12 hours for staff, or until you sign out",
+          hi: "दुकानदारों के लिए 30 दिन, स्टाफ़ के लिए 12 घंटे, या जब तक आप साइन आउट न करें",
         },
       },
     ],

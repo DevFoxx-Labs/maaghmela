@@ -107,9 +107,11 @@ test("every page builds its metadata with pageMetadata()/guideMetadata() (canoni
   assert.ok(files.length > 5);
   for (const f of files) {
     const src = readFileSync(f, "utf8");
-    assert.match(src, /\b(pageMetadata|guideMetadata)\(/, `${f}: use pageMetadata()/guideMetadata() from lib/seo`);
+    assert.match(src, /\b(pageMetadata|guideMetadata|localizedGuideMetadata)\(/, `${f}: use pageMetadata()/guideMetadata() from lib/seo`);
     assert.doesNotMatch(src, /openGraph:\s*\{/, `${f}: set Open Graph via the helper (Next merges metadata shallowly)`);
   }
+  // The translated-guide helper must itself build metadata with guideMetadata().
+  assert.match(readFileSync("components/guide/localized-guide-page.tsx", "utf8"), /\bguideMetadata\(/);
   const layout = readFileSync("app/[lang]/layout.tsx", "utf8");
   assert.doesNotMatch(layout, /alternates\s*:/,"a canonical in the root layout would be inherited by every page");
 });

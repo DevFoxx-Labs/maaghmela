@@ -509,9 +509,9 @@ Before the first account or form in Phase 2, these must exist: the consent ledge
 | 0 | 7 Dec | **Commit** the uncommitted pages; **freeze new content pages** | Owner: decisions in §8 |
 | 1 | 8–13 Dec | ✅ _Done 2026-12-08:_ F1 CI + gitleaks + audit · F3 sourced-fact model + FactStamp · F2 CSP · **N-1** ([change log](../../changes/CHANGELOG.md)) | Request the official notice, helplines, layout and Mela Seva link; hire a Hindi reviewer |
 | 2 | 14–20 Dec | ✅ _Done early, 2026-12-08:_ **WP-01 offline** (service worker, essential pack, save map, offline banner) ([feature doc](../features/offline-mode.md)) | Hindi translation of Help and the lost flow starts |
-| 3 | 21–27 Dec | **WP-02** lost flow v2 + SMS fallback · **WP-03** family card (start) | Editor: N-2 draft, WP-06 section skeletons |
-| 4 | 28 Dec – 3 Jan | WP-03 finish · **WP-05** facility shell (2nd dev) · WP-04 wiring | Hindi review of the P0 pages |
-| 5 | 4–10 Jan | WP-04 finish · **test week:** airplane mode (Android + iPhone), 320 px, dark mode, Lighthouse ×5, hallway tests with 5 people (2 aged 60+) | Print-ready pocket card |
+| 3 | 21–27 Dec | ✅ _Done early, 2026-12-08:_ **WP-02** lost flow v2 + SMS fallback · **WP-03** family card (complete, not just started) ([feature doc](../features/lost-person-and-family-card.md)) | Editor: N-2 draft, WP-06 section skeletons |
+| 4 | 28 Dec – 3 Jan | ✅ _Done early, 2026-12-08:_ WP-03 finish (done in week 3) · **WP-05** facility pipeline (data waits for WP-08) · WP-04 wiring + Hindi Help ([facilities](../features/mela-facilities.md), [languages](../features/languages.md)) | Hindi review of the P0 pages |
+| 5 | 4–10 Jan | ✅ _Machine part done 2026-12-08:_ WP-04 finish (all P0 pages in Hindi) · test sweep 320 px / dark / offline / Core Web Vitals ×5. **Open (people):** airplane mode on real phones, real Lighthouse, hallway tests with 5 people (2 aged 60+): [hand-test kit](../runbooks/phase0-hand-tests.md) | Print-ready pocket card |
 | — | 11–14 Jan | **Deploy freeze:** content and fact fixes only | Field team briefing; live-ops runbook (WP-13) |
 | Mela | 15 Jan → | **Wave B by 31 Jan:** WP-06 snan-day plans · WP-07 updates + N-6 · WP-08 official layout (the day it's published) · WP-10 posters · N-2 | Daily updates desk; field verification (WP-12); interviews (WP-18) |
 | Mela | Feb – 6 Mar | WP-14 API · WP-15 Plan my visit · WP-16 Know your ghat · WP-17 food · N-3, N-4, N-5 | 115 interviews; observation at 13 location types; price survey for N-2 |

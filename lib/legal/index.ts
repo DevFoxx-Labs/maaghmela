@@ -6,11 +6,12 @@ import { privacyNotice } from "./notices/privacy.ts";
 import { termsOfService } from "./notices/terms.ts";
 import { cookiePolicy } from "./notices/cookies.ts";
 import { grievanceNotice } from "./notices/grievance.ts";
+import { vendorTerms } from "./notices/vendor-terms.ts";
 import { cookieCategories } from "../consent/cookie-registry.ts";
 import { isSafeHref } from "./inline.ts";
 import { legalBase, noticePath } from "./paths.ts";
 
-export const notices: Notice[] = [privacyNotice, termsOfService, cookiePolicy, grievanceNotice];
+export const notices: Notice[] = [privacyNotice, termsOfService, cookiePolicy, grievanceNotice, vendorTerms];
 
 export const LANGS: Lang[] = ["en", "hi"];
 

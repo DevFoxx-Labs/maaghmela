@@ -31,6 +31,12 @@ export const facilitiesGuide: Guide = {
   },
   sections: [
     {
+      // WP-05: the official facility list for this edition, with "near me" (empty state until the layout).
+      id: "find-nearest",
+      heading: "Find the nearest",
+      blocks: [{ type: "slot", name: "facility-finder" }],
+    },
+    {
       id: "at-a-glance",
       heading: "What you will find, and how to spot it",
       blocks: [

@@ -19,12 +19,13 @@ export { OFFLINE_PATH, SW_PATH, OFFLINE_MANIFEST_PATH } from "./paths.ts";
 /**
  * The essential pack (solution-plan §4.3): saved on the first visit, in the visitor's
  * language, so these work in airplane mode. Paths without the language prefix.
- * Lost-person page and family card join here when WP-02/WP-03 are built.
  */
 export function essentialPaths(): string[] {
   return [
     "/",
     "/help",
+    "/help/lost",
+    "/family-card",
     "/snan-dates",
     ...getSnanDays().map((d) => `/snan-dates/${d.slug}`),
     "/map",

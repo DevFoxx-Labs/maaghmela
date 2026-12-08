@@ -7,6 +7,10 @@ import { createPortal } from "react-dom";
 import type { Map as MlMap, Marker as MlMarker } from "maplibre-gl";
 import {
   Airplane01Icon,
+  DropletIcon,
+  FirstAidKitIcon,
+  ParkingAreaSquareIcon,
+  UserSearch01Icon,
   ArrowRight01Icon,
   ArrowUp02Icon,
   BellIcon,
@@ -31,7 +35,7 @@ import type { IconSvgElement } from "@hugeicons/react";
 import { Icon } from "@/components/ui/icon";
 import { MAP_BOUNDS, MAP_CENTER, MAP_MIN_ZOOM } from "@/lib/map/bounds";
 import { MAP_ATTRIBUTION, MAP_WORKER_URL } from "@/lib/map/config";
-import { MAP_CATEGORY_ORDER, mapCategories, type MapCategory, type MapPoint } from "@/lib/map/points";
+import { MAP_CATEGORY_ORDER, isFacilityCategory, mapCategories, type MapCategory, type MapPoint } from "@/lib/map/points";
 import { melaMapStyle } from "@/lib/map/style";
 import {
   CAMP_EVENT,
@@ -55,9 +59,16 @@ const categoryIcon: Record<MapCategory, IconSvgElement> = {
   rail: Train01Icon,
   bus: Bus01Icon,
   air: Airplane01Icon,
+  "f-help": UserSearch01Icon,
+  "f-health": FirstAidKitIcon,
+  "f-basics": DropletIcon,
+  "f-getting-around": ParkingAreaSquareIcon,
 };
 
 const isTransport = (c: MapCategory) => c === "rail" || c === "bus" || c === "air";
+
+/** Pin colour: green for sacred places, slate for transport, maroon (safety colour) for Mela facilities. */
+const pinColour = (c: MapCategory) => (isTransport(c) ? "bg-[#47566b]" : isFacilityCategory(c) ? "bg-maroon" : "bg-forest");
 
 /** Further than this outside the map area, "where am I" can't help (you're not at the Mela). */
 const [W, S, E, N] = MAP_BOUNDS;
@@ -110,6 +121,8 @@ export function MelaMapExplorer({ points, rivers }: { points: MapPoint[]; rivers
   const [copied, setCopied] = useState(false);
   const [announce, setAnnounce] = useState("");
 
+  // Filter chips only for kinds that have pins (no empty "0" chips before the official layout).
+  const categories = MAP_CATEGORY_ORDER.filter((c) => points.some((p) => p.category === c));
   const selected = points.find((p) => p.id === selectedId) ?? null;
   const visible = points.filter((p) => active.includes(p.category));
 
@@ -171,6 +184,13 @@ export function MelaMapExplorer({ points, rivers }: { points: MapPoint[]; rivers
           if (cancelled) return;
           syncLabels();
           setStatus("ready");
+          // "Show on map" from the Essentials finder links here as /map?f=<facility id>.
+          const wanted = new URLSearchParams(window.location.search).get("f");
+          const p = wanted ? points.find((x) => x.id === wanted) : undefined;
+          if (p) {
+            setSelectedId(p.id);
+            map.jumpTo({ center: [p.lng, p.lat], zoom: Math.max(map.getZoom(), 15) });
+          }
         });
         unsubscribeTheme = subscribeTheme(() => map.setStyle(style()));
         setEls({ points: pointEls, rivers: riverEls, me: meEl, camp: campEl });
@@ -257,6 +277,12 @@ export function MelaMapExplorer({ points, rivers }: { points: MapPoint[]; rivers
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     map[reduce ? "jumpTo" : "flyTo"]({ center: [center.lng, center.lat], zoom: Math.max(map.getZoom(), zoom) });
     containerRef.current?.parentElement?.scrollIntoView({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+  }
+
+  /** "Show on map" in the list: reads the point from the button, then moves the map (event time only). */
+  function showOnMap(e: React.MouseEvent<HTMLButtonElement>) {
+    const p = points.find((x) => x.id === e.currentTarget.dataset.pointId);
+    if (p) select(p, true);
   }
 
   function select(p: MapPoint, move: boolean) {
@@ -367,7 +393,8 @@ export function MelaMapExplorer({ points, rivers }: { points: MapPoint[]; rivers
   // With the blue dot on, the list shows the nearest places first.
   const ordered = me ? [...visible].sort((a, b) => distanceKm(me, a) - distanceKm(me, b)) : visible;
   const groups = [
-    { id: "sacred", title: "Sacred places", items: ordered.filter((p) => !isTransport(p.category)) },
+    { id: "facilities", title: "Mela facilities", items: ordered.filter((p) => isFacilityCategory(p.category)) },
+    { id: "sacred", title: "Sacred places", items: ordered.filter((p) => !isTransport(p.category) && !isFacilityCategory(p.category)) },
     { id: "transport", title: "Arriving and leaving", items: ordered.filter((p) => isTransport(p.category)) },
   ].filter((g) => g.items.length > 0);
 
@@ -383,7 +410,7 @@ export function MelaMapExplorer({ points, rivers }: { points: MapPoint[]; rivers
             </p>
           </div>
           <div role="group" aria-label="Show on the map" className="scroll-row flex gap-2 px-4 py-3">
-            {MAP_CATEGORY_ORDER.map((c) => {
+            {categories.map((c) => {
               const on = active.includes(c);
               const count = points.filter((p) => p.category === c).length;
               return (
@@ -830,7 +857,8 @@ export function MelaMapExplorer({ points, rivers }: { points: MapPoint[]; rivers
                         {mapReady && (
                           <button
                             type="button"
-                            onClick={() => select(p, true)}
+                            data-point-id={p.id}
+                            onClick={showOnMap}
                             aria-label={`Show ${p.name} on the map`}
                             className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-forest px-4 font-medium text-white hover:bg-forest-deep"
                           >
@@ -875,7 +903,7 @@ export function MelaMapExplorer({ points, rivers }: { points: MapPoint[]; rivers
             >
               <span
                 className={`flex origin-bottom items-center gap-1 rounded-full border-2 border-white px-1.5 py-1 text-white shadow-md transition-[scale] duration-150 hover:scale-110 ${
-                  isTransport(p.category) ? "bg-[#47566b]" : "bg-forest"
+                  pinColour(p.category)
                 } ${selectedId === p.id ? "scale-110 ring-4 ring-saffron" : ""}`}
               >
                 <Icon icon={categoryIcon[p.category]} size={16} />
@@ -883,7 +911,7 @@ export function MelaMapExplorer({ points, rivers }: { points: MapPoint[]; rivers
                   <span className="max-w-[10rem] truncate pr-1 text-xs font-semibold">{p.name}</span>
                 )}
               </span>
-              <span className={`h-2 w-0.5 ${isTransport(p.category) ? "bg-[#47566b]" : "bg-forest"}`} />
+              <span className={`h-2 w-0.5 ${pinColour(p.category)}`} />
             </button>,
             els.points[p.id],
             p.id,

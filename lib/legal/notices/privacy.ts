@@ -70,9 +70,24 @@ export const privacyNotice: Notice = {
                 "Until you tap \"Remove my camp\" or clear your browser data. We never have a copy.",
               ],
               [
+                "**The family cards you make** on the Family card page: names, family phone numbers, where you stay, a meeting point, languages and, only if you type one, a medical note. A card may be about a **child** and the medical note is **health data**.",
+                "To print the cards or save them as images, so a police officer or volunteer can call your family if someone is separated. The cards are made **entirely on your device**; they are **never sent to us** and we never have a copy.",
+                "Deleted when you close the page. Kept in your browser's storage on your device only if you tick \"Remember on this phone\" (off by default), until you untick it, tap \"Delete all\" or clear your browser data.",
+              ],
+              [
                 "**The offline copy of this guide** that your browser saves on your phone: public pages (Help, snan dates, guides, the map page) and, only if you tap \"Save map for offline\", the Mela map. It contains **no personal data**.",
                 "So these pages and the map still open when your phone has no signal in the crowd. Nothing in it is sent to us; we only see the normal page requests your browser makes while online.",
                 "Pages are refreshed when you visit and old versions are removed automatically. The saved map stays until you tap \"Remove saved map\" or clear your browser data.",
+              ],
+              [
+                "**If you list a shop in our shops directory** (shop owners only): your mobile number, your name, your shop's name, category, description, what you sell, opening hours, languages, sector, landmark and map pin, and photos of your stall. If our field team visits your stall: a photo and the place it was taken. Your consent records and the history of changes to your listing.",
+                "To create and secure your account (sign-in by a one-time code), show your shop to visitors, check listings before they appear, and prove what you agreed to. Your **number is shown to visitors only if you switch on \"Show my number to visitors\"** (off by default); you can switch it off at any time. Photos are re-saved without the hidden location data your camera adds.",
+                "Until you delete the listing or your account; deleted listings are removed from the directory at once and from our database within 30 days. Field-visit photos: until 90 days after that year's Mela. Consent records: kept after deletion as proof of what you agreed, for as long as the law requires. Sign-in codes: 1 day.",
+              ],
+              [
+                "**If you report a shop**: the reason, your note and, only if you give it, how to contact you. Your IP address is kept only in a scrambled form that can't be turned back into the address.",
+                "To check the report and stop fake or fraudulent listings, and to stop one person sending many reports.",
+                "180 days, then deleted.",
               ],
               [
                 "**What you send us by email, phone call or WhatsApp**: your name, email address, phone number, and the content of your message or call.",
@@ -125,6 +140,8 @@ export const privacyNotice: Notice = {
             rows: [
               ["{{hostingProvider}}", "Hosts the website and keeps the technical logs.", "Technical data, search words"],
               ["{{emailProvider}}", "Runs our email inbox.", "Emails you send us"],
+              ["{{hostingProvider}} (database and photo storage)", "Stores shop-owner accounts, listings, photos and consent records.", "Shops directory data"],
+              ["{{smsProvider}}", "Sends the one-time sign-in code by SMS to shop owners.", "Mobile number and the code"],
               [
                 "WhatsApp (Meta Platforms), only if you choose to message us on WhatsApp",
                 "Carries the chat between you and us. WhatsApp processes it under its own terms and privacy policy, and may process it outside India.",
@@ -195,7 +212,7 @@ export const privacyNotice: Notice = {
         blocks: [
           {
             type: "p",
-            text: "This guide is for a general audience and has no accounts. We don't knowingly collect personal data from children (under 18). We don't track children's behaviour or show them targeted ads. We don't publish an identifiable child in our photos or stories without verifiable consent from a parent or lawful guardian. If you think a child has sent us personal data, contact our Grievance Officer and we will delete it.",
+            text: "This guide is for a general audience. Only shop owners have accounts, and they must be 18 or older. We don't knowingly collect personal data from children (under 18). A family card you make for your child stays on your device: we never receive it. We don't track children's behaviour or show them targeted ads. We don't publish an identifiable child in our photos or stories without verifiable consent from a parent or lawful guardian. If you think a child has sent us personal data, contact our Grievance Officer and we will delete it.",
           },
         ],
       },
@@ -312,9 +329,24 @@ export const privacyNotice: Notice = {
                 "जब तक आप \"मेरा कैंप हटाएँ\" न दबाएँ या ब्राउज़र डेटा न मिटाएँ। हमारे पास इसकी कोई प्रति नहीं होती।",
               ],
               [
+                "**आपके बनाए परिवार कार्ड** (परिवार कार्ड पेज पर): नाम, परिवार के फ़ोन नंबर, ठहरने की जगह, मिलने की जगह, भाषाएँ और, केवल तब जब आप लिखें, एक चिकित्सा नोट। कोई कार्ड किसी **बच्चे** का हो सकता है और चिकित्सा नोट **स्वास्थ्य संबंधी जानकारी** है।",
+                "कार्ड छापने या चित्र के रूप में सहेजने के लिए, ताकि किसी के बिछड़ने पर पुलिसकर्मी या स्वयंसेवक आपके परिवार को फ़ोन कर सके। कार्ड **पूरी तरह आपके डिवाइस पर** बनते हैं; ये **हमें कभी नहीं भेजे जाते** और हमारे पास इनकी कोई प्रति नहीं होती।",
+                "पेज बंद करने पर मिट जाते हैं। केवल तब आपके डिवाइस पर ब्राउज़र की स्टोरेज में रहते हैं जब आप \"इस फ़ोन पर याद रखें\" चुनें (शुरू में बंद), जब तक आप निशान न हटाएँ, \"सब हटाएँ\" न दबाएँ या ब्राउज़र डेटा न मिटाएँ।",
+              ],
+              [
                 "**इस गाइड की ऑफ़लाइन कॉपी**, जिसे आपका ब्राउज़र आपके फ़ोन में सहेजता है: सार्वजनिक पेज (मदद, स्नान तिथियाँ, गाइड, नक्शे का पेज) और, केवल तब जब आप \"नक्शा ऑफ़लाइन के लिए सहेजें\" दबाएँ, मेले का नक्शा। इसमें **कोई व्यक्तिगत जानकारी नहीं** होती।",
                 "ताकि भीड़ में फ़ोन का नेटवर्क न होने पर भी ये पेज और नक्शा खुल सकें। इसमें से कुछ भी हमें नहीं भेजा जाता; ऑनलाइन रहते हुए आपका ब्राउज़र जो सामान्य पेज अनुरोध करता है, हम केवल वही देखते हैं।",
                 "आपके आने पर पेज ताज़ा होते हैं और पुराने संस्करण अपने आप हटते हैं। सहेजा नक्शा तब तक रहता है जब तक आप \"सहेजा नक्शा हटाएँ\" न दबाएँ या ब्राउज़र डेटा न मिटाएँ।",
+              ],
+              [
+                "**अगर आप हमारी दुकान निर्देशिका में दुकान जोड़ते हैं** (केवल दुकानदार): आपका मोबाइल नंबर, आपका नाम, दुकान का नाम, श्रेणी, विवरण, क्या बेचते हैं, खुलने का समय, भाषाएँ, सेक्टर, पहचान की जगह और मानचित्र पिन, और आपके स्टॉल की तस्वीरें। अगर हमारी फ़ील्ड टीम आपके स्टॉल पर आए: एक तस्वीर और वह जगह जहाँ ली गई। आपकी सहमति के रिकॉर्ड और लिस्टिंग में हुए बदलावों का इतिहास।",
+                "आपका खाता बनाने और सुरक्षित रखने (एक बार के कोड से साइन-इन), श्रद्धालुओं को आपकी दुकान दिखाने, लिस्टिंग दिखने से पहले जाँचने, और आपकी सहमति का प्रमाण रखने के लिए। आपका **नंबर श्रद्धालुओं को तभी दिखता है जब आप \"मेरा नंबर श्रद्धालुओं को दिखाएँ\" चालू करें** (शुरू में बंद); आप इसे कभी भी बंद कर सकते हैं। तस्वीरें कैमरे द्वारा जोड़ी गई छिपी लोकेशन जानकारी हटाकर सहेजी जाती हैं।",
+                "जब तक आप लिस्टिंग या खाता न हटाएँ; हटाई गई लिस्टिंग निर्देशिका से तुरंत और हमारे डेटाबेस से 30 दिन में हट जाती है। फ़ील्ड विज़िट की तस्वीरें: उस वर्ष के मेले के 90 दिन बाद तक। सहमति के रिकॉर्ड: खाता हटने के बाद भी, आपकी सहमति के प्रमाण के रूप में, जब तक क़ानून माँगे। साइन-इन कोड: 1 दिन।",
+              ],
+              [
+                "**अगर आप किसी दुकान की शिकायत करते हैं**: कारण, आपका नोट और, केवल अगर आप दें, आपसे संपर्क का तरीका। आपका IP पता केवल ऐसे बदले हुए रूप में रखा जाता है जिसे वापस पते में नहीं बदला जा सकता।",
+                "शिकायत जाँचने और नक़ली या धोखेबाज़ लिस्टिंग रोकने के लिए, और एक ही व्यक्ति की बहुत सारी शिकायतें रोकने के लिए।",
+                "180 दिन, फिर हटा दिया जाता है।",
               ],
               [
                 "**आप हमें ईमेल, फ़ोन कॉल या WhatsApp पर जो भेजते हैं**: आपका नाम, ईमेल पता, फ़ोन नंबर, और संदेश या कॉल की सामग्री।",
@@ -367,6 +399,8 @@ export const privacyNotice: Notice = {
             rows: [
               ["{{hostingProvider}}", "वेबसाइट होस्ट करते हैं और तकनीकी लॉग रखते हैं।", "तकनीकी डेटा, खोज शब्द"],
               ["{{emailProvider}}", "हमारा ईमेल इनबॉक्स चलाते हैं।", "आपके भेजे गए ईमेल"],
+              ["{{hostingProvider}} (डेटाबेस और तस्वीरों का भंडारण)", "दुकानदारों के खाते, लिस्टिंग, तस्वीरें और सहमति के रिकॉर्ड रखते हैं।", "दुकान निर्देशिका का डेटा"],
+              ["{{smsProvider}}", "दुकानदारों को साइन-इन का एक बार का कोड SMS से भेजते हैं।", "मोबाइल नंबर और कोड"],
               [
                 "WhatsApp (Meta Platforms), केवल तब जब आप हमें WhatsApp पर संदेश भेजना चुनें",
                 "आपके और हमारे बीच की चैट पहुँचाता है। WhatsApp इसे अपनी शर्तों और गोपनीयता नीति के अनुसार प्रोसेस करता है, और भारत के बाहर भी प्रोसेस कर सकता है।",
@@ -437,7 +471,7 @@ export const privacyNotice: Notice = {
         blocks: [
           {
             type: "p",
-            text: "यह गाइड सामान्य दर्शकों के लिए है और इसमें कोई खाता नहीं है। हम जानबूझकर बच्चों (18 वर्ष से कम) का व्यक्तिगत डेटा एकत्र नहीं करते। हम बच्चों के व्यवहार को ट्रैक नहीं करते और उन्हें लक्षित विज्ञापन नहीं दिखाते। माता-पिता या कानूनी अभिभावक की सत्यापन योग्य सहमति के बिना हम अपनी तस्वीरों या कहानियों में किसी पहचाने जा सकने वाले बच्चे को प्रकाशित नहीं करते। यदि आपको लगता है कि किसी बच्चे ने हमें व्यक्तिगत डेटा भेजा है, तो हमारे शिकायत अधिकारी से संपर्क करें, हम उसे हटा देंगे।",
+            text: "यह गाइड सामान्य दर्शकों के लिए है। केवल दुकानदारों के खाते होते हैं, और उनकी उम्र 18 वर्ष या अधिक होनी चाहिए। हम जानबूझकर बच्चों (18 वर्ष से कम) का व्यक्तिगत डेटा एकत्र नहीं करते। अपने बच्चे के लिए बनाया गया परिवार कार्ड आपके डिवाइस पर ही रहता है: वह हमें कभी नहीं मिलता। हम बच्चों के व्यवहार को ट्रैक नहीं करते और उन्हें लक्षित विज्ञापन नहीं दिखाते। माता-पिता या कानूनी अभिभावक की सत्यापन योग्य सहमति के बिना हम अपनी तस्वीरों या कहानियों में किसी पहचाने जा सकने वाले बच्चे को प्रकाशित नहीं करते। यदि आपको लगता है कि किसी बच्चे ने हमें व्यक्तिगत डेटा भेजा है, तो हमारे शिकायत अधिकारी से संपर्क करें, हम उसे हटा देंगे।",
           },
         ],
       },

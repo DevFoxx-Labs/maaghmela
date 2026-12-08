@@ -52,6 +52,7 @@ const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const SLOTS: Record<string, string[]> = {
   "/snan-dates": ["snan-table"],
   "/help": ["helplines", "report-router", "share-location"],
+  "/guides/facilities": ["facility-finder"],
   "/calendar": ["snan-table"],
 };
 const SNAN_DAY_SLOTS = ["snan-date"];
@@ -188,6 +189,7 @@ test("who-to-call cards: unique, actionable, official links only", () => {
     for (const a of c.actions) {
       if (a.kind === "call") assert.match(a.number, /^\+?\d{3,13}$/, `${c.id}: ${a.number}`);
       else if (a.href.startsWith("#")) assert.ok(anchors.has(a.href.slice(1)), `${c.id}: anchor ${a.href} missing on /help`);
+      else if (a.href.startsWith("/")) assert.ok(knownPaths.has(a.href), `${c.id}: ${a.href} is not a built page`);
       else {
         assert.match(a.href, /^https:\/\//, `${c.id}: ${a.href}`);
         assert.ok(officialHosts.has(new URL(a.href).host), `${c.id}: ${a.href} is not one of the official sources on the cards`);

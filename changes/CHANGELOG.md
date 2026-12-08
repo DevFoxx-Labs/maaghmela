@@ -1,5 +1,209 @@
 # Change log
 
+## 2026-12-08 — Week 5: every essential page in Hindi, machine test week, family card layout-shift fix
+
+**What:** owner request ("start week 5"), plan week 5 ([problem-solution-map.md](../docs/plan/problem-solution-map.md) §6): finish **WP-04** (Hindi for the P0 pages) and the test week. Real phones and hallway tests need people, so they are written up as a hand-test kit: [docs/runbooks/phase0-hand-tests.md](../docs/runbooks/phase0-hand-tests.md).
+
+- **Hindi for every essential page** (machine-assisted, awaiting review, G-37). 12 guide pages now have a Hindi version:
+  - the Snan Parva calendar and the six snan pages (`lib/content/hi/snan.ts`). Dates still come only from `edition.ts`, and the "अस्थायी" (provisional) label is on every Hindi snan page;
+  - Essentials, with the facility finder (`hi/facilities.ts`);
+  - Etiquette & packing (`hi/guidelines.ts`);
+  - Journey, with station codes kept (`hi/getting-there.ts`);
+  - Kalpvas (`hi/kalpvas.ts`);
+  - Help (week 4).
+  
+  Related-link labels are shared in `hi/related.ts`; a link with no Hindi label fails the build.
+- **Snan components in Hindi:** the table (Devanagari name first, Hindi dates and weekdays), the date card and the countdown (`components/snan/snan-text.ts`). The countdown takes its words as props, since it runs in the browser.
+- **One page pattern for translated guides:** `components/guide/localized-guide-page.tsx` (`LocalizedGuidePage`, `localizedGuideMetadata`). Slots receive the content language. Guidelines, Getting there, Kalpvas, Essentials and both snan routes use it. The sitemap lists Hindi versions of the snan pages with hreflang.
+- Hindi label consistency: the facility finder now says मेला मानचित्र like the menu.
+- **Fixed: family card layout shift (Core Web Vitals).**
+  - *Before:* CLS **0.278** (5-run median), because the form only appeared after hydration.
+  - *Now:* the empty form is in the server HTML (fixed first-card id `c0`). Saved cards or the My-camp label come from a `useSyncExternalStore` snapshot and swap in once.
+  - *After:* CLS **0.000** (EN), **0.027** (HI, font swap), and **0.000** for a returning visitor with a saved card.
+  - `cardsFromRaw()` was added to `lib/family-card/card.ts`; `emptyCard()` takes an optional id.
+- **Guards:**
+  - `check:facilities` now 13 tests:
+    - parity for all 12 translations, including snan days;
+    - every translated path's page must use the localized helper;
+    - the snan component texts match;
+    - **Hindi snan pages must say "अस्थायी" while dates are provisional and never show "checked"** (mutation-tested).
+  - `check:seo` accepts `localizedGuideMetadata()` and checks that the helper uses `guideMetadata()`.
+  - `check:safety` checks "Remember" in the new structure (mutation-tested: switched on by default → caught).
+
+**Test week, by machine (headless Chrome over CDP, production build):**
+- **Pages:** 12 P0 pages × EN + HI × 320 px light and dark = **48 page views, 164/164 checks**: renders, no sideways scroll, no console errors, Hindi pages really in Hindi (not wrapped as English). 320 px screenshots saved for review.
+- **Offline, Hindi:** the Hindi essential pack saved on the first visit. With the server stopped, all 9 translated Hindi pages opened in Hindi (**10/10**).
+- **Core Web Vitals.** Lighthouse-like mobile conditions (412 px, 150 ms RTT, 1.6 Mbps, 4× CPU slowdown), 5 cold runs, median. These are our own CDP measurements, **not Lighthouse scores** (Lighthouse CI needs owner approval, G-09):
+
+  | Page | FCP | LCP | CLS | TBT | JS transferred |
+  |---|---|---|---|---|---|
+  | `/` | 1184 ms | 1736 ms | 0.000 | 124 ms | 201 KB |
+  | `/help` | 1056 ms | 1216 ms | 0.000 | 53 ms | 201 KB |
+  | `/hi/help` | 1144 ms | 1144 ms | 0.024 | 100 ms | 201 KB |
+  | `/snan-dates` | 1076 ms | 1204 ms | 0.000 | 38 ms | 201 KB |
+  | `/guides/facilities` | 1148 ms | 1148 ms | 0.000 | 89 ms | 210 KB |
+  | `/family-card` | 1060 ms | 1092 ms | **0.278 → 0.000** | 13 ms | 209 KB |
+  | `/map` | 1204 ms | 1556 ms | 0.000 | 216 ms | 506 KB |
+
+  - **Within targets:** LCP ≤ 2.5 s on every page and CLS ≤ 0.1 after the fix.
+  - **Over budget:** JS is over the 170 KB budget on all pages (**G-24**, measured as all JS transferred, not first-load only).
+  - **Watch:** `/map` TBT 216 ms is the heaviest (maplibre).
+  - The local server has no CDN, so real TTFB will differ.
+- Week 3's family-card browser test rerun on the reworked form: **37/37**.
+
+**Threat model:**
+- *A translation alters a safety fact* (a number, a link, the provisional status): the parity test compares numbers, links and structure, and the provisional label is enforced in Hindi (enforce).
+- *Hydration mismatch exposing stored card data in server HTML:* impossible. The server never reads storage; the server form is always empty, and stored data is cleaned again on read (prevent).
+
+DPDP: no new data, storage, tracker or processor; notices unchanged.
+
+**Verified:**
+- `pnpm typecheck` and `pnpm lint` clean.
+- Suites: legal 11/11, content 36/36, seo 11/11, map 8/8, i18n 12/12, security 6/6, offline 10/10, safety 12/12, facilities 13/13.
+- **Two failures from another session's uncommitted shops-directory work, not this change:**
+  - theme 14/15: the badge at `components/shops/verification-badge.tsx:14`;
+  - content 35/36 at the final run: `app/[lang]/shops/page.tsx` links to `/shops`, which isn't registered as a page yet.
+- `pnpm build` exit 0, read directly.
+- **Not verified:**
+  - real phones, printers, screen readers and hallway tests (kit written; owner);
+  - real Lighthouse scores;
+  - a human Hindi review (G-37).
+
+## 2026-12-08 — Week 4: Mela facilities pipeline, Hindi Help page, guide translation wiring
+
+**What:** owner request ("start week 4", then "continue and finish week 4"), plan items **WP-05** and **WP-04** wiring ([problem-solution-map.md](../docs/plan/problem-solution-map.md) §6). Feature docs: [mela-facilities.md](../docs/features/mela-facilities.md) (new), [languages.md](../docs/features/languages.md) ("Translating a guide page"), [mela-map.md](../docs/features/mela-map.md), [visitor-guides.md](../docs/features/visitor-guides.md).
+
+- **Facilities (WP-05).** Built end to end, waiting for the official data (G-22):
+  - `lib/facilities/kinds.ts` holds 16 kinds in 4 groups, with EN + HI labels.
+  - `lib/facilities/data.ts` holds the `Facility` model (sector, position, hours, official phone, wheelchair/women/baby access, plus `Sourced` proof) and a `facilityLayout` record. It is **empty** until the official 2027 layout.
+  - `lib/facilities/query.ts`: filters, nearest-first, automatic hiding after `validUntil`, and the rule checker.
+  - **"Find the nearest"** on On-Ground Essentials (new `find-nearest` section, `facility-finder` slot):
+    - group chips and access chips;
+    - near me (position stays on the phone);
+    - call buttons and source stamps;
+    - "Show on map" → `/map?f=<id>`;
+    - EN + HI.
+    
+    With no data it shows an honest "waiting for the 2027 layout" box with links to Who to call, Someone is lost and the Atlas.
+  - **Mela Atlas:** four facility filters with maroon pins and a "Mela facilities" list group. They appear **only when there are facilities**: filter chips are now built from the pins present, so there are no empty "0" chips. `/map?f=<id>` selects and centres a pin after the map loads.
+- **Guide translations (WP-04 wiring).**
+  - `lib/content/guide-i18n.ts` (`localizedGuide`, `guideLocales`) serves a translated `Guide` per path.
+  - The sitemap now gets `translated` for guides (hreflang). The page canonical is its own for translations, and English with a note for others.
+- **Help & SOS in Hindi** (`/hi/help`):
+  - the page text (`lib/content/hi/help.ts`);
+  - the helpline list, the 9 who-to-call cards and their links (`lib/content/hi/help-ui.ts`, keyed by number and card id, so numbers are never retyped);
+  - `FactStamp` labels and dates.
+  
+  `HelplineList`, `ReportRouter` and `FactStamp` take `lang`. The official names of government sources on their links stay as published.
+- Hindi "Safety Desk" label aligned to the menu's **सुरक्षा केंद्र** on the lost flow and the family card.
+- **Fixed the lint error** in `components/map/mela-map-explorer.tsx:833` (refs read during render). "Show on map" now reads the pin from `data-point-id` in an event handler. `pnpm lint` is clean for the whole repo again.
+- **Fixed a build break caught during this week:** `FactStamp` imported `formatLongDate` from the server-only `guide-article.tsx`. Once the client-side finder used `FactStamp`, that pulled `next/root-params` into the browser bundle and the production build failed. `FactStamp` now has its own formatter, and a test keeps it free of server-only imports.
+- **Guards:** `pnpm check:facilities` (new, 10 tests, in `pnpm check` and CI):
+  - real facilities must be official or field-verified, sourced, unexpired, inside the map, plain text, with unique ids and the layout recorded;
+  - the rule checker catches 11 kinds of bad facility;
+  - on a 20-item **test-only** sample (`scripts/fixtures/facilities-sample.ts`, never imported by the site): filters, nearest-first, expiry, map pins, links and directions by name;
+  - EN/HI parity of the finder texts;
+  - **translation parity**: the same section ids, block shapes, slots, links, related links, helpline numbers and FAQ count as English, and no English headings left;
+  - Hindi text for every helpline and card, with numbers preserved;
+  - `FactStamp` stays client-safe.
+  
+  Mutation-tested: an English heading, a wrong number and a broken link in the Hindi page, and a missing Hindi card were all caught.
+
+**Threat model:**
+- *Unofficial or fake facility data (a fake "lost-and-found" or phone number):* official/field-verified status and a source are required, the layout must be recorded, and phones are digits only (prevent + enforce).
+- *Stale facilities after the Mela:* hidden after `validUntil`, and the daily CI run fails (detect).
+- *Injected markup or links in facility text:* plain text is enforced and React escapes it (prevent).
+- *Location privacy:* near me runs in the browser only (prevent).
+- *A translation changing a helpline number:* the parity test compares numbers (enforce).
+
+DPDP: no new personal data, storage, tracker or processor; notices unchanged.
+
+**Verified:**
+- `pnpm typecheck` clean; `pnpm lint` clean (whole repo).
+- Checks per suite: legal 11/11, content 36/36, seo 11/11, map 8/8, i18n 12/12, security 6/6, offline 10/10, safety 12/12, **facilities 10/10**.
+- **theme 14/15:** the failing test is "no pill-shaped buttons" on `components/shops/verification-badge.tsx:14`, the shops-directory work in progress from another session, not this change. `pnpm check` (and CI) stop there until it is fixed.
+- One of this week's own guard tests (the FactStamp import guard) first failed because it matched a code comment; it now checks import lines only and was mutation-tested.
+- `pnpm build` passes (exit code read directly). The first build attempt failed on the `FactStamp` import; that is fixed above.
+- **Headless Chrome over CDP: 18/18 passed:**
+  - `/hi/help` has a Hindi title, cards, Call 112 and lost button;
+  - no English sentences outside official source names;
+  - `lang=hi`, hreflang to English, canonical `/hi/help`;
+  - no console errors; no sideways scroll at 320 px light/dark;
+  - `/help` unchanged; `/ta/help` shows English with the note;
+  - the Essentials empty state with working links;
+  - the Atlas shows only the 6 existing filters.
+  
+  The `/hi/help` screenshot was looked at.
+- Note: all pages are `noindex` in local builds (indexing switch off without an https `SITE_URL`), so indexing of `/hi/help` was checked by its canonical, not robots.
+- **Not verified:** the finder and Atlas **with data** in a browser (**G-38**); real phones; the Hindi review (G-37).
+
+## 2026-12-08 — Week 3: "Someone is lost" flow and the family card
+
+**What:** owner request ("start week 3"), plan items **WP-02** and **WP-03** ([problem-solution-map.md](../docs/plan/problem-solution-map.md) §6). Problems I01–I07, E09, K01, H10, H14, N12. Feature doc: [lost-person-and-family-card.md](../docs/features/lost-person-and-family-card.md).
+- **`/help/lost`** (EN + HI):
+  - a Call 112 button and two jump links ("Someone in my group is lost" / "I am lost");
+  - 5 steps for the family: meeting point → Khoya-Paya centre or police post → 1098 / 14567 / 112 → announcement → stay reachable;
+  - what to tell the centre;
+  - a "real help is free" fraud warning (1930);
+  - 3 big-text steps for the lost person, with "Share my location";
+  - "Before you go into the crowd".
+  
+  The Khoya-Paya number comes only from `melaHelplines` and shows "not yet published" with its source stamp. No unsourced claims: the lead no longer says how fast people are found.
+- **Share my location → SMS fallback:** a new **Send by SMS** button (`sms:?&body=…`, the recipient chosen in the SMS app; SMS needs no mobile data). The component's texts can now be passed in (EN/HI).
+- **Help page:** a second big **"Someone is lost?"** button under Call 112. The "lost" who-to-call card links to `/help/lost` in the same tab (internal links in the cards now use the locale-aware `Link`). The lost-person section links to the full flow and the family card.
+- **`/family-card`** (EN + HI form; the printed card is always EN + HI):
+  - up to 8 cards; "Where you are staying" is pre-filled from **My camp**;
+  - live validation of phone numbers, with a preview;
+  - **Print cards**: 4 per A4 with dashed cut lines; only the sheet prints (`data-print="cards"` + print CSS);
+  - **Save as image**: a PNG drawn on canvas, with a safe file name;
+  - **Remember on this phone**: unticked by default; unticking deletes the stored cards;
+  - **Delete all** with an in-page confirm (no `confirm()`).
+- **Offline:** both pages joined the essential pack.
+- **DPDP:** cards are made and kept only on the device, never sent. `mm_family_cards` is added to the cookie registry (strictly necessary, on-device, opt-in) and the Cookie Policy. The **Privacy Notice EN + HI** gets a row for family cards (child's data, health data, never sent to us, retention) and a sentence in *Children*. Notice and policy versions stay **2026-12-08**, because versions are ISO dates and both were already bumped today for the offline copy (Week 2): **one version covers both changes**.
+- **Trojan Source hardening:** literal invisible direction-control characters in six source files (`camp-store.ts`, `shops/validation.ts`, `check-map.ts`, `check-shops.ts` and the new files) are replaced with visible `\u` escapes. `check:security` now fails on any literal one (CVE-2021-42574), mutation-tested.
+- **Guards:** `pnpm check:safety` (new, 12 tests, in `pnpm check` and CI):
+  - EN/HI parity of steps, calls and links;
+  - only known helplines, and every bold number must be one;
+  - links point to built pages; no typed phone numbers;
+  - the Khoya-Paya source;
+  - both pages are registered, bilingual and offline;
+  - SMS encoding and length cap;
+  - the text cleaner (bidi, control characters, ZWJ kept, character caps);
+  - phone rules;
+  - stored-data re-validation (bad JSON, oversize, duplicates, unsafe ids);
+  - opt-in storage and delete;
+  - **no network calls in the card code**;
+  - registry and Privacy Notice entries;
+  - safe download names.
+  
+  All three mutation tests were caught (a wrong helpline number, "Remember" on by default, bidi stripping removed).
+
+**Threat model:**
+- *Children's/health data leaking:* nothing leaves the device; no fetch, beacon, share or server action in the card code (tested; e2e saw 0 requests with the card text). Storage is opt-in and deletable (prevent).
+- *Fake "we found your child" fraud:* a warning on the page; we keep no public list of lost people (prevent).
+- *Wrong number sends people to a stranger:* numbers are only from the helpline list, and every bold number is checked (enforce).
+- *A printed number tampered with by direction characters:* bidi overrides stripped while typing and on reading back (prevent); a source-level guard was added.
+- *Injected markup in names:* plain text only and React-escaped; the e2e shows `<img onerror>` rendered as text (prevent).
+- *Malicious stored data:* re-validated, capped, ignored if over 50 KB (prevent).
+- *Path tricks in the download name:* Latin-only slug (tested).
+
+**Verified:**
+- `pnpm typecheck` clean; `pnpm lint` clean for this change. One error remains in `components/map/mela-map-explorer.tsx:833` (another session's uncommitted map work).
+- `pnpm check`: legal 11/11, content 36/36, seo 11/11, map 8/8, theme 15/15, i18n 12/12, security 6/6, offline 10/10, **safety 12/12**. `pnpm build` passes.
+- **Headless Chrome over CDP: 37/37 passed**:
+  - the Help button and card link;
+  - `/help/lost` with 5 + 3 steps, call links and the Khoya-Paya note;
+  - no sideways scroll at 320 px light/dark and 1280 px;
+  - Send by SMS carries the location; Hindi pages render;
+  - the card form: "Remember" off by default, nothing stored until ticked, stored and restored after ticking, Add person copies the stay, invalid-phone error, bidi stripped, HTML shown as text;
+  - print media shows only the card sheet; A4 PDF printed;
+  - Save as image gives a PNG named `family-card-ravi-…png`;
+  - **0 network requests carried the card text**; Delete all clears;
+  - offline after one visit: both pages open and the maker works.
+  
+  Screenshots and the printed PDF were looked at: the bilingual labels render correctly.
+- **Not verified:** real phones and printers (Android print services vary; G-34), screen readers, the Hindi review (**G-37**), QR code (**G-36**, needs `qrcode` approval).
+
 ## 2026-12-08 — Week 2: offline mode (works without signal)
 
 **What:** owner request ("start week 2"), plan item **WP-01** ([problem-solution-map.md](../docs/plan/problem-solution-map.md) §6). Problems D14, D15, I16, N05, N06; closes **G-23**. Feature doc: [offline-mode.md](../docs/features/offline-mode.md).
@@ -84,6 +288,7 @@
   - `pnpm lint`: clean for the new files. One older error remains in `components/map/mela-map-explorer.tsx:833` from earlier uncommitted work.
   - The pages render with status 200, with no horizontal scroll at 360 and 390 px, in light and dark mode (headless Chromium screenshots).
 - **Not verified:** a real phone with GPS, and a Lighthouse run.
+- **Follow-up:** `/places/[slug]` now exports `instant = false`. This clears the dev-only "Instant" overlay that `await params` caused. Every slug is prerendered by `generateStaticParams`, so the page is already fully static, and unknown slugs still return a real 404. `/snan-dates/[slug]` got the same fix (all six snan days are prerendered).
 
 ## 2026-12-08 — Week 1: CI gates, CSP, sourced facts, "Who to call, where to report"
 

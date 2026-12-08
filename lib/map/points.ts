@@ -6,13 +6,15 @@
  * on the ground by a person yet (gap G-20), so the map says "approximate" and directions
  * always search Google Maps by NAME, never by these coordinates.
  *
- * Mela-only facilities (sectors, pontoon bridges, toilets, medical camps, police posts,
- * lost & found centres, parking) are NOT here: they change every year and must come from the
- * official 2027 layout (gap G-22). Never add them from other private websites.
+ * Mela-only facilities (toilets, medical camps, police posts, lost & found centres, parking,
+ * bridges) come ONLY from lib/facilities/data.ts, which is filled from the official layout
+ * (WP-05/WP-08, gap G-22). They show as four group filters, and only once there are any.
  */
 import { placeKinds, placePath, places, type PlaceKind } from "../content/places.ts";
+import { facilities as facilityData, type Facility } from "../facilities/data.ts";
+import { FACILITY_GROUP_ORDER, facilityGroups, facilityKinds, type FacilityMapCategory } from "../facilities/kinds.ts";
 
-export type MapCategory = PlaceKind | "rail" | "bus" | "air";
+export type MapCategory = PlaceKind | "rail" | "bus" | "air" | FacilityMapCategory;
 
 export const mapCategories: Record<MapCategory, { label: string; labelHi: string; plural: string }> = {
   sangam: { label: placeKinds.sangam.label, labelHi: "संगम", plural: "Sangam" },
@@ -21,9 +23,23 @@ export const mapCategories: Record<MapCategory, { label: string; labelHi: string
   rail: { label: "Railway station", labelHi: "रेलवे स्टेशन", plural: "Railway stations" },
   bus: { label: "Bus station", labelHi: "बस अड्डा", plural: "Bus stations" },
   air: { label: "Airport", labelHi: "हवाई अड्डा", plural: "Airport" },
+  "f-help": { label: facilityGroups.help.label, labelHi: facilityGroups.help.labelHi, plural: "Help & lost and found" },
+  "f-health": { label: facilityGroups.health.label, labelHi: facilityGroups.health.labelHi, plural: "Medical" },
+  "f-basics": { label: facilityGroups.basics.label, labelHi: facilityGroups.basics.labelHi, plural: "Water & toilets" },
+  "f-getting-around": { label: facilityGroups["getting-around"].label, labelHi: facilityGroups["getting-around"].labelHi, plural: "Parking & bridges" },
 };
 
-export const MAP_CATEGORY_ORDER: MapCategory[] = ["sangam", "ghat", "temple", "rail", "bus", "air"];
+export const MAP_CATEGORY_ORDER: MapCategory[] = [
+  "sangam",
+  "ghat",
+  "temple",
+  ...FACILITY_GROUP_ORDER.map((g) => facilityGroups[g].map),
+  "rail",
+  "bus",
+  "air",
+];
+
+export const isFacilityCategory = (c: MapCategory): c is FacilityMapCategory => c.startsWith("f-");
 
 export type MapPoint = {
   id: string;
@@ -33,7 +49,8 @@ export type MapPoint = {
   summary: string;
   lat: number;
   lng: number;
-  source: "osm" | "estimate";
+  /** "official" = the Mela administration's layout; "field" = checked on the ground by our team. */
+  source: "osm" | "estimate" | "official" | "field";
   /** Our page about it. */
   href: string;
   /** Text for the Google Maps directions search. */
@@ -115,7 +132,24 @@ const transport: MapPoint[] = [
   },
 ];
 
-export function mapPoints(): MapPoint[] {
+/** A facility as a map pin: grouped filter, Essentials page link, directions by name. */
+export function facilityPoint(f: Facility): MapPoint {
+  const kind = facilityKinds[f.kind];
+  return {
+    id: f.id,
+    name: f.name,
+    nameHi: f.nameHi,
+    category: facilityGroups[kind.group].map,
+    summary: [kind.label, f.sector ? `Sector ${f.sector}` : "", f.note ?? ""].filter(Boolean).join(" · "),
+    lat: f.lat,
+    lng: f.lng,
+    source: f.status === "field-verified" ? "field" : "official",
+    href: "/guides/facilities",
+    mapsQuery: `${f.name}, Magh Mela, Prayagraj`,
+  };
+}
+
+export function mapPoints(list: Facility[] = facilityData): MapPoint[] {
   const placePoints: MapPoint[] = places.map((p) => ({
     id: p.slug,
     name: p.name,
@@ -128,7 +162,7 @@ export function mapPoints(): MapPoint[] {
     href: placePath(p.slug),
     mapsQuery: p.mapsQuery,
   }));
-  return [...placePoints, ...transport];
+  return [...placePoints, ...list.map(facilityPoint), ...transport];
 }
 
 /** River labels drawn on the map (orientation only). */

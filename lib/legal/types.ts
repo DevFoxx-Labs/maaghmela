@@ -21,7 +21,7 @@ export type Section = { id: string; heading: string; blocks: Block[] };
 export type NoticeBody = { title: string; summary: string; sections: Section[] };
 
 export type Notice = {
-  slug: "privacy" | "terms" | "cookies" | "grievance";
+  slug: "privacy" | "terms" | "cookies" | "grievance" | "vendor-terms";
   /** Date-based version, e.g. "2026-12-06". Bump on every text change. */
   version: string;
   lastUpdated: string; // ISO yyyy-mm-dd

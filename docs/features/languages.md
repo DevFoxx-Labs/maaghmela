@@ -110,7 +110,15 @@ Web only. No admin. The apps (later) should read the same `lib/i18n/messages` ke
 
 ## Known limits / open gaps
 
-- **G-25 🟠** Guide, place, snan-day and map page texts are English only (phase 2, Hindi first).
+- **G-25 🟠** Since 2026-12-08 every **safety and essentials page is in Hindi**: Help, Someone is lost, Family card, the Snan calendar and all six snan pages, Essentials, Etiquette, Journey and Kalpvas (12 guide pages plus the two safety pages). Still English only: place pages, the map page text, Stays, Discover, People (already in Hindi), Chronicles and the other 21 languages.
+
+### Translating a guide page (WP-04, since 2026-12-08)
+
+1. Create `lib/content/hi/<page>.ts` exporting a full `Guide` for the same `path` (start from `{ ...englishGuide }`). Keep the same section ids in the same order, the same block types and list lengths, the same slots, the same links and the same helpline numbers.
+2. Register it in `lib/content/guide-i18n.ts` (`translations[path]`, `reviewed: false`).
+3. In the page, use `LocalizedGuidePage` and `localizedGuideMetadata` (`components/guide/localized-guide-page.tsx`). Give slots as `slots={(lang) => ({ … })}` so slot components can show their own text in that language (see `app/[lang]/snan-dates/page.tsx`). Related links get Hindi labels from `lib/content/hi/related.ts` (`relatedInHindi`), which fails the build if a link has no Hindi label.
+4. `pnpm check:facilities` fails on any structural drift (ids, blocks, links, numbers, FAQ count, English headings left in). The sitemap then lists the Hindi URL with hreflang, and `/hi/<page>` gets its own canonical.
+5. After a native-speaker review, set `reviewed: true` and record it in the change log.
 - **G-26 🟠** All 22 translations are machine-assisted; native-speaker review needed before they are
   indexed. Lowest confidence: Bodo, Kashmiri, Manipuri, Santali, Sindhi (then Dogri, Konkani).
 - **G-03** Legal notices: Hindi needs a translator's review; other languages are not planned

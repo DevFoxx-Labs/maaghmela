@@ -337,3 +337,32 @@ html:not([data-script="latn"]) :is(h1, h2, h3, h4) {
     scroll-behavior: auto !important;
   }
 }
+
+/* Family card printing (WP-03): while data-print="cards" is set, only the card sheet prints,
+   four A6-ish cards per A4 page with dashed cut lines. The sheet is hidden on screen. */
+.family-print {
+  display: none;
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 8mm;
+  }
+  html[data-print="cards"] body > *:not(.family-print) {
+    display: none !important;
+  }
+  html[data-print="cards"] body {
+    padding: 0 !important;
+    background: #fff !important;
+  }
+  html[data-print="cards"] .family-print {
+    display: grid;
+    grid-template-columns: 94mm 94mm;
+    gap: 6mm;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  html[data-print="cards"] .family-print > * {
+    break-inside: avoid;
+  }
+}

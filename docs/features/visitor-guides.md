@@ -57,7 +57,7 @@ flowchart LR
 5. When the official notice is out, set `bathingDatesStatus: "official"` plus `bathingSourceNotice`/`bathingSourceUrl`: the labels disappear, the notice is listed first under Sources, the "Checked on …" stamp and the snan-day Events turn on.
 6. If a date is missing (`null`), its row says **"To be confirmed"**.
 
-**Help page:**
+**Help page:** (in Hindi at `/hi/help` since 2026-12-08: text, helpline list, who-to-call cards and source stamps; numbers always come from the English data)
 1. A large **Call 112** button sits near the top (tap to call on phones), then the other national helplines.
 2. **Mela helplines** (police control room, lost & found centre, central hospital) say "To be added from the official Mela notice" until filled. Once filled, each number shows its source under it ("Official source · checked 12 Jan 2027 · Mela notice").
 3. **Who to call, where to report** (added 2026-12-07; plan item N-1). There is one card per situation. Each card says what to do, gives one-tap buttons to the official service, and ends with a small stamp saying where that fact comes from:

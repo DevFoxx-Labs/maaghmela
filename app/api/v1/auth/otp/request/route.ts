@@ -17,7 +17,7 @@ export async function POST(req: Request) {
     const { phone: raw } = await readJson(req, phoneInput);
     const phone = normaliseMobile(raw);
     if (!phone) throw new HttpError(422, "bad_phone", "Enter a 10-digit Indian mobile number.");
-    const limit = await requestOtp(phone, "sign_in", requestContext(req).ip); // calls rateLimit()
+    const limit = await requestOtp(phone, "sign_in", requestContext(req).ip);
     if (!limit.ok) return tooMany(limit);
     return json({ status: "sent", expiresInSec: 300 });
   });

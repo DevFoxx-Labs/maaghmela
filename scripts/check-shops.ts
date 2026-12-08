@@ -82,8 +82,8 @@ test("shop input: rejects unknown fields (mass assignment), markup, bad pins, no
 });
 
 test("text is cleaned of control and bidi characters", () => {
-  assert.equal(cleanText("  Ram‮  Prasad​ \u0007 "), "Ram Prasad");
-  assert.equal(shopInput.parse({ ...validShop, name: "  Gupta‮   Store " }).name, "Gupta Store");
+  assert.equal(cleanText("  Ram\u202E  Prasad\u200B \u0007 "), "Ram Prasad");
+  assert.equal(shopInput.parse({ ...validShop, name: "  Gupta\u202E   Store " }).name, "Gupta Store");
 });
 
 test("payment IDs, links and long numbers in text go to review (fraud)", () => {

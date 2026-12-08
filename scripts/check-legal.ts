@@ -42,7 +42,7 @@ function blockTexts(b: Block): string[] {
 
 test("every notice has a version, date, status and both languages", () => {
   const slugs = notices.map((n) => n.slug);
-  assert.deepEqual([...new Set(slugs)].sort(), ["cookies", "grievance", "privacy", "terms"]);
+  assert.deepEqual([...new Set(slugs)].sort(), ["cookies", "grievance", "privacy", "terms", "vendor-terms"]);
   for (const n of notices) {
     assert.match(n.version, ISO, `${n.slug} version`);
     assert.match(n.lastUpdated, ISO, `${n.slug} lastUpdated`);

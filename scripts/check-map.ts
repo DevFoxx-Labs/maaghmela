@@ -91,10 +91,10 @@ test("my camp: validated on read, label is plain text, round-trips through stora
   assert.equal(parseCamp({ lat: 28.6, lng: 77.2 }), null, "outside the map area");
   assert.equal(parseCamp({ lat: "x", lng: 81.88 }), null);
   assert.equal(parseCamp({ lat: Infinity, lng: 81.88 }), null);
-  const label = cleanCampLabel(`  Sector 5‮\n Block B ${"x".repeat(200)}`);
+  const label = cleanCampLabel(`  Sector 5\u202E\n Block B ${"x".repeat(200)}`);
   assert.ok(label.startsWith("Sector 5 Block B"));
   assert.equal(label.length, CAMP_LABEL_MAX);
-  assert.ok(!/[\u0000-\u001f‪-‮]/.test(label));
+  assert.ok(!/[\u0000-\u001f\u202A-\u202E]/.test(label));
 
   const mem = new Map<string, string>();
   const store = { getItem: (k: string) => mem.get(k) ?? null, setItem: (k: string, v: string) => void mem.set(k, v) };

@@ -120,7 +120,7 @@ export const reportChannels: ReportChannel[] = [
     situation: "Someone in your group is lost",
     advice:
       "Go to your meeting point first. Then go to the nearest lost-and-found (Khoya-Paya) centre or police post and ask for an announcement. For a child, also call 1098. The Mela's own Khoya-Paya numbers will be added here from the official notice.",
-    actions: [{ kind: "link", href: "#lost-person", label: "What to do, step by step" }, call("1098"), call("112")],
+    actions: [{ kind: "link", href: "/help/lost", label: "What to do, step by step" }, call("1098"), call("112")],
     fact: melaHelplines[1],
   },
   {
@@ -248,7 +248,11 @@ export const helpGuide: Guide = {
           type: "callout",
           tone: "info",
           title: "Before you go into the crowd",
-          text: "Put a card with the person's name, your stay's address and two family phone numbers in every child's and elder's pocket. Agree on one meeting point everyone can find.",
+          text: "Put a card with the person's name, your stay's address and two family phone numbers in every child's and elder's pocket: make one on this site with the [family card](/family-card). Agree on one meeting point everyone can find.",
+        },
+        {
+          type: "p",
+          text: "**Full steps, for the family and for the person who is lost:** [Someone is lost? What to do](/help/lost).",
         },
       ],
     },

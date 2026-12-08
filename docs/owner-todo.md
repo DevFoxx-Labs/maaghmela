@@ -13,6 +13,32 @@ See [place-guides-and-routes.md](features/place-guides-and-routes.md).
 - [ ] Walk or drive the written routes once (G-35).
 - [ ] Real photos of Alopi Devi and Nagvasuki are still missing (see the 2026-12-06 photos list).
 
+## 2026-12-08 — Week 5: Hindi pages and the test week
+
+Full kit: [docs/runbooks/phase0-hand-tests.md](runbooks/phase0-hand-tests.md).
+
+- [ ] Run the **hand tests** before 10 Jan 2027: airplane mode on 3 phones (cheap Android, mid-range Android, iPhone), family-card printing, and **hallway tests with 5 people (at least 2 aged 60+)**. Send the results so they go into the change log.
+- [ ] The Hindi reviewer's list now has **12 more pages**: `/hi/snan-dates` and the six snan pages, `/hi/guides/facilities`, `/hi/guides/guidelines`, `/hi/guides/getting-there`, `/hi/discover/kalpvas` (G-37).
+- [ ] Approve `@lhci/cli` (dev only) for real Lighthouse scores in CI. Until then we measure Core Web Vitals ourselves (numbers in the change log).
+- [ ] Decide on the JS budget work (G-24, plan item F4): all pages are around 200 KB against a 170 KB budget.
+
+## 2026-12-08 — Week 4: facilities and Hindi Help
+
+Full details: [docs/features/mela-facilities.md](features/mela-facilities.md), [docs/features/languages.md](features/languages.md).
+
+- [ ] When the Mela administration publishes the **2027 layout** (sectors, lost-and-found centres, police posts, medical camps, water, toilets, parking, bridges), send the link or PDF. Loading it is WP-08: every item gets the official source and the Mela end date.
+- [ ] Ask the Hindi reviewer to also read **`/hi/help`** (page, helpline names, the 9 cards) together with the lost flow and family card (G-37).
+- [ ] Decide whether official government source names (e.g. "National Cyber Crime Reporting Portal") should be shown in Hindi on Hindi pages, or kept as published (current choice).
+
+## 2026-12-08 — Week 3: "Someone is lost" and the family card
+
+Full details: [docs/features/lost-person-and-family-card.md](features/lost-person-and-family-card.md).
+
+- [ ] Ask the Hindi reviewer to read `/hi/help/lost`, `/hi/family-card` and **one printed card** (the labels are English + Hindi) (G-37).
+- [ ] Approve `qrcode` (dev only, build time, 0 KB shipped) so each card gets a QR code to the help page (G-36).
+- [ ] Print a sheet of cards on a real printer and from an Android phone, and check they are readable and cut cleanly.
+- [ ] When the official notice is out, the **Khoya-Paya number** goes into `lib/content/help.ts` with a second reviewer and a test call; it then appears on the lost page automatically.
+
 ## 2026-12-08 — Week 2: offline mode
 
 Full details: [docs/features/offline-mode.md](features/offline-mode.md) ("How to test by hand").

@@ -1,23 +1,28 @@
 import type { Metadata } from "next";
-import { getLocale } from "@/lib/i18n/server";
 import { notFound } from "next/navigation";
-import { GuideArticle } from "@/components/guide/guide-article";
+import { LocalizedGuidePage, localizedGuideMetadata } from "@/components/guide/localized-guide-page";
 import { snanPhotos } from "@/lib/content/photos";
 import { snanDayGuide } from "@/lib/content/snan-day-guide";
 import { getSnanDay, getSnanDays, snanDatesProvisional } from "@/lib/content/snan";
 import { snanEventJsonLd } from "@/lib/snan-calendar";
-import { guideMetadata } from "@/lib/seo";
 import { SnanDateCard } from "@/components/snan/snan-date-card";
 
 export function generateStaticParams() {
   return getSnanDays().map((d) => ({ slug: d.slug }));
 }
 
+/**
+ * All six snan days are prerendered by generateStaticParams, so each page is fully static and
+ * production prefetch loads it whole. Opting out of the dev-only instant check keeps `notFound()`
+ * a real 404 for unknown slugs instead of moving the page behind a <Suspense> fallback.
+ */
+export const instant = false;
+
 export async function generateMetadata({ params }: PageProps<"/[lang]/snan-dates/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const day = getSnanDay(slug);
   if (!day) return {};
-  return guideMetadata(snanDayGuide(day), await getLocale());
+  return localizedGuideMetadata(snanDayGuide(day));
 }
 
 export default async function SnanDayPage({ params }: PageProps<"/[lang]/snan-dates/[slug]">) {
@@ -26,10 +31,10 @@ export default async function SnanDayPage({ params }: PageProps<"/[lang]/snan-da
   if (!day) notFound();
   const guide = snanDayGuide(day);
   return (
-    <GuideArticle
+    <LocalizedGuidePage
       guide={guide}
       photo={snanPhotos[day.slug]}
-      slots={{ "snan-date": <SnanDateCard day={day} /> }}
+      slots={(lang) => ({ "snan-date": <SnanDateCard day={day} lang={lang} /> })}
       structuredData={day.date && !snanDatesProvisional() ? [snanEventJsonLd({ ...day, date: day.date })] : []}
     />
   );

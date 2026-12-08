@@ -16,7 +16,7 @@ export const CAMP_LABEL_MAX = 80;
 export function cleanCampLabel(raw: unknown): string {
   if (typeof raw !== "string") return "";
   return raw
-    .replace(/[\u0000-\u001f\u007f-\u009f​-‏‪-‮⁦-⁩]/g, " ")
+    .replace(/[\u0000-\u001f\u007f-\u009f\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g, " ")
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, CAMP_LABEL_MAX);

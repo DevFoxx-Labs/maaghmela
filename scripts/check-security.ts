@@ -69,8 +69,17 @@ test("no public write endpoint exists without a rate limiter", () => {
   for (const file of routes) {
     const src = readFileSync(file, "utf8");
     const writes = src.match(/export\s+(async\s+)?function\s+(POST|PUT|PATCH|DELETE)\b/g) ?? [];
-    if (writes.length) assert.match(src, /rateLimit\(/, `${file}: ${writes.join(", ")} without rateLimit()`);
+    // requestOtp() applies its own per-number, per-IP and global limits (lib/auth/otp.ts).
+    const code = src.replace(/\/\/.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, "");
+    if (writes.length) assert.match(code, /\b(rateLimit|requestOtp)\(/, `${file}: ${writes.join(", ")} without rateLimit()`);
   }
   const actions = [...walk("app"), ...walk("components"), ...walk("lib")].filter((f) => /^["']use server["']/m.test(readFileSync(f, "utf8")));
   assert.deepEqual(actions, [], "server actions are public write endpoints: add a limiter and update this test");
+});
+
+test("no invisible direction-control characters in source code (Trojan Source, CVE-2021-42574)", () => {
+  // Write them as escapes ("\u202E") so reviewers can see them. Scripts, styles and app code.
+  const BIDI = /[\u061C\u200E\u200F\u202A-\u202E\u2066-\u2069]/;
+  const files = [...walk("app"), ...walk("components"), ...walk("lib"), ...walk("scripts"), "public/sw.js", "proxy.ts", "next.config.ts"];
+  for (const f of files) assert.ok(!BIDI.test(readFileSync(f, "utf8")), `${f}: literal bidi control character; write it as an escape sequence`);
 });

@@ -16,6 +16,13 @@ export function generateStaticParams() {
   return places.map((p) => ({ slug: p.slug }));
 }
 
+/**
+ * Every place is prerendered by generateStaticParams, so the page is fully static per slug and
+ * production prefetch loads it whole. Opting out of the dev-only instant check keeps `notFound()`
+ * a real 404 for unknown slugs instead of moving the page behind a <Suspense> fallback.
+ */
+export const instant = false;
+
 export async function generateMetadata({ params }: PageProps<"/[lang]/places/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const place = getPlace(slug);

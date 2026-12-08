@@ -110,7 +110,7 @@ Web only. The pins (`lib/map/points.ts`) and the camp rules (`lib/map/camp-store
 
 ## Known limits / open gaps
 
-- **G-22** 🟠: no Mela facilities yet (sectors, pontoon bridges, toilets, medical camps, police posts, lost & found, parking). They wait for the official 2027 layout.
+- **G-22** 🟠: no Mela facilities yet; they wait for the official 2027 layout. Since 2026-12-08 the Atlas is ready for them: four facility filters (Help & lost and found, Medical, Water & toilets, Parking & bridges) with maroon pins and a "Mela facilities" list group appear as soon as `lib/facilities/data.ts` has items, and `/map?f=<id>` opens a facility's pin. See [mela-facilities.md](mela-facilities.md).
 - **G-20** 🟠: pin positions are not yet checked on the ground. Four are our own estimates.
 - **G-23** 🟡: no offline mode. The browser cache keeps tiles that were viewed, but there is no service worker to save the whole area in advance.
 - **G-24** 🟡: the site's shared initial JS (about 184 KB gz) is above the 170 KB budget before any map code. The map adds about 10 KB to the first load; maplibre (about 300 KB) loads afterwards.

@@ -1,16 +1,22 @@
 import type { Metadata } from "next";
-import { guideMetadata } from "@/lib/seo";
-import { getLocale } from "@/lib/i18n/server";
-import { GuideArticle } from "@/components/guide/guide-article";
+import { LocalizedGuidePage, localizedGuideMetadata } from "@/components/guide/localized-guide-page";
 import { guidePhotos } from "@/lib/content/photos";
 import { facilitiesGuide } from "@/lib/content/facilities";
-
-const guide = facilitiesGuide;
+import { FacilityFinder } from "@/components/facilities/facility-finder";
+import { facilities } from "@/lib/facilities/data";
+import { finderText } from "@/lib/facilities/text";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return guideMetadata(guide, await getLocale());
+  return localizedGuideMetadata(facilitiesGuide);
 }
 
+/** English and Hindi (WP-04), with the facility finder (WP-05). */
 export default function FacilitiesPage() {
-  return <GuideArticle guide={guide} photo={guidePhotos[guide.path]} />;
+  return (
+    <LocalizedGuidePage
+      guide={facilitiesGuide}
+      photo={guidePhotos[facilitiesGuide.path]}
+      slots={(lang) => ({ "facility-finder": <FacilityFinder facilities={facilities} lang={lang} strings={finderText[lang]} /> })}
+    />
+  );
 }

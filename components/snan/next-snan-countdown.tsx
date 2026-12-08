@@ -20,16 +20,26 @@ const getServerToday = () => null; // the prerendered HTML has no "now"; the box
  * "Next main snan: X, in N days". Reads the clock only in the browser (Cache Components
  * prerenders the page), and reserves its height so nothing shifts when it fills in.
  */
-export function NextSnanCountdown({ days }: { days: DatedSnan[] }) {
+export type CountdownStrings = { next: string; today: string; tomorrow: string; inDays: string; over: string };
+
+const COUNTDOWN_EN: CountdownStrings = {
+  next: "Next main snan:",
+  today: "today",
+  tomorrow: "tomorrow",
+  inDays: "in {n} days",
+  over: "This season's main snan days are over. Dates for the next Mela will appear here once announced.",
+};
+
+export function NextSnanCountdown({ days, strings: s = COUNTDOWN_EN }: { days: DatedSnan[]; strings?: CountdownStrings }) {
   const today = useSyncExternalStore(subscribe, getToday, getServerToday);
   const next = today ? nextEvent(days, today) : null;
 
   let text: React.ReactNode = " ";
   if (today && next) {
-    const when = next.daysLeft === 0 ? "today" : next.daysLeft === 1 ? "tomorrow" : `in ${next.daysLeft} days`;
+    const when = next.daysLeft === 0 ? s.today : next.daysLeft === 1 ? s.tomorrow : s.inDays.replace("{n}", String(next.daysLeft));
     text = (
       <>
-        Next main snan:{" "}
+        {s.next}{" "}
         <Link href={next.path} className="font-semibold text-ink underline underline-offset-2">
           {next.name}
         </Link>
@@ -37,7 +47,7 @@ export function NextSnanCountdown({ days }: { days: DatedSnan[] }) {
       </>
     );
   } else if (today) {
-    text = "This season's main snan days are over. Dates for the next Mela will appear here once announced.";
+    text = s.over;
   }
 
   return (
