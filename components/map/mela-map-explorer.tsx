@@ -12,9 +12,14 @@ import {
   BellIcon,
   Bus01Icon,
   Cancel01Icon,
+  Compass01Icon,
   Copy01Icon,
   Delete02Icon,
+  InformationCircleIcon,
+  Location01Icon,
   LocationUser01Icon,
+  LockIcon,
+  MapsLocation01Icon,
   Navigation03Icon,
   Share08Icon,
   StairsIcon,
@@ -350,35 +355,63 @@ export function MelaMapExplorer({ points, rivers }: { points: MapPoint[]; rivers
     }
   }
 
+  function resetView() {
+    const map = mapRef.current;
+    if (!map) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    map[reduce ? "jumpTo" : "flyTo"]({ center: MAP_CENTER, zoom: 13.6 });
+  }
+
   const toCamp = me && camp ? { km: distanceKm(me, camp), deg: bearingDeg(me, camp) } : null;
   const mapReady = status === "ready";
+  // With the blue dot on, the list shows the nearest places first.
+  const ordered = me ? [...visible].sort((a, b) => distanceKm(me, a) - distanceKm(me, b)) : visible;
+  const groups = [
+    { id: "sacred", title: "Sacred places", items: ordered.filter((p) => !isTransport(p.category)) },
+    { id: "transport", title: "Arriving and leaving", items: ordered.filter((p) => isTransport(p.category)) },
+  ].filter((g) => g.items.length > 0);
 
   // ── Render ──────────────────────────────────────────────────────────────────
   return (
-    <div className="space-y-8">
-      <div role="group" aria-label="Show on the map" className="flex flex-wrap gap-2">
-        {MAP_CATEGORY_ORDER.map((c) => {
-          const on = active.includes(c);
-          return (
-            <button
-              key={c}
-              type="button"
-              aria-pressed={on}
-              onClick={() => toggleCategory(c)}
-              className={`inline-flex min-h-11 items-center gap-1.5 rounded-lg border px-4 text-sm font-medium transition-colors ${
-                on ? "border-forest bg-forest text-white" : "border-line bg-paper-raised text-ink hover:bg-sand"
-              }`}
-            >
-              <Icon icon={categoryIcon[c]} size={16} />
-              {mapCategories[c].plural}
-            </button>
-          );
-        })}
-      </div>
-
+    <div className="space-y-10">
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
-        <div>
-          <div className="relative h-[62vh] max-h-[40rem] min-h-[22rem] scroll-mt-20 overflow-hidden rounded-xl border border-line bg-sand">
+        <div className="min-w-0 overflow-hidden rounded-xl border border-line bg-paper-raised shadow-[0_8px_24px_-12px_rgb(43_26_18/0.35)]">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-line px-4 pt-3 pb-2">
+            <h2 className="font-serif text-lg font-bold text-ink">Show on the map</h2>
+            <p className="text-xs text-ink-subtle" aria-live="polite">
+              {visible.length} of {points.length} places
+            </p>
+          </div>
+          <div role="group" aria-label="Show on the map" className="scroll-row flex gap-2 px-4 py-3">
+            {MAP_CATEGORY_ORDER.map((c) => {
+              const on = active.includes(c);
+              const count = points.filter((p) => p.category === c).length;
+              return (
+                <button
+                  key={c}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => toggleCategory(c)}
+                  className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg border px-3.5 text-sm font-medium transition-colors ${
+                    on
+                      ? isTransport(c)
+                        ? "border-[#47566b] bg-[#47566b] text-white"
+                        : "border-forest bg-forest text-white"
+                      : "border-line bg-paper text-ink-muted hover:border-saffron-icon hover:text-ink"
+                  }`}
+                >
+                  <Icon icon={categoryIcon[c]} size={16} />
+                  {mapCategories[c].plural}
+                  <span
+                    className={`grid min-w-5 place-items-center rounded-md px-1 text-xs tabular-nums ${on ? "bg-white/20" : "bg-sand text-ink"}`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <div className="relative h-[66vh] max-h-[42rem] min-h-[24rem] scroll-mt-20 overflow-hidden border-t border-line bg-sand">
             <div
               ref={containerRef}
               // h-full/w-full, not absolute: MapLibre's CSS sets position: relative on this element.
@@ -390,13 +423,74 @@ export function MelaMapExplorer({ points, rivers }: { points: MapPoint[]; rivers
             {status !== "ready" && (
               <div className="absolute inset-0 grid place-items-center p-6 text-center text-sm text-ink-muted">
                 {status === "loading" ? (
-                  <p>Loading the map…</p>
+                  <div className="flex flex-col items-center gap-3">
+                    <span className="relative grid size-14 place-items-center rounded-full bg-paper-raised text-saffron-icon shadow-md">
+                      <span aria-hidden="true" className="absolute inset-0 rounded-full bg-saffron-icon/25 motion-safe:animate-ping" />
+                      <Icon icon={MapsLocation01Icon} size={26} />
+                    </span>
+                    <p>Loading the map…</p>
+                  </div>
                 ) : (
-                  <p>
+                  <p className="max-w-sm">
                     The map could not load on this device or network. All places are listed below, each with Google Maps
                     directions.
                   </p>
                 )}
+              </div>
+            )}
+
+            {/* Legend (decorative; every pin has its own accessible name). */}
+            {mapReady && !picking && (
+              <ul
+                aria-hidden="true"
+                className="pointer-events-none absolute start-3 top-3 z-[5] hidden flex-wrap gap-x-3 gap-y-1 rounded-lg bg-paper-raised/90 px-3 py-2 text-xs text-ink shadow-md backdrop-blur-sm sm:flex"
+              >
+                <li className="flex items-center gap-1.5">
+                  <span className="size-2.5 rounded-full bg-forest" />
+                  Sacred place
+                </li>
+                <li className="flex items-center gap-1.5">
+                  <span className="size-2.5 rounded-full bg-[#47566b]" />
+                  Transport
+                </li>
+                <li className="flex items-center gap-1.5">
+                  <span className="size-2.5 rounded-full bg-saffron-icon" />
+                  My camp
+                </li>
+                <li className="flex items-center gap-1.5">
+                  <span className="size-2.5 rounded-full bg-[#2a7ae2]" />
+                  You
+                </li>
+              </ul>
+            )}
+
+            {/* Floating map buttons. */}
+            {mapReady && (
+              <div className={`absolute end-3 bottom-12 z-[5] flex flex-col gap-2 ${selected ? "max-sm:hidden" : ""}`}>
+                <button
+                  type="button"
+                  onClick={resetView}
+                  aria-label="Back to the Sangam"
+                  title="Back to the Sangam"
+                  className="grid size-11 place-items-center rounded-full border border-line bg-paper-raised text-ink shadow-md hover:bg-sand"
+                >
+                  <Icon icon={Compass01Icon} size={20} />
+                </button>
+                <button
+                  type="button"
+                  disabled={locating === "finding"}
+                  onClick={locating === "off" ? startLocating : stopLocating}
+                  aria-pressed={locating !== "off"}
+                  aria-label={locating === "off" ? "Show where I am" : "Stop showing me"}
+                  title={locating === "off" ? "Show where I am" : "Stop showing me"}
+                  className={`grid size-11 place-items-center rounded-full border shadow-md disabled:opacity-60 ${
+                    locating === "off"
+                      ? "border-line bg-paper-raised text-ink hover:bg-sand"
+                      : "border-[#2a7ae2] bg-[#2a7ae2] text-white"
+                  }`}
+                >
+                  <Icon icon={LocationUser01Icon} size={20} />
+                </button>
               </div>
             )}
             {picking && (
@@ -409,9 +503,14 @@ export function MelaMapExplorer({ points, rivers }: { points: MapPoint[]; rivers
             )}
             {/* Selected place */}
             {selected && (
-              <section aria-labelledby="sel-h" className="absolute inset-x-2 bottom-2 z-10 max-h-[70%] overflow-y-auto rounded-xl border border-line bg-paper-raised p-4 shadow-xl sm:inset-x-auto sm:left-3 sm:bottom-3 sm:w-80">
+              <section aria-labelledby="sel-h" className="absolute inset-x-2 bottom-2 z-10 max-h-[70%] overflow-y-auto rounded-xl border border-line bg-paper-raised p-4 shadow-xl sm:inset-x-auto sm:start-3 sm:bottom-3 sm:w-80">
                 <div className="flex items-start justify-between gap-2">
-                  <div>
+                  <span
+                    className={`grid size-11 shrink-0 place-items-center rounded-lg text-white ${isTransport(selected.category) ? "bg-[#47566b]" : "bg-forest"}`}
+                  >
+                    <Icon icon={categoryIcon[selected.category]} size={22} />
+                  </span>
+                  <div className="min-w-0 flex-1">
                     <p className="text-xs font-medium tracking-wide text-saffron-text uppercase">{mapCategories[selected.category].label}</p>
                     <h2 id="sel-h" className="font-serif text-xl font-bold text-ink">
                       {selected.name}
@@ -456,36 +555,58 @@ export function MelaMapExplorer({ points, rivers }: { points: MapPoint[]; rivers
               </section>
             )}
           </div>
-          <p className="mt-2 text-xs text-ink-subtle">
-            Pins are approximate. Directions open Google Maps by the place name. On snan days some roads and bridges are
-            closed or one-way: follow the police and the signs.
+          <p className="flex items-start gap-2 border-t border-line px-4 py-3 text-xs text-ink-subtle">
+            <Icon icon={InformationCircleIcon} size={16} className="mt-px shrink-0 text-saffron-icon" />
+            <span>
+              Pins are approximate. Directions open Google Maps by the place name. On snan days some roads and bridges are
+              closed or one-way: follow the police and the signs.
+            </span>
           </p>
         </div>
 
         <aside className="space-y-4">
           {/* Where am I */}
-          <section aria-labelledby="me-h" className="rounded-xl border border-line bg-paper-raised p-5">
-            <h2 id="me-h" className="font-serif text-lg font-bold text-ink">
-              Where am I?
-            </h2>
-            <p className="mt-1 text-sm text-ink-muted">Shows you as a blue dot. Your location stays on your phone.</p>
+          <section aria-labelledby="me-h" className="rounded-xl bg-forest-deep p-5 text-white">
+            <div className="flex items-center gap-3">
+              <span className="relative grid size-11 shrink-0 place-items-center rounded-lg bg-white/12 text-forest-ink">
+                {locating === "on" && (
+                  <span aria-hidden="true" className="absolute -end-1 -top-1 size-3 rounded-full border-2 border-forest-deep bg-[#2a7ae2]" />
+                )}
+                <Icon icon={LocationUser01Icon} size={22} />
+              </span>
+              <div>
+                <h2 id="me-h" className="font-serif text-lg font-bold">
+                  Where am I?
+                </h2>
+                <p className="text-sm text-forest-ink">
+                  {locating === "on" ? "Following you on the map." : "Shows you as a blue dot."}
+                </p>
+              </div>
+            </div>
             <button
               type="button"
               disabled={!mapReady || locating === "finding"}
               onClick={locating === "off" ? startLocating : stopLocating}
-              className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-lg bg-forest px-5 text-sm font-medium text-white hover:bg-forest-deep disabled:opacity-60"
+              className={`mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg px-5 text-sm font-medium disabled:opacity-60 ${
+                locating === "off" ? "mm-shine bg-paper-raised text-ink hover:bg-white" : "border border-white/70 text-white hover:bg-white hover:text-ink"
+              }`}
             >
               <Icon icon={LocationUser01Icon} size={18} />
               {locating === "finding" ? "Finding you…" : locating === "on" ? "Stop showing me" : "Show where I am"}
             </button>
-            {me && <p className="mt-2 text-xs text-ink-subtle">Accurate to about {Math.round(me.acc)} m.</p>}
-            {geoMsg && <p className="mt-2 text-sm text-ink">{geoMsg}</p>}
+            <p className="mt-3 flex items-center gap-1.5 text-xs text-forest-ink">
+              <Icon icon={LockIcon} size={14} />
+              {me ? `Accurate to about ${Math.round(me.acc)} m. ` : ""}Your location stays on your phone.
+            </p>
+            {geoMsg && <p className="mt-2 rounded-lg bg-white/10 p-3 text-sm">{geoMsg}</p>}
           </section>
 
           {/* My camp */}
-          <section aria-labelledby="camp-h" className="rounded-xl border border-line bg-sand p-5">
-            <h2 id="camp-h" className="flex items-center gap-2 font-serif text-lg font-bold text-ink">
-              <Icon icon={TentIcon} size={20} className="text-saffron-icon" />
+          <section aria-labelledby="camp-h" className="rounded-xl border-2 border-dashed border-saffron-icon/45 bg-sand p-5">
+            <h2 id="camp-h" className="flex items-center gap-3 font-serif text-lg font-bold text-ink">
+              <span className="grid size-11 shrink-0 place-items-center rounded-lg bg-saffron-icon text-white dark:text-paper">
+                <Icon icon={TentIcon} size={22} />
+              </span>
               My camp
             </h2>
 
@@ -523,15 +644,23 @@ export function MelaMapExplorer({ points, rivers }: { points: MapPoint[]; rivers
               </form>
             ) : camp ? (
               <div className="mt-2 space-y-3 text-sm">
-                {camp.label && <p className="font-medium text-ink">{camp.label}</p>}
+                {camp.label && (
+                  <p className="inline-flex max-w-full items-center gap-1.5 rounded-lg bg-paper-raised px-3 py-1.5 font-medium text-ink ring-1 ring-line">
+                    <Icon icon={Location01Icon} size={16} className="shrink-0 text-saffron-icon" />
+                    <span className="truncate">{camp.label}</span>
+                  </p>
+                )}
                 {toCamp ? (
-                  <div className="flex items-center gap-3 rounded-lg bg-paper-raised p-3">
-                    <span
-                      className="grid size-12 shrink-0 place-items-center rounded-full bg-forest text-white"
-                      style={{ transform: `rotate(${toCamp.deg}deg)` }}
-                      aria-hidden="true"
-                    >
-                      <Icon icon={ArrowUp02Icon} size={24} />
+                  <div className="flex items-center gap-4 rounded-lg bg-paper-raised p-3">
+                    {/* A small compass: N stays up (the map doesn't rotate), the needle points to the camp. */}
+                    <span aria-hidden="true" className="relative grid size-16 shrink-0 place-items-center rounded-full border-2 border-line bg-paper">
+                      <span className="absolute top-0.5 text-[0.625rem] font-bold text-ink-subtle">N</span>
+                      <span
+                        className="grid size-10 place-items-center rounded-full bg-forest text-white transition-transform duration-500 ease-mela"
+                        style={{ transform: `rotate(${toCamp.deg}deg)` }}
+                      >
+                        <Icon icon={ArrowUp02Icon} size={22} />
+                      </span>
                     </span>
                     <p className="text-ink">
                       Your camp is <strong>{walkDistance(toCamp.km)}</strong> to the <strong>{compassWord(toCamp.deg)}</strong>{" "}
@@ -638,50 +767,94 @@ export function MelaMapExplorer({ points, rivers }: { points: MapPoint[]; rivers
 
       {/* The same places as a list: works without the map, for screen readers and on weak networks. */}
       <section aria-labelledby="list-h">
-        <h2 id="list-h" className="font-serif text-2xl font-bold text-ink">
-          Places on the map
-        </h2>
+        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+          <div>
+            <p className="eyebrow text-saffron-text">{me ? "Nearest first" : "Every pin, as a list"}</p>
+            <h2 id="list-h" className="mt-1 font-serif text-[clamp(1.6rem,2.8vw,2.25rem)] leading-tight font-bold text-ink">
+              Places on the map
+            </h2>
+          </div>
+          {!me && <p className="text-sm text-ink-muted">Turn on &ldquo;Show where I am&rdquo; to sort them by distance.</p>}
+        </div>
         {visible.length === 0 ? (
-          <p className="mt-3 text-sm text-ink-muted">Nothing selected. Switch on a category above.</p>
+          <p className="mt-4 rounded-xl border border-dashed border-line p-6 text-center text-sm text-ink-muted">
+            Nothing selected. Switch on a kind of place above the map.
+          </p>
         ) : (
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            {visible.map((p) => (
-              <li key={p.id} className="flex flex-col rounded-xl border border-line bg-paper-raised p-4">
-                <span className="flex items-center gap-2 text-xs font-medium text-saffron-text">
-                  <Icon icon={categoryIcon[p.category]} size={16} />
-                  {mapCategories[p.category].label}
-                </span>
-                <Link href={p.href} className="mt-1 font-serif text-lg font-bold text-ink underline-offset-4 hover:underline">
-                  {p.name}
-                </Link>
-                <span lang="hi" className="text-sm text-ink-subtle">
-                  {p.nameHi}
-                </span>
-                <span className="mt-1 flex-1 text-sm text-ink-muted">{p.summary}</span>
-                <span className="mt-3 flex flex-wrap gap-2 text-sm">
-                  {mapReady && (
-                    <button
-                      type="button"
-                      onClick={() => select(p, true)}
-                      className="inline-flex min-h-11 items-center rounded-lg border border-ink/70 px-4 font-medium text-ink hover:bg-ink hover:text-paper"
+          groups.map((g) => (
+            <div key={g.id} className="mt-6">
+              <h3 className="flex items-center gap-3 text-sm font-semibold tracking-wide text-ink-muted uppercase">
+                {g.title}
+                <span className="rounded-md bg-sand px-1.5 text-xs tabular-nums text-ink">{g.items.length}</span>
+                <span aria-hidden="true" className="h-px flex-1 bg-line" />
+              </h3>
+              <ul className="mt-3 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                {g.items.map((p, i) => {
+                  const transport = isTransport(p.category);
+                  const isSel = selectedId === p.id;
+                  return (
+                    <li
+                      key={p.id}
+                      style={{ "--i": i % 3 } as React.CSSProperties}
+                      className={`mm-card-rise group flex flex-col rounded-xl border bg-paper-raised p-4 transition-[translate,border-color] duration-150 hover:-translate-y-1 hover:border-saffron-icon ${
+                        isSel ? "border-saffron-icon ring-2 ring-saffron-icon/40" : "border-line"
+                      }`}
                     >
-                      Show on map
-                    </button>
-                  )}
-                  <a
-                    href={directionsUrl(p.mapsQuery)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Directions to ${p.name} in Google Maps`}
-                    className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 font-medium text-ink hover:bg-sand"
-                  >
-                    <Icon icon={Navigation03Icon} size={16} />
-                    Directions
-                  </a>
-                </span>
-              </li>
-            ))}
-          </ul>
+                      <div className="flex items-start gap-3">
+                        <span
+                          className={`grid size-11 shrink-0 place-items-center rounded-lg ${
+                            transport ? "bg-[#47566b]/12 text-[#47566b] dark:bg-white/10 dark:text-ink" : "bg-sand text-saffron-icon"
+                          }`}
+                        >
+                          <Icon icon={categoryIcon[p.category]} size={22} />
+                        </span>
+                        <div className="min-w-0 flex-1">
+                          <span className="flex flex-wrap items-center justify-between gap-x-2 text-xs font-medium text-saffron-text">
+                            {mapCategories[p.category].label}
+                            {me && (
+                              <span className="rounded-md bg-sand px-1.5 py-0.5 font-semibold text-ink tabular-nums">
+                                {walkDistance(distanceKm(me, p))}
+                              </span>
+                            )}
+                          </span>
+                          <Link href={p.href} className="mt-0.5 block font-serif text-lg leading-snug font-bold text-ink underline-offset-4 hover:underline">
+                            {p.name}
+                          </Link>
+                          <span lang="hi" className="text-sm text-ink-subtle">
+                            {p.nameHi}
+                          </span>
+                        </div>
+                      </div>
+                      <span className="mt-2 flex-1 text-sm text-ink-muted">{p.summary}</span>
+                      <span className="mt-3 flex flex-wrap gap-2 border-t border-line pt-3 text-sm">
+                        {mapReady && (
+                          <button
+                            type="button"
+                            onClick={() => select(p, true)}
+                            aria-label={`Show ${p.name} on the map`}
+                            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-forest px-4 font-medium text-white hover:bg-forest-deep"
+                          >
+                            <Icon icon={MapsLocation01Icon} size={16} />
+                            Show on map
+                          </button>
+                        )}
+                        <a
+                          href={directionsUrl(p.mapsQuery)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Directions to ${p.name} in Google Maps`}
+                          className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-line px-3 font-medium text-ink hover:bg-sand"
+                        >
+                          <Icon icon={Navigation03Icon} size={16} />
+                          Directions
+                        </a>
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))
         )}
       </section>
 
@@ -701,9 +874,9 @@ export function MelaMapExplorer({ points, rivers }: { points: MapPoint[]; rivers
               className="flex flex-col items-center"
             >
               <span
-                className={`flex items-center gap-1 rounded-full border-2 border-white px-1.5 py-1 text-white shadow-md ${
+                className={`flex origin-bottom items-center gap-1 rounded-full border-2 border-white px-1.5 py-1 text-white shadow-md transition-[scale] duration-150 hover:scale-110 ${
                   isTransport(p.category) ? "bg-[#47566b]" : "bg-forest"
-                } ${selectedId === p.id ? "ring-4 ring-saffron" : ""}`}
+                } ${selectedId === p.id ? "scale-110 ring-4 ring-saffron" : ""}`}
               >
                 <Icon icon={categoryIcon[p.category]} size={16} />
                 {(labels || selectedId === p.id) && (

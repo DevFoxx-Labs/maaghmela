@@ -181,13 +181,15 @@ export const places: Place[] = [
     name: "Alopi Devi Mandir",
     nameHi: "अलोपी देवी मंदिर",
     kind: "temple",
-    summary: "A Shakti temple where a wooden cradle is worshipped instead of an idol.",
+    summary: "Alop Shankari: the goddess temple at Alopibagh where a wooden cradle is worshipped instead of an idol.",
     about: [
       "At Alopi Devi (Alopi Shankari) temple there is **no idol**. Devotees worship a wooden cradle (doli). The name means the goddess who disappeared, and the temple is counted among the Shakti Peeths by many devotees.",
     ],
     visit: ["It is in the city at Alopibagh, a short ride from the Mela area."],
-    mapsQuery: "Alopi Devi Mandir, Prayagraj",
-    coords: { lat: 25.444, lng: 81.866 },
+    mapsQuery: "Alopi Devi Mandir, Alopibagh, Prayagraj",
+    // Not in OpenStreetMap by name (2026-12-08). Point from a published temple listing near the
+    // Alopibagh chauraha; agrees with kumbh.gov.in ("about 3 km north-west of the Sangam"). Check on the ground (G-20).
+    coords: { lat: 25.44415, lng: 81.87087 },
     coordsSource: "estimate",
     coordsChecked: false,
     faqs: [],
@@ -197,14 +199,15 @@ export const places: Place[] = [
     name: "Nagvasuki Mandir",
     nameHi: "नागवासुकि मंदिर",
     kind: "temple",
-    summary: "A temple of Vasuki, king of serpents, on the bank of the Ganga at Daraganj.",
+    summary: "The temple of Vasuki, king of serpents, on the Ganga at north Daraganj, about 3.5 km north of the Sangam.",
     about: [
       "This temple on the bank of the **Ganga** at Daraganj is dedicated to **Vasuki**, the serpent king of Hindu tradition. Many pilgrims visit it as part of their Prayag pilgrimage, especially on Nag Panchami.",
     ],
     visit: ["It sits above the Ganga, north of the Mela area. Wear shoes you can slip off easily."],
     mapsQuery: "Nagvasuki Mandir, Daraganj, Prayagraj",
-    coords: { lat: 25.45, lng: 81.879 },
-    coordsSource: "estimate",
+    // OSM node 11694433676 "Nagvasuki temple", Sangam Road (checked 2026-12-08 via Nominatim).
+    coords: { lat: 25.45672, lng: 81.88347 },
+    coordsSource: "osm",
     coordsChecked: false,
     faqs: [],
   },

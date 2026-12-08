@@ -2,6 +2,7 @@
 
 | Feature | What it does | Last updated |
 |---|---|---|
+| [Long place guides & route maps](place-guides-and-routes.md) | 2,000–2,900-word guides for Triveni Sangam, Alopi Devi and Nagvasuki with an on-page route map, "where am I" and written directions; the Magh Mela complete guide `/discover/magh-mela-prayagraj` | 2026-12-08 |
 | [Brand identity](brand-identity.md) | Owner's logo in header/footer, favicon, PWA icons, link-preview image, social/store/trademark files | 2026-12-06 |
 | [Legal pages & cookie consent](legal-and-consent.md) | Versioned Privacy / Terms / Cookie / Rights notices in English and Hindi, `/api/legal`, cookie banner and Cookie preferences driven by one cookie registry | 2026-12-06 |
 | [Home page](home-page.md) | Landing page: hero with search, quick links, animated countdown to the Mela with the six snan days, the four "worlds", interests, story/calendar/map cards, visit planning; generated photos with a phone/desktop hero; CSS scroll animation, parallax, marigold petals and the pinned "A day at the Mela" story | 2026-12-07 |
@@ -18,3 +19,4 @@
 | [Site search](site-search.md) | `/search`: static page, index built from the content registry, matched in the browser (English + Hindi names), `noindex` | 2026-12-07 |
 | [Languages](languages.md) | English + all 22 Eighth-Schedule languages: 🌐 switcher, remembered choice (`mm_lang`), translated menus/home/cookie texts, RTL for Urdu/Kashmiri/Sindhi, per-script fonts, `noindex` until reviewed, `pnpm check:i18n` | 2026-12-06 |
 | [Security headers, CI gates & sourced facts](security-and-ci.md) | CSP and security headers on every page, GitHub Actions CI (types, lint, checks, build, audit, gitleaks, Semgrep, daily expiry run), `pnpm check:security`, the `Sourced` fact model and its FactStamp | 2026-12-07 |
+| [Offline mode](offline-mode.md) | Works without signal: essential pages saved on the first visit (service worker), "Save map for offline" on the Atlas (8.8 MB), honest "saved on …" banner with 112, offline page, 23 languages, `pnpm check:offline` | 2026-12-08 |

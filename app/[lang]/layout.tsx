@@ -13,6 +13,9 @@ import { LOCALE_CODES } from "@/lib/i18n/locales";
 import { fontClasses } from "@/lib/i18n/fonts";
 import { getI18n } from "@/lib/i18n/server";
 import { consentText } from "@/components/consent/consent-strings";
+import { OfflineManager } from "@/components/offline/offline-manager";
+import { essentialPaths } from "@/lib/offline/config";
+import { localizeHref } from "@/lib/i18n/paths";
 
 /**
  * Root layout for every language. English is served at `/...` (the proxy rewrites it to
@@ -82,6 +85,12 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
             </main>
             <SiteFooter />
             <BottomTabs />
+            <OfflineManager
+              locale={locale}
+              dateLocale={info.intl}
+              essentials={essentialPaths().map((p) => localizeHref(p, locale))}
+              strings={{ banner: t.offline.banner, bannerSaved: t.offline.bannerSaved }}
+            />
           </ConsentProvider>
         </LocaleProvider>
       </body>

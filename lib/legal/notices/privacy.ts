@@ -9,8 +9,8 @@ import type { Notice } from "../types.ts";
  */
 export const privacyNotice: Notice = {
   slug: "privacy",
-  version: "2026-12-06",
-  lastUpdated: "2026-12-06",
+  version: "2026-12-08",
+  lastUpdated: "2026-12-08",
   status: "draft",
   en: {
     title: "Privacy Notice",
@@ -68,6 +68,11 @@ export const privacyNotice: Notice = {
                 "**The spot you save as \"My camp\"** in the Mela Atlas (our map page) (a map position you choose, and an optional label).",
                 "To show you on the map how far and in which direction your camp is, so you can find your way back. It is kept **only in your browser's storage on your device** and is **never sent to us**.",
                 "Until you tap \"Remove my camp\" or clear your browser data. We never have a copy.",
+              ],
+              [
+                "**The offline copy of this guide** that your browser saves on your phone: public pages (Help, snan dates, guides, the map page) and, only if you tap \"Save map for offline\", the Mela map. It contains **no personal data**.",
+                "So these pages and the map still open when your phone has no signal in the crowd. Nothing in it is sent to us; we only see the normal page requests your browser makes while online.",
+                "Pages are refreshed when you visit and old versions are removed automatically. The saved map stays until you tap \"Remove saved map\" or clear your browser data.",
               ],
               [
                 "**What you send us by email, phone call or WhatsApp**: your name, email address, phone number, and the content of your message or call.",
@@ -305,6 +310,11 @@ export const privacyNotice: Notice = {
                 "**मेला मानचित्र पर \"मेरा कैंप\" के रूप में सहेजी गई जगह** (आपकी चुनी हुई मानचित्र की जगह और एक वैकल्पिक नाम)।",
                 "मानचित्र पर यह दिखाने के लिए कि आपका कैंप कितनी दूर और किस दिशा में है, ताकि आप वापस रास्ता ढूँढ सकें। यह **केवल आपके डिवाइस पर ब्राउज़र की स्टोरेज में** रहती है और **हमें कभी नहीं भेजी जाती**।",
                 "जब तक आप \"मेरा कैंप हटाएँ\" न दबाएँ या ब्राउज़र डेटा न मिटाएँ। हमारे पास इसकी कोई प्रति नहीं होती।",
+              ],
+              [
+                "**इस गाइड की ऑफ़लाइन कॉपी**, जिसे आपका ब्राउज़र आपके फ़ोन में सहेजता है: सार्वजनिक पेज (मदद, स्नान तिथियाँ, गाइड, नक्शे का पेज) और, केवल तब जब आप \"नक्शा ऑफ़लाइन के लिए सहेजें\" दबाएँ, मेले का नक्शा। इसमें **कोई व्यक्तिगत जानकारी नहीं** होती।",
+                "ताकि भीड़ में फ़ोन का नेटवर्क न होने पर भी ये पेज और नक्शा खुल सकें। इसमें से कुछ भी हमें नहीं भेजा जाता; ऑनलाइन रहते हुए आपका ब्राउज़र जो सामान्य पेज अनुरोध करता है, हम केवल वही देखते हैं।",
+                "आपके आने पर पेज ताज़ा होते हैं और पुराने संस्करण अपने आप हटते हैं। सहेजा नक्शा तब तक रहता है जब तक आप \"सहेजा नक्शा हटाएँ\" न दबाएँ या ब्राउज़र डेटा न मिटाएँ।",
               ],
               [
                 "**आप हमें ईमेल, फ़ोन कॉल या WhatsApp पर जो भेजते हैं**: आपका नाम, ईमेल पता, फ़ोन नंबर, और संदेश या कॉल की सामग्री।",

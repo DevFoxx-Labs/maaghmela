@@ -1,5 +1,154 @@
 # Change log
 
+## 2026-12-08 — Week 2: offline mode (works without signal)
+
+**What:** owner request ("start week 2"), plan item **WP-01** ([problem-solution-map.md](../docs/plan/problem-solution-map.md) §6). Problems D14, D15, I16, N05, N06; closes **G-23**. Feature doc: [offline-mode.md](../docs/features/offline-mode.md).
+- **Offline helper** `public/sw.js`, hand-written with no new package. The strategies:
+  - pages: network first with a 4 s limit, then the saved copy, then the offline page;
+  - Next data requests: when offline, answer 503 so Next falls back to a full page load from the saved copy;
+  - fingerprinted files and fonts: cache first;
+  - images: cache first, limited to 80;
+  - map tiles: cache first, with an empty tile when offline and not saved.
+  
+  It never handles `/api/*`, other websites, non-GET requests or itself. Messages from pages may name only same-origin, non-API paths. The visitor's language is remembered, so an English start URL opens the Hindi copy for a Hindi reader.
+- **Essential pack** (`lib/offline/config.ts`): home, Help, snan dates + 6 snan pages, Atlas, Essentials, Etiquette, Journey, Stays, Kalpvas and `/offline`. It is saved in the visitor's language after `load` + idle, and refreshed every 12 h or on visits.
+- **"Save map for offline"** card on the Atlas: shows the size first (8.8 MB, 707 tiles), a progress bar, "Map saved on this phone" and **Remove saved map**. The tile list is generated (`pnpm map:tile-index` → `lib/map/tile-index.ts`) and served with the limits in `/offline-manifest.json`.
+- **Offline banner** (fixed overlay, no layout shift): "You're offline. This page was saved on {date}" with a 112 button. **Offline page** `/[lang]/offline` (`noindex`): 112 and links to the saved pages.
+- Texts in all **23 languages** (`offline` block). EN/HI written for review; the other 21 machine-assisted like the rest of the menus (G-26).
+- `next.config.ts`: `/sw.js` is served `no-cache, no-store` so fixes reach phones on their next visit.
+- **DPDP:** Cache Storage holds public content only. It is listed as strictly necessary storage in `cookie-registry.ts` (Cookie Policy version **2026-12-08**) and in the **Privacy Notice EN + HI (version 2026-12-08)**. No new personal data, processor or tracker.
+- **Guards:** `pnpm check:offline` (new, 10 tests, added to `pnpm check` and CI). It loads the real `sw.js` in a sandbox and checks:
+  - the routing rules: API, other origins and writes are bypassed;
+  - message path validation;
+  - that cache names match the Cookie Policy;
+  - the tile index against `public/map-tiles`, under the 25 MB target;
+  - that essential pages exist;
+  - the `sw.js` headers and CSP;
+  - that client code never imports the tile list (JS budget);
+  - that the offline page is `noindex`.
+
+**Threat model:**
+- *A poisoned or foreign response cached:* only same-origin `basic` 200 responses are cached; never other sites (prevent, tested).
+- *Personal data left on a shared phone:* only public pages are cached; `/api/*` is never cached, which matters once the shops API and accounts exist (prevent, tested + e2e check).
+- *A page tells the worker to fetch an arbitrary URL (SSRF-like):* paths are validated to same-origin non-API and capped at 200 per message (prevent, tested).
+- *A broken worker stuck on phones:* `sw.js` is never cached; the cache layout is versioned and old caches are deleted (recover).
+- *Stale safety facts shown offline:* the banner always shows the saved time; Mela facts carry source stamps (inform).
+- *Storage filled up:* size limits with oldest-first trimming; the map is only saved on a tap.
+
+**Verified:**
+- `pnpm typecheck` clean; `pnpm lint` clean for every file in this change. One error remains in `components/map/mela-map-explorer.tsx:833` (refs during render), which is in the uncommitted map rework from another session, not this change.
+- `pnpm check`: legal 11/11, content 36/36, seo 11/11, map 8/8, theme 15/15, i18n 12/12, security 5/5, **offline 10/10**.
+- `pnpm audit --prod`: no known vulnerabilities. `pnpm build` passes.
+- **End-to-end in headless Chrome over CDP (390 px):** visit online → **stop the server** → open pages again. **19/19 passed:**
+  - the worker is active;
+  - 16 pages and 69 files are saved;
+  - nothing from `/api`;
+  - Save map → 707 tiles;
+  - offline, `/help`, `/snan-dates`, `/guides/facilities` and `/` open with the banner;
+  - Help keeps its 9 cards;
+  - a link click to a saved page works;
+  - the map draws with 0 failed tile requests;
+  - an unsaved page shows the offline page with 112.
+- **Hindi:** 16 `/hi` pages saved; offline `/hi/snan-dates` shows the Hindi banner; an unsaved Hindi page shows the Hindi offline page; the English start URL opens the Hindi home for a Hindi reader.
+- The first full e2e run failed one check ("worker active within 20 s") right after a cold server start. With a 45 s wait it passed, so registration can take over 20 s on a cold server.
+- **Not verified:** real phones (Android Chrome, iPhone Safari) and slow 3G (**G-34**), installing to the home screen, dark mode of the new card and banner, Lighthouse before/after.
+
+## 2026-12-08 — Long guides for Search Console queries (Alopi Devi, Nagvasuki, Sangam, Magh Mela) with route maps
+
+**What:** The owner asked for detailed pages for four Search Console queries that showed impressions but no clicks: "alopi mata temple", "nagvasuki mandir prayagraj location", "sangam mela prayagraj" and "magh mela in prayagraj". Feature doc: [place-guides-and-routes.md](../docs/features/place-guides-and-routes.md).
+
+- **Research:** four sourced dossiers, written 2026-12-08. Sources include the district site, kumbh.gov.in, UNESCO, All India Radio, Amar Ujala, ETV Bharat, Wikipedia and OpenStreetMap. Blog-only claims were left out or written as tradition. Contested facts appear with both sides: the Shakti Peeth claim (Alopi Devi or Lalita Devi) and the Maratha rebuilder of Nagvasuki. No timings, fees or boat fares are given, because sources conflict or no official notice exists.
+- **Long place guides** (`lib/content/place-details/`): Triveni Sangam (~2,900 words), Alopi Devi (~2,050), Nagvasuki (~2,050). Each has a key-facts table, history and legends, rituals, visiting tips, nearby places and 11–12 FAQs (FAQ schema). `placeGuide()` uses a long guide when one exists.
+- **Location block on the page** (`components/guide/place-location.tsx`, `components/map/place-route-map.tsx`):
+  - address and a note on how exact the pin is;
+  - a map that loads lazily, with the route from Prayagraj Junction, Civil Lines bus stand, the airport, Prayagraj Sangam station, Naini or Bade Hanuman;
+  - **Show where I am**: distance and direction, kept on the device only;
+  - written step-by-step directions, server-rendered;
+  - the Google Maps button.
+  - Credits appear as text under the map. There is no pill button.
+- **Routes:** `scripts/map/place-routes.ts` (run by the editor; OSRM / OpenStreetMap) writes `lib/map/place-routes.ts`. Measured distances: Junction→Sangam 6.5 km, Junction→Alopi 5.1 km, Junction→Nagvasuki 7.3 km, Sangam station→Nagvasuki 1.8 km on foot.
+- **Pins:**
+  - Nagvasuki moved to its OpenStreetMap position (`osm`, node 11694433676); our old estimate was about 800 m off.
+  - Alopi Devi's estimate was replaced with a point from a published listing that agrees with kumbh.gov.in. It stays `estimate` (G-20).
+- **New page** `/discover/magh-mela-prayagraj`, "Magh Mela in Prayagraj 2027: the complete guide" (~2,200 words). Its dates and snan table come from `edition.ts` and are labelled provisional. It is linked from the `/discover` lead and the first `/guides` card, and is in the sitemap through the `guides` registry.
+- **Checks:** a new `check:content` test covers the long place guides: real place, one location slot, routes match the written directions, routes stay inside Prayagraj, https sources, and no `₹` amounts.
+- **Threat model:**
+  - There is no new input, endpoint or storage.
+  - Location is used in the browser only.
+  - The routing server is called only by the editor's script, with fixed coordinates.
+  - Outbound links use `noopener noreferrer`.
+  - No new tracker or processor, so the legal notices are unchanged.
+- **Verified:**
+  - `pnpm check`: 8/8 suites pass.
+  - `pnpm typecheck`: clean.
+  - `pnpm lint`: clean for the new files. One older error remains in `components/map/mela-map-explorer.tsx:833` from earlier uncommitted work.
+  - The pages render with status 200, with no horizontal scroll at 360 and 390 px, in light and dark mode (headless Chromium screenshots).
+- **Not verified:** a real phone with GPS, and a Lighthouse run.
+
+## 2026-12-08 — Week 1: CI gates, CSP, sourced facts, "Who to call, where to report"
+
+**What:** owner request ("start week 1") from [problem-solution-map.md](../docs/plan/problem-solution-map.md) §6: F1, F2, F3 and N-1. Code landed in commit 47df326; this entry records it. Feature docs: [security-and-ci.md](../docs/features/security-and-ci.md) (new) and [visitor-guides.md](../docs/features/visitor-guides.md) (Help page).
+- **F1 CI** (`.github/workflows/ci.yml`): on push, PR, a daily 06:00 IST run and by hand. The jobs:
+  - `typecheck`, `lint`, `pnpm check` (all suites), `build` (with `SITE_NOINDEX=true`);
+  - `pnpm audit --prod --audit-level high`;
+  - gitleaks over the full history;
+  - Semgrep (`p/owasp-top-ten`, `p/typescript`, `p/react`).
+  
+  New scripts: `pnpm typecheck`, `pnpm check` (runs every `check:*`), `pnpm check:security`.
+- **F2 CSP** (`lib/security/headers.ts`, applied in `next.config.ts`). Every source is our own origin; `worker-src 'self' blob:` covers the map worker; `object-src`/`frame-src`/`frame-ancestors 'none'`; `upgrade-insecure-requests` in production; `'unsafe-eval'` only in development. `Cross-Origin-Opener-Policy: same-origin` is added. The CSP is static, not nonce-based: Next 16 nonces need per-request rendering, which would end the static pages, CDN caching and the planned offline copy. `'unsafe-inline'` therefore stays in `script-src` and is logged as **G-32**.
+- **F3 sourced facts** (`lib/content/sourced.ts`, `components/ui/fact-stamp.tsx`):
+  - statuses `unpublished | provisional | official | field-verified`, with `source`, `checkedOn` and `validUntil`;
+  - `sourcedProblems()` holds the rules and the FactStamp shows them to visitors;
+  - adopted for the Mela helplines, a new `melaSeva` record and every "Who to call" card;
+  - Mela facts expire at the Mela end date.
+- **N-1 "Who to call, where to report"**: a new `/help#who-to-call` section with nine situation cards, each with tap-to-call/link buttons to the official service and a source stamp. The situations: danger, lost person, women's safety, tent/power/water/toilet/garbage (Mela Seva), fraud (1930 + cybercrime.gov.in), lost phone (Sanchar Saathi), train (139 + Rail Madad), blood (e-RaktKosh), suspicious object. Numbers come only from `nationalHelplines`, so each is typed once. Mela Seva has no link or number until the official notice; its card gives the fallback advice instead. Every card has an anchor (`#report-<id>`) for future posters.
+- **Guards:**
+  - `check:content` +5 tests:
+    - sourced-fact rules, plus a mutation test that they catch bad facts;
+    - no expired fact;
+    - a Mela number needs an official source;
+    - card links only to the official hosts on the cards, anchors exist, a card without buttons must give fallback advice.
+  - `check:security` (new, 5 tests):
+    - CSP is own-origin only, with no wildcard, `http:` or third-party host;
+    - no `'unsafe-eval'` in production;
+    - headers applied to `/:path*`;
+    - no third-party `<script src>` or remote imports;
+    - any `POST/PUT/PATCH/DELETE` route or server action fails without `rateLimit(`.
+
+**Threat model:**
+- *Wrong or fake helpline:* numbers live in one file; a Mela number without an official source fails CI; two-person review and a test call are on the owner to-do. Layers: prevent + enforce.
+- *Stale facts after the Mela:* `validUntil`, enforced by the daily CI run (detect).
+- *Injected third-party script:* CSP allows no other host (prevent); inline injection is limited by React escaping and the JSON-LD test (G-32 open).
+- *Clickjacking:* `frame-ancestors 'none'` + `X-Frame-Options: DENY`.
+- *Leaked secret / vulnerable dependency / unthrottled write endpoint:* gitleaks, audit, `check:security` (enforce).
+- *Sending people to a fake "official" site:* card links must match the cited official sources (enforce).
+- **DPDP:** no new data, cookie, tracker or processor. The cards only link out, so the notices and cookie registry are unchanged.
+
+**Verified:**
+- `pnpm typecheck`, `pnpm lint` clean.
+- `pnpm check`: legal 11/11, content 35/35, seo 11/11, map 8/8, theme 15/15, i18n 12/12, security 5/5.
+- `pnpm audit --prod`: no known vulnerabilities.
+- `pnpm build`: 2,368 pages.
+- Served build, headless Chrome over CDP:
+  - a control page with a deliberate violation **was** detected;
+  - `/`, `/help`, `/map`, `/places`, `/snan-dates`, `/hi/help` showed **no CSP violations, console errors or failed requests**;
+  - the map canvas draws (worker allowed);
+  - `/help` shows 9 cards with no sideways scroll at 390 px and 320 px;
+  - the response carries the CSP header.
+- **Not verified:**
+  - the workflow has not run on GitHub yet (first push); gitleaks and Semgrep weren't run locally (not installed; no Docker);
+  - real phones and dark mode on the new cards;
+  - the Hindi text of the new cards (English for now, G-25).
+
+## 2026-12-08 — Plan: Magh Mela shops directory (marketplace phase D1)
+
+**What:** owner request ("every shop at the Magh Mela on this website… a marketplace"). Plan only, no code: [docs/plan/shops-directory.md](../docs/plan/shops-directory.md). Brings B7 / WP-31 forward.
+- Owner decisions recorded: directory first (catalogue and payments later), backend in this Next.js app with PostgreSQL, self sign-up **and** field-team sign-up, free listings at the start, verification from both the official allotment list and the shop owner's own details.
+- Plan covers roles, flows, honest verification levels, the data collected and how long it is kept, the first tables (including the append-only `consent_records` that closes G-14), routes, caching, threat model, legal pieces (new Vendor Terms) and a work breakdown of about 20 dev-days.
+- Owner decisions still needed (priority vs Wave A, packages, hosting/DB, SMS + DLT, storage, legal facts, categories) are in [owner-todo](../docs/owner-todo.md).
+
+**Verified:** documentation only; nothing to run.
+
 ## 2026-12-08 — Countdown redesigned as a slim flip-clock strip
 
 **What:** owner feedback on the countdown band ("doesn't look good, redesign it, take a reference, keep the height to a minimum"). The 21st.dev MCP was not connected in this session, so no catalog component was used; the design follows the common split-flap countdown-strip pattern. [Feature doc](../docs/features/home-page.md) · DESIGN.md §4.3a.

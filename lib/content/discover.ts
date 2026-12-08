@@ -18,8 +18,8 @@ export const discoverIntro = {
   metaTitle: `What Is Magh Mela? Discover the Mela at Prayagraj ${year}`,
   description:
     "What the Magh Mela is and why millions come: the Triveni Sangam, Kalpvas, the akharas, the tent city, its rituals, culture and history, with guides to every part of it.",
-  lead: "The **Magh Mela** is a religious gathering held every year in the Hindu month of **Magh** (January–February) at the **Triveni Sangam** in Prayagraj, where the Ganga, the Yamuna and the unseen Saraswati meet. For about six weeks a tent city rises on the riverbed, where Kalpvasis keep a month-long vow, saints hold their camps, and millions of pilgrims come to bathe on the great snan days. Every twelve years the same gathering becomes the Kumbh Mela.",
-  updated: "2026-12-07",
+  lead: "The **Magh Mela** is a religious gathering held every year in the Hindu month of **Magh** (January–February) at the **Triveni Sangam** in Prayagraj, where the Ganga, the Yamuna and the unseen Saraswati meet. For about six weeks a tent city rises on the riverbed, where Kalpvasis keep a month-long vow, saints hold their camps, and millions of pilgrims come to bathe on the great snan days. Every twelve years the same gathering becomes the Kumbh Mela. Everything in one place: [Magh Mela in Prayagraj, the complete guide](/discover/magh-mela-prayagraj).",
+  updated: "2026-12-08",
 };
 
 export const discoverFactCheck: FactCheck = {

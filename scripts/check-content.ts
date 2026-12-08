@@ -38,6 +38,8 @@ import { serializeJsonLd } from "../lib/seo.ts";
 import { locationMessage } from "../lib/location-message.ts";
 import { directionsUrl, placePath, places } from "../lib/content/places.ts";
 import { placeGuide } from "../lib/content/place-guide.ts";
+import { placeDetails } from "../lib/content/place-details/index.ts";
+import { PLACE_ROUTES } from "../lib/map/place-routes.ts";
 import { distanceKm, roughDistance, sortByDistance } from "../lib/geo.ts";
 import { formatIndianPhone, normaliseHours, normalisePhone, supportContact, whatsappUrl } from "../lib/support.ts";
 import { activeTabHref } from "../lib/nav.ts";
@@ -53,7 +55,7 @@ const SLOTS: Record<string, string[]> = {
   "/calendar": ["snan-table"],
 };
 const SNAN_DAY_SLOTS = ["snan-date"];
-const PLACE_SLOTS = ["directions"];
+const PLACE_SLOTS = ["directions", "location"];
 
 const allGuides: Guide[] = [
   ...guides,
@@ -231,6 +233,28 @@ test("every slot a page uses is provided by that page", () => {
         ? PLACE_SLOTS
         : (SLOTS[g.path] ?? []);
     for (const name of used) assert.ok(provided.includes(name), `${g.path}: slot "${name}" not provided`);
+  }
+});
+
+test("long-form place guides: real place, one location slot, routes + written directions match, sources https", () => {
+  for (const [slug, d] of Object.entries(placeDetails)) {
+    assert.ok(places.some((p) => p.slug === slug), `${slug}: no such place`);
+    const slots = d.sections.flatMap((s) => s.blocks.filter((b) => b.type === "slot" && b.name === "location"));
+    assert.equal(slots.length, 1, `${slug}: needs exactly one location slot`);
+    const routes = PLACE_ROUTES[slug] ?? [];
+    assert.ok(routes.length > 0, `${slug}: no prebuilt routes (run scripts/map/place-routes.ts)`);
+    for (const dir of d.directions) {
+      assert.ok(routes.some((r) => r.id === dir.id), `${slug}: directions "${dir.id}" have no route`);
+      assert.ok(dir.steps.length >= 2, `${slug}: directions "${dir.id}" too short`);
+    }
+    for (const r of routes) {
+      assert.ok(r.km > 0 && r.km < 40 && r.line.length >= 2, `${slug}: bad route ${r.id}`);
+      for (const [lng, lat] of r.line) assert.ok(lng > 81.6 && lng < 82.1 && lat > 25.3 && lat < 25.6, `${slug}: route ${r.id} leaves Prayagraj`);
+    }
+    for (const s of d.sources) assert.match(s.href, /^https:\/\//, `${slug}: source ${s.label}`);
+    // Never state hours/fees as fact on these pages (no official source): they must say "check locally".
+    const text = JSON.stringify(d.sections) + JSON.stringify(d.faqs);
+    assert.doesNotMatch(text, /₹\s?\d/, `${slug}: prices need an official source`);
   }
 });
 

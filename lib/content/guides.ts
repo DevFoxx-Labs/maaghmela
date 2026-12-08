@@ -22,6 +22,7 @@ import { facilitiesGuide } from "./facilities.ts";
 import { experiencesGuide } from "./experiences.ts";
 import { calendarGuide } from "./mela-calendar.ts";
 import { melaCityGuide } from "./mela-city.ts";
+import { maghMelaGuide } from "./magh-mela-guide.ts";
 import { interestGuides } from "./interests.ts";
 import { STORIES_PATH, storyGuides } from "./stories.ts";
 import { DISCOVER_PATH, discoverIntro } from "./discover.ts";
@@ -41,6 +42,7 @@ export const guides: Guide[] = [
   calendarGuide,
   experiencesGuide,
   melaCityGuide,
+  maghMelaGuide,
 ];
 
 /** "Explore by interest" pages (`/interests/<slug>`) and the Chronicles (`/stories/<slug>`, story layout). */
@@ -54,6 +56,7 @@ export const peopleGuides: Guide[] = [...people.map((p) => personGuide(p)), peop
 
 /** Cards on the /guides index, in display order. `available: false` renders as "coming soon", never a dead link. */
 export const guideIndex: { title: string; body: string; href: string; available: boolean }[] = [
+  { title: "Magh Mela: the complete guide", body: "Dates, snan days, Kalpvas, the tent city, reaching, staying and safety", href: maghMelaGuide.path, available: true },
   { title: sections.snan.label, body: "The six great bathing days, and how to keep each one", href: "/snan-dates", available: true },
   { title: sections.reach.label, body: "Rail, air and road, and the snan-day diversions", href: "/guides/getting-there", available: true },
   { title: sections.etiquette.label, body: "Customs to honour, crowd and river safety, what to carry", href: "/guides/guidelines", available: true },

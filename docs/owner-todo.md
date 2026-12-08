@@ -2,6 +2,47 @@
 
 Items only the owner can do. Never ticked off without the owner's confirmation.
 
+## 2026-12-08 — Long guides for the Search Console queries
+
+See [place-guides-and-routes.md](features/place-guides-and-routes.md).
+
+- [ ] In Search Console → URL Inspection, **Request indexing** for `/places/alopi-devi-mandir`, `/places/nagvasuki-mandir`, `/places/triveni-sangam` and `/discover/magh-mela-prayagraj` once deployed. Watch clicks for these four queries over 2–4 weeks.
+- [ ] Check the **Alopi Devi pin** on the ground (or with a local): stand at the temple gate, note the coordinates from the phone, and send them to us. Then we set `coordsSource`/`coordsChecked` (G-20).
+- [ ] Optional: add the temple to OpenStreetMap yourself (free account), so future map builds include it.
+- [ ] Have someone who knows the temples read the three guides, especially the legends, the Shakti Peeth section, the Maratha history and the Nag Panchami text. Ask the temples for their current opening and aarti times; we will add them with a source and date.
+- [ ] Walk or drive the written routes once (G-35).
+- [ ] Real photos of Alopi Devi and Nagvasuki are still missing (see the 2026-12-06 photos list).
+
+## 2026-12-08 — Week 2: offline mode
+
+Full details: [docs/features/offline-mode.md](features/offline-mode.md) ("How to test by hand").
+
+- [ ] Test offline mode on **two Android phones (one cheap) and one iPhone** before 10 Jan 2027: open the site with signal, "Save map for offline", airplane mode, then open Help, snan dates and the map (G-34).
+- [ ] Decide whether posters/QR cards (WP-10) should say "Open this site once before the snan day so it works without signal".
+
+## 2026-12-08 — Week 1: CI gates, CSP, sourced facts, "Who to call"
+
+Full details: [docs/features/security-and-ci.md](features/security-and-ci.md).
+
+- [ ] Push to GitHub, then check the first **CI** run (Actions tab) is green. Then turn on **branch protection** for `master` (Settings → Branches): require the four jobs *Types, lint, checks, build* · *Dependency audit* · *Secret scan (gitleaks)* · *SAST (Semgrep OWASP)*.
+- [ ] Watch the daily 06:00 IST CI e-mails: a red run means a fact's "valid until" date has passed and needs an editor.
+- [ ] When the official notice is out: send the Mela control-room, Khoya-Paya and hospital numbers and the **Mela Seva** link/number. Each number needs a second reviewer and a test call before it goes live.
+- [ ] Approve `@lhci/cli` and Playwright (dev only) so Lighthouse and browser tests can join CI (rest of G-09).
+
+## 2026-12-08 — Shops directory
+
+Full plan: [docs/plan/shops-directory.md](plan/shops-directory.md) §11.
+
+- [ ] Choose the priority: shops first, Wave A first, or a second developer.
+- [ ] Approve the packages: `postgres`, `zod`, `sharp`, an S3 client, and shadcn/Radix for the admin panel.
+- [ ] Pick hosting and managed PostgreSQL, in an Indian region, with encrypted off-site backups.
+- [ ] Pick an SMS OTP provider and **start DLT registration** of the sender ID and OTP template (this takes days). WhatsApp OTP is an alternative.
+- [ ] Pick photo storage (an S3-compatible bucket, Indian region if possible).
+- [ ] Send the company/organisation name, address and Grievance Officer details (G-03). Arrange a lawyer to review the Vendor Terms and the Privacy update.
+- [ ] Ask the Mela administration for the 2027 allotment list (plots and trades per sector) and in what format it comes.
+- [ ] Confirm the starting shop categories (plan §11.8).
+- [ ] Field team: the number of agents and their phones.
+
 ## 2026-12-07 — Problem-by-problem solution plan
 
 Full plan: [docs/plan/problem-solution-map.md](plan/problem-solution-map.md) §8.

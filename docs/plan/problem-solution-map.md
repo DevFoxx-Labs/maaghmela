@@ -507,8 +507,8 @@ Before the first account or form in Phase 2, these must exist: the consent ledge
 | Week | Dates | Developer work | Editor / owner work in parallel |
 |---|---|---|---|
 | 0 | 7 Dec | **Commit** the uncommitted pages; **freeze new content pages** | Owner: decisions in §8 |
-| 1 | 8–13 Dec | F1 CI + gitleaks + audit · F3 sourced-fact model + FactStamp · F2 CSP · **N-1** | Request the official notice, helplines, layout and Mela Seva link; hire a Hindi reviewer |
-| 2 | 14–20 Dec | **WP-01 offline** (service worker, essential pack, save map, offline banner) | Hindi translation of Help and the lost flow starts |
+| 1 | 8–13 Dec | ✅ _Done 2026-12-08:_ F1 CI + gitleaks + audit · F3 sourced-fact model + FactStamp · F2 CSP · **N-1** ([change log](../../changes/CHANGELOG.md)) | Request the official notice, helplines, layout and Mela Seva link; hire a Hindi reviewer |
+| 2 | 14–20 Dec | ✅ _Done early, 2026-12-08:_ **WP-01 offline** (service worker, essential pack, save map, offline banner) ([feature doc](../features/offline-mode.md)) | Hindi translation of Help and the lost flow starts |
 | 3 | 21–27 Dec | **WP-02** lost flow v2 + SMS fallback · **WP-03** family card (start) | Editor: N-2 draft, WP-06 section skeletons |
 | 4 | 28 Dec – 3 Jan | WP-03 finish · **WP-05** facility shell (2nd dev) · WP-04 wiring | Hindi review of the P0 pages |
 | 5 | 4–10 Jan | WP-04 finish · **test week:** airplane mode (Android + iPhone), 320 px, dark mode, Lighthouse ×5, hallway tests with 5 people (2 aged 60+) | Print-ready pocket card |

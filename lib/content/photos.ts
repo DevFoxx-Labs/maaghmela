@@ -127,6 +127,11 @@ export const guidePhotos: Record<string, Photo> = {
     alt: "Saffron flags flying over the tent city of the Magh Mela at dusk.",
     caption: ILLUSTRATIVE,
   },
+  "/discover/magh-mela-prayagraj": {
+    src: discoverHub,
+    alt: "Saffron flags flying over the tent city of the Magh Mela at dusk.",
+    caption: ILLUSTRATIVE,
+  },
   "/discover/mela-city": {
     src: melaCity,
     alt: "The Mela City at night seen from above, rows of lit tents and roads on the riverbed.",

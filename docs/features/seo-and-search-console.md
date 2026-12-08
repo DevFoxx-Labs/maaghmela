@@ -1,6 +1,6 @@
 # SEO and Google Search Console readiness
 
-_Last updated: 2026-12-07 · History: [changes/CHANGELOG.md](../../changes/CHANGELOG.md) (entry "2026-12-06 — SEO and Search Console readiness") · Related: [visitor-guides.md](visitor-guides.md), [legal-and-consent.md](legal-and-consent.md), [brand-identity.md](brand-identity.md)_
+_Last updated: 2026-12-08 · History: [changes/CHANGELOG.md](../../changes/CHANGELOG.md) (entry "2026-12-06 — SEO and Search Console readiness") · Related: [visitor-guides.md](visitor-guides.md), [legal-and-consent.md](legal-and-consent.md), [brand-identity.md](brand-identity.md)_
 
 ## What it does and why
 
@@ -54,7 +54,7 @@ flowchart LR
    | Home | `WebSite` (sets the site name Google shows), `Organization` (only once `SITE_ORG_NAME` is set), `Event` for the whole Mela (only once official start and end dates are in `edition.ts`) |
    | Every guide page | `BreadcrumbList`, `Article` (headline, `dateModified`), `FAQPage` |
    | Snan dates hub / snan-day pages | plus a Mela `Event` and snan-day `Event`s, only for confirmed dates |
-   | Place pages | plus `TouristAttraction` or `HinduTemple`; `geo` only once coordinates are checked (G-20) |
+   | Place pages | plus `TouristAttraction` or `HinduTemple` (with `streetAddress` and `isAccessibleForFree` for places with a long guide); `geo` only once coordinates are checked (G-20). Long guides for the Search Console queries: [place-guides-and-routes.md](place-guides-and-routes.md) |
    | Guides and places index | `BreadcrumbList` |
 
 6. **Sitemap** (`lib/sitemap.ts`):

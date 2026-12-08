@@ -30,6 +30,14 @@ const nextConfig: NextConfig = {
         ],
       },
       { source: "/map-assets/:file", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+      // Offline service worker (WP-01): never cached, so a fix reaches every phone on its next visit.
+      {
+        source: "/sw.js",
+        headers: [
+          { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+          { key: "Content-Type", value: "application/javascript; charset=utf-8" },
+        ],
+      },
       // JSON API is for the apps, not search results.
       { source: "/api/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] },
     ];

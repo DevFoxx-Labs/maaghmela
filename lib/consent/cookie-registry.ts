@@ -15,7 +15,7 @@ import { THEME_KEY } from "../theme/color-scheme.ts";
 export type StorageItem = {
   name: string;
   provider: string;
-  kind: "cookie" | "localStorage" | "sessionStorage";
+  kind: "cookie" | "localStorage" | "sessionStorage" | "cacheStorage";
   purpose: Record<Lang, string>;
   lifetime: Record<Lang, string>;
 };
@@ -29,12 +29,15 @@ export type CookieCategory = {
 };
 
 /** Bump when items or categories change, so stored choices are asked again. */
-export const COOKIE_POLICY_VERSION = "2026-12-07";
+export const COOKIE_POLICY_VERSION = "2026-12-08";
 
 export const CONSENT_COOKIE = "mm_consent";
 
 /** localStorage key for the "My camp" spot on the Mela map (device only, user-requested). */
 export const MAP_CAMP_KEY = "mm_map_camp";
+
+/** Cache Storage used by the offline service worker (public/sw.js, WP-01). Public pages and map only. */
+export const OFFLINE_CACHE_NAMES = "mm-pages-v1, mm-static-v1, mm-images-v1, mm-meta-v1, mm-tiles-<map build>";
 
 /** Flip to true only when POST /api/consent writes to the append-only ledger (G-14). */
 export const CONSENT_LEDGER_READY = false;
@@ -80,6 +83,19 @@ export const cookieCategories: CookieCategory[] = [
         lifetime: {
           en: "Until you tap \"Remove my camp\" or clear your browser data",
           hi: "जब तक आप \"मेरा कैंप हटाएँ\" न दबाएँ या ब्राउज़र डेटा न मिटाएँ",
+        },
+      },
+      {
+        name: OFFLINE_CACHE_NAMES,
+        provider: "This website",
+        kind: "cacheStorage",
+        purpose: {
+          en: "Offline copy: public pages of this guide (Help, snan dates, guides, the map page) and, only if you tap \"Save map for offline\", the Mela map. It lets these pages open when your phone has no signal. It holds no personal data and nothing in it is sent to us.",
+          hi: "ऑफ़लाइन कॉपी: इस गाइड के सार्वजनिक पेज (मदद, स्नान तिथियाँ, गाइड, नक्शे का पेज) और, केवल तब जब आप \"नक्शा ऑफ़लाइन के लिए सहेजें\" दबाएँ, मेले का नक्शा। इससे ये पेज बिना नेटवर्क के भी खुलते हैं। इसमें कोई व्यक्तिगत जानकारी नहीं होती और इसमें से कुछ भी हमें नहीं भेजा जाता।",
+        },
+        lifetime: {
+          en: "Pages are refreshed when you visit and old versions are removed automatically. The saved map stays until you tap \"Remove saved map\" or clear your browser data.",
+          hi: "आपके आने पर पेज ताज़ा होते हैं और पुराने संस्करण अपने आप हटते हैं। सहेजा नक्शा तब तक रहता है जब तक आप \"सहेजा नक्शा हटाएँ\" न दबाएँ या ब्राउज़र डेटा न मिटाएँ।",
         },
       },
       {

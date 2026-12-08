@@ -100,6 +100,21 @@ export const en = {
     back: "Back to home",
   },
 
+  /** Offline mode (WP-01): banner, offline page, "Save map for offline". `{date}`, `{size}`, `{percent}` stay as written. */
+  offline: {
+    banner: "You're offline. Showing what's saved on this phone.",
+    bannerSaved: "You're offline. This page was saved on {date}.",
+    pageTitle: "You're offline",
+    pageBody: "This page isn't saved on your phone yet. These pages work without signal:",
+    mapTitle: "Use the map without signal",
+    mapBody: "Save the Mela map on this phone ({size}). Do it on Wi-Fi or good signal, before a snan day.",
+    mapSave: "Save map for offline",
+    mapSaving: "Saving map… {percent}%",
+    mapSaved: "Map saved on this phone",
+    mapRemove: "Remove saved map",
+    mapRetry: "Some parts didn't download. Tap to try again with better signal.",
+  },
+
   consent: {
     bannerTitle: "Your cookie choices",
     bannerBody:
