@@ -1,6 +1,15 @@
 # Owner to-do
 
 Items only the owner can do. Never ticked off without the owner's confirmation.
+## 2026-12-18 — Sister-site links to AstroGaon
+
+See [sister-site-links.md](features/sister-site-links.md).
+
+- [ ] Switch it on: set `FEATURE_SISTER_LINKS=true` in production env and redeploy.
+- [ ] Confirm whether AstroGaon's **pind daan** and **Ganga aarti** services are offered **in Prayagraj** (at the Sangam). If yes, we add a card on `/experiences`.
+- [ ] On AstroGaon: create 2027 pages for **Paush Purnima** and **Basant Panchami**, and new pages for **Mauni Amavasya 2027**, **Maghi Purnima 2027** and a **Magh Mela 2027** guide or blog post. Then tell us so we can link them.
+- [ ] On AstroGaon: link back to this site from the Makar Sankranti 2027 page and the new Magh Mela pages (a few contextual links, no footer link).
+- [ ] After launch, watch AstroGaon analytics for referrals from this site, and Search Console → Links for the new links.
 
 ## 2026-12-08 — Long guides for the Search Console queries
 

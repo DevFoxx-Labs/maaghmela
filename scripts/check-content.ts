@@ -43,6 +43,7 @@ import { PLACE_ROUTES } from "../lib/map/place-routes.ts";
 import { distanceKm, roughDistance, sortByDistance } from "../lib/geo.ts";
 import { formatIndianPhone, normaliseHours, normalisePhone, supportContact, whatsappUrl } from "../lib/support.ts";
 import { activeTabHref } from "../lib/nav.ts";
+import { MAX_SISTER_LINKS, SISTER_SITE, sisterLinkFor, sisterLinks } from "../lib/content/sister-sites.ts";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
@@ -721,4 +722,47 @@ test("search index: built pages only, no duplicates, finds the main topics", () 
   assert.equal(top("where to stay"), "/guides/stay");
   assert.ok(searchEntries(index, "मौनी").some((e) => e.href === "/snan-dates/mauni-amavasya"), "Hindi names find their page");
   assert.ok(JSON.stringify(index).length < 120_000, "search index too large for the page");
+});
+
+// Sister-site (AstroGaon) links — docs/features/sister-site-links.md.
+test("sister-site links: few, on real guide pages, current year, disclosed", () => {
+  const entries = Object.entries(sisterLinks);
+  assert.ok(entries.length > 0 && entries.length <= MAX_SISTER_LINKS, `at most ${MAX_SISTER_LINKS} pages may link to the sister site`);
+  for (const [page, link] of entries) {
+    assert.ok(knownPaths.has(page), `sister link on ${page}, which has no page`);
+    for (const p of [link.path, link.hiPath].filter(Boolean) as string[]) {
+      assert.match(p, /^\/[a-z0-9/-]+$/, `${page}: sister path ${p} must be a plain path (no query, no UTM, no host)`);
+      for (const y of p.match(/\b20\d\d\b/g) ?? []) assert.equal(Number(y), melaEdition.year, `${page}: ${p} is for ${y}, not the ${melaEdition.year} Mela`);
+    }
+    for (const lang of ["en", "hi"] as const) {
+      const c = sisterLinkFor(page, lang)!;
+      assert.ok(c.href.startsWith(`${SISTER_SITE.origin}/`), `${page}: link must go to ${SISTER_SITE.origin}`);
+      assert.ok(c.disclosure.includes(SISTER_SITE.name) && c.eyebrow.length > 0, `${page} (${lang}): must say it is our sister site`);
+      assert.ok(c.title && c.body && c.cta, `${page} (${lang}): missing text`);
+      if (page.startsWith("/snan-dates") || page === "/calendar") {
+        assert.ok(lang === "hi" ? c.body.includes("आधिकारिक") : /official notices/.test(c.body), `${page} (${lang}): date pages must say dates come from official notices`);
+      }
+    }
+  }
+  assert.equal(sisterLinkFor("/help", "en"), null, "pages not listed get no card");
+});
+
+test("sister-site links: only via the guide card, never sitewide, flag fails closed", () => {
+  const files = [...sourceFiles("components"), ...sourceFiles("app")];
+  const users = files.filter((f) => /astrogaon|sister-sites|SisterSiteCard/i.test(readFileSync(f, "utf8")));
+  const allowed = ["sister-site-card.tsx", "guide-article.tsx"];
+  for (const f of users) assert.ok(allowed.some((a) => f.endsWith(a)), `${f} links to the sister site; only the guide card may (no header/footer/layout links)`);
+  const card = readFileSync("components/guide/sister-site-card.tsx", "utf8");
+  assert.match(card, /if \(!features\.sisterLinks\) return null/, "card must be off unless the flag is on");
+  assert.match(card, /rel="noopener"/, "card link must keep rel=noopener");
+  const config = readFileSync("lib/site-config.ts", "utf8");
+  assert.match(config, /sisterLinks: process\.env\.FEATURE_SISTER_LINKS === "true"/, "flag must be on only when exactly \"true\"");
+});
+
+test("sister-site links: every target answers 200 (live, only with CHECK_LIVE=1)", { skip: process.env.CHECK_LIVE !== "1" }, async () => {
+  const urls = new Set(Object.keys(sisterLinks).flatMap((p) => [sisterLinkFor(p, "en")!.href, sisterLinkFor(p, "hi")!.href]));
+  for (const u of urls) {
+    const res = await fetch(u, { redirect: "manual", signal: AbortSignal.timeout(15_000) });
+    assert.equal(res.status, 200, `${u} answered ${res.status}`);
+  }
 });

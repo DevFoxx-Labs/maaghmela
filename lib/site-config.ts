@@ -34,6 +34,8 @@ export const siteConfig = {
  */
 export const features = {
   accounts: process.env.FEATURE_ACCOUNTS === "true",
+  /** "From our sister site" AstroGaon cards on a few guide pages (lib/content/sister-sites.ts). */
+  sisterLinks: process.env.FEATURE_SISTER_LINKS === "true",
 } as const;
 
 /** Languages live in lib/i18n/locales.ts (English + the 22 Eighth-Schedule languages). */

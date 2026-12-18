@@ -11,6 +11,7 @@ import { Eyebrow } from "@/components/ui/eyebrow";
 import { Icon } from "@/components/ui/icon";
 import { InlineText } from "@/components/ui/inline-text";
 import { JsonLd } from "./json-ld";
+import { SisterSiteCard } from "./sister-site-card";
 import { ContentInLanguages } from "@/components/i18n/translation-notes";
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, type Crumb } from "@/lib/seo";
 import type { Block, FactCheck, Guide } from "@/lib/content/types";
@@ -168,6 +169,8 @@ export function GuideArticle({ guide, slots = {}, structuredData = [], photo, co
               </div>
             </section>
           )}
+
+          <SisterSiteCard guidePath={guide.path} lang={contentLocale === "hi" ? "hi" : "en"} />
 
           {guide.related.length > 0 && (
             <aside aria-labelledby="related-h" className="border-t border-line pt-8">

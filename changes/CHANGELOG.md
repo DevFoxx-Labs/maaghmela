@@ -1,5 +1,40 @@
 # Change log
 
+## 2026-12-18 — Sister-site links to AstroGaon
+
+**What:** owner request: build backlinks from this site to AstroGaon (`www.astrogaon.com`). The owner confirmed both sites are theirs. Feature doc: [sister-site-links.md](../docs/features/sister-site-links.md).
+
+- **Analysis:**
+  - AstroGaon's sitemap has a Panchang (EN + HI), a festival calendar, festival pages for 2026/2027, and puja/astrology services.
+  - It has no pages for Magh Mela, Mauni Amavasya or Maghi Purnima.
+  - Paush Purnima and Basant Panchami exist only for 2026.
+- **"From our sister site" card** (`components/guide/sister-site-card.tsx`): one disclosed card above "Keep planning" on 5 guide pages, with EN + HI text, from `lib/content/sister-sites.ts`. The pages are `/snan-dates` and `/discover/kalpvas` (Panchang), `/snan-dates/makar-sankranti` (festival 2027), `/calendar` (festivals) and `/discover/magh-mela-prayagraj` (Panchang calendar). Hindi pages link to AstroGaon's `/hi/...` pages where they exist.
+- **No footer or sitewide links**, plain anchors, and `rel="noopener"` (the referrer is our origin only, so no UTM tags). Date pages say that dates come only from official notices, not from AstroGaon.
+- **Flag `FEATURE_SISTER_LINKS`:** fails closed and is `false` in `.env.example`.
+- **Not linked on purpose:** pind daan and Ganga aarti (waiting for the owner to confirm they are offered in Prayagraj), and festivals with no 2027 page on AstroGaon.
+
+**Threat model / abuse cases:**
+- *Search engines see a link scheme between one owner's sites.* Prevent: at most 8 pages, contextual and disclosed, never sitewide. Enforce: `check:content` fails on any other file linking to AstroGaon and on more than 8 pages.
+- *A stale year (2026 page) stays linked.* Enforce: target year must equal the edition year. Mutation-tested: `makar-sankranti-2026` was caught.
+- *Readers take AstroGaon as the source of snan dates* (project rule: dates only from official sources). Prevent: date-page cards say so in EN + HI. Enforce: a test checks the text.
+- *A target page disappears (404) or redirects elsewhere.* Detect: `CHECK_LIVE=1 pnpm check:content` checks every target answers 200 (no redirects followed).
+- *Reverse tabnabbing.* Prevent: `rel="noopener"`.
+
+DPDP: no new data, storage, tracker, embed or processor. A plain link is not a tracker, so notices and cookie registry are unchanged.
+
+**Verified:**
+- `pnpm typecheck` and `pnpm lint` clean.
+- `CHECK_LIVE=1 pnpm check:content`: the 3 new tests pass, and all 5 AstroGaon targets answer 200 (checked 2026-12-18).
+- The Panchang pages do show tithi, nakshatra and sunrise, as the card says.
+- Suites: legal 11/11, seo 11/11, map 8/8, i18n 12/12, security 6/6, offline 10/10, safety 12/12, facilities 13/13.
+- **Already failing before this change** (stash test, shops work): content `/shops` has no registered page, and theme flags pill buttons in `app/[lang]/shops/page.tsx` and `verification-badge.tsx`.
+- Dev server with the flag on:
+  - the cards render on the 5 EN pages and on `/hi/snan-dates`, `/hi/discover/kalpvas` and `/hi/snan-dates/makar-sankranti`, with the right hrefs and `rel="noopener"`;
+  - `/help` and `/snan-dates/mauni-amavasya` show no card;
+  - at 320 px in light and dark (headless Chrome), there is no sideways scroll.
+- **Not verified:**
+  - Lighthouse numbers (the card is static server HTML with no JS or images, so we expect no LCP/CLS effect);
+  - a human Hindi review (G-39).
 ## 2026-12-08 — Week 5: every essential page in Hindi, machine test week, family card layout-shift fix
 
 **What:** owner request ("start week 5"), plan week 5 ([problem-solution-map.md](../docs/plan/problem-solution-map.md) §6): finish **WP-04** (Hindi for the P0 pages) and the test week. Real phones and hallway tests need people, so they are written up as a hand-test kit: [docs/runbooks/phase0-hand-tests.md](../docs/runbooks/phase0-hand-tests.md).
