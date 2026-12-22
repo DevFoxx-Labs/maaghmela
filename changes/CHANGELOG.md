@@ -1,5 +1,39 @@
 # Change log
 
+## 2026-12-22 — Snan-day crowd and safety plan (Wave B, WP-06)
+
+**What:** owner request ("continue with WP-06 snan-day crowd plans"). Feature doc: [snan-day-plan.md](../docs/features/snan-day-plan.md).
+
+- **Five new sections on all six snan pages, EN + HI:** *Which ghats are open*, *Traffic and vehicle rules*, *Getting back*, *Cold and water safety*, *For elderly and wheelchair users*. Each has an intro, an **official arrangements** box and general advice. They are listed in "On this page".
+- **Official box:** the content comes from `snanDayPlans` in `lib/content/snan-plan.ts`, a `Sourced` fact per day and section with EN + HI items. All 30 boxes say **"Not yet announced"** and link to `/updates`, because no 2027 snan-day plan is published yet and none is invented. When filled, they show the items with a FactStamp source line.
+- **General advice:**
+  - follow the police to an open ghat;
+  - expect a long walk from parking;
+  - agree a meeting point and use the family card;
+  - check trains with 139 and don't rush the station;
+  - never bathe alone, stay inside barricades, keep the dip short and get warm;
+  - elders never alone, and call 108/112/14567 for help.
+  - There are no times, fares, crowd figures or "safe time" claims (solution-plan §6).
+- **"In a cold wave" section on `/guides/guidelines`** (EN + HI): a warning box linking to official alerts on `/updates`, plus signs of cold stress, no fires in closed tents, and food and warm water.
+- New shared pieces: `snanPlanSections(lang)` builds the sections for both languages from one source; `components/snan/snan-plan-official.tsx` renders the box and the `plan-*` slots.
+
+**Threat model / abuse cases:**
+- *We publish a wrong ghat or route, or one guessed from a private site.* Prevent: items only with `status: "official"` plus a source; `provisional` is refused. Enforce: `check:safety`. Mutation-tested: an unsourced "Ghat 3 open" was caught.
+- *Our own timing or crowd claims send people into a crush.* Prevent: banned wording and patterns (EN + HI), with no clock times or figures. Enforce: test. Mutation-tested: "The safe time to bathe…" and "from 5 am" were both caught.
+- *English and Hindi drift apart.* Enforce: same links in both languages, Devanagari required, the same section ids on both guideline versions.
+- *A wrong helpline appears in the advice.* Enforce: bold numbers must be national helplines.
+
+**DPDP:** static content only. There is no new data, storage, tracker or processor, so the notices are unchanged.
+
+**Verified:**
+- `pnpm typecheck` and `pnpm lint` clean.
+- Suites: safety **18/18** (6 new), updates 16/16, legal 11/11, seo 11/11, map 8/8, i18n 12/12, security 6/6, offline 10/10, facilities 13/13.
+- Still failing only the two shops checks from before (`/shops` link, pill classes), which this change doesn't touch.
+- `pnpm build` passes. One Manipuri snan page needed a retry after a 60 s worker timeout under build load; the build finished normally.
+- Served build, headless Chrome at 320 px, light + dark: **30/30**. The three snan pages (EN + HI) each have 5 plan sections with 5 "Not yet announced" boxes, the guidelines pages (EN + HI) have the cold-wave section, and nothing scrolls sideways. Screenshots of the Hindi water section and the cold-wave box were checked.
+- **Not verified:** a human Hindi review (G-37), real phones (G-34), and a review of the advice by someone who knows the Mela (owner to-do).
+- New gap: G-42.
+
 ## 2026-12-18 — Official updates page and urgent banner (Wave B, WP-07 + N-6)
 
 **What:** owner request ("start wave B with the updates page"). Plan WP-07 + N-6 ([problem-solution-map.md](../docs/plan/problem-solution-map.md) building block B6). Feature doc: [official-updates.md](../docs/features/official-updates.md).

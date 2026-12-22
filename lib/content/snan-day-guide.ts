@@ -3,6 +3,7 @@ import { melaEdition } from "./edition.ts";
 import { getSnanDays, snanDatesProvisional, snanFactCheck, type SnanDay } from "./snan.ts";
 import type { Guide, Section } from "./types.ts";
 import { sections as siteSections } from "./sections.ts";
+import { snanPlanSections } from "./snan-plan.ts";
 
 const year = melaEdition.year;
 const longDate = new Intl.DateTimeFormat("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -33,6 +34,8 @@ export function snanDayGuide(day: SnanDay): Guide {
         },
       ],
     },
+    // WP-06: the snan-day crowd and safety plan (official part + general advice).
+    ...snanPlanSections("en"),
   ];
 
   return {
@@ -45,7 +48,7 @@ export function snanDayGuide(day: SnanDay): Guide {
       : `${day.name} ${year}: Magh Mela Snan Date and Meaning`,
     description: `${day.summary} ${dateText ? `Date: ${dateText}.` : "Date, meaning, customs and crowd tips"} for the Magh Mela at the Sangam, Prayagraj.`.slice(0, 200),
     lead: `**${day.name}** (${day.nameHi}) ${dateText ? `falls on **${dateText}** in ${year}${snanDatesProvisional() ? " (provisional, by the Hindu panchang)" : ""}.` : `is one of the six main snan days of Magh Mela ${year}; its date will be shown here once the official notice confirms it.`} ${day.summary}`,
-    updated: "2026-12-06",
+    updated: "2026-12-22",
     factCheck: snanFactCheck(),
     sections,
     faqs: [

@@ -56,7 +56,7 @@ const SLOTS: Record<string, string[]> = {
   "/guides/facilities": ["facility-finder"],
   "/calendar": ["snan-table"],
 };
-const SNAN_DAY_SLOTS = ["snan-date"];
+const SNAN_DAY_SLOTS = ["snan-date", "plan-ghats", "plan-traffic", "plan-return", "plan-water", "plan-access"];
 const PLACE_SLOTS = ["directions", "location"];
 
 const allGuides: Guide[] = [

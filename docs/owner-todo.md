@@ -1,6 +1,13 @@
 # Owner to-do
 
 Items only the owner can do. Never ticked off without the owner's confirmation.
+## 2026-12-22 — Snan-day crowd and safety plan (WP-06)
+
+See [snan-day-plan.md](features/snan-day-plan.md).
+
+- [ ] When the Mela administration or police publish the **snan-day traffic and bathing plans** (usually a few days before each snan), send us the notice link (or tell the updates editor). We fill the five official boxes per day from it (G-42).
+- [ ] Have someone who knows the Mela read the general advice on one snan page (EN + HI), especially the ghats, getting-back and elderly sections.
+
 ## 2026-12-18 — Official updates page (WP-07)
 
 See [official-updates.md](features/official-updates.md).

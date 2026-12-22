@@ -2,6 +2,8 @@
 
 _Last updated: 2026-12-07 · History: [changes/CHANGELOG.md](../../changes/CHANGELOG.md) (entry "2026-12-06 — Phase 1 visitor guides") · Planning: [docs/research/maghmela-com-analysis.md](../research/maghmela-com-analysis.md)_
 
+_Snan pages also carry the snan-day crowd and safety plan (WP-06): see [snan-day-plan.md](snan-day-plan.md)._
+
 ## What it does and why
 
 These are practical, read-only pages that answer what pilgrims search for before the Mela: **when are the snan days**, **how do I get there**, **what is Kalpvas**, **what should I carry**, and **who do I call in an emergency**. They are built to rank on Google and to help in the crowd. Each page opens with a one-paragraph direct answer, has a FAQ, and shows whether its facts have been checked.

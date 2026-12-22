@@ -7,6 +7,7 @@ import { getSnanDay, getSnanDays, snanDatesProvisional } from "@/lib/content/sna
 import { snanEventJsonLd } from "@/lib/snan-calendar";
 import { SnanDateCard } from "@/components/snan/snan-date-card";
 import { UrgentBanner } from "@/components/updates/urgent-banner";
+import { snanPlanSlots } from "@/components/snan/snan-plan-official";
 
 export function generateStaticParams() {
   return getSnanDays().map((d) => ({ slug: d.slug }));
@@ -35,7 +36,7 @@ export default async function SnanDayPage({ params }: PageProps<"/[lang]/snan-da
     <LocalizedGuidePage
       guide={guide}
       photo={snanPhotos[day.slug]}
-      slots={(lang) => ({ "snan-date": <SnanDateCard day={day} lang={lang} /> })}
+      slots={(lang) => ({ "snan-date": <SnanDateCard day={day} lang={lang} />, ...snanPlanSlots(day.slug, lang) })}
       notice={(lang) => <UrgentBanner lang={lang} className="mt-4" />}
       structuredData={day.date && !snanDatesProvisional() ? [snanEventJsonLd({ ...day, date: day.date })] : []}
     />

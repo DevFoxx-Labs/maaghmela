@@ -7,6 +7,7 @@
 import { melaEdition, type SnanSlug } from "../edition.ts";
 import { getSnanDays, snanDatesGuide, snanDatesProvisional, snanFactCheck, type SnanDay } from "../snan.ts";
 import { sections } from "../sections.ts";
+import { snanPlanSections } from "../snan-plan.ts";
 import type { Faq, Guide, Section } from "../types.ts";
 import { relatedInHindi, sectionHi } from "./related.ts";
 
@@ -281,6 +282,7 @@ export function snanDayGuideHi(day: SnanDay): Guide {
         { type: "p", text: "जाने से पहले [आपातकालीन नंबर](/help) सहेज लें और [क्या करें, क्या न करें और सामान की सूची](/guides/guidelines) पढ़ लें।" },
       ],
     },
+    ...snanPlanSections("hi"),
   ];
 
   return {
@@ -295,7 +297,7 @@ export function snanDayGuideHi(day: SnanDay): Guide {
         ? `${year} में **${dateText}** को है${snanDatesProvisional() ? " (अस्थायी, हिन्दू पंचांग के अनुसार)" : ""}।`
         : `माघ मेला ${year} के छह मुख्य स्नानों में से एक है; आधिकारिक सूचना से पुष्टि होते ही इसकी तिथि यहाँ दिखेगी।`
     } ${t.summary}`,
-    updated: "2026-12-08",
+    updated: "2026-12-22",
     factCheck: snanFactCheck(),
     sections: sectionsHi,
     faqs: [

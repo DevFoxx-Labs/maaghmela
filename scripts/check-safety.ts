@@ -211,3 +211,89 @@ test("family card: English and Hindi page texts match; download names are safe",
   assert.equal(imageFileName({ ...emptyCard(), name: "रवि" }, 2), "family-card-card-3.png");
   assert.equal(imageFileName({ ...emptyCard(), name: "../../etc/passwd" }, 0), "family-card-etc-passwd.png");
 });
+
+// ── Snan-day crowd and safety plan (WP-06) ───────────────────────────────────
+
+import { PLAN_KEYS, PLAN_TEXT, PLAN_UI, officialPlanProblems, planSlot, snanDayPlans, snanPlanSections } from "../lib/content/snan-plan.ts";
+import { SNAN_SLUGS } from "../lib/content/edition.ts";
+import { snanDayGuide } from "../lib/content/snan-day-guide.ts";
+import { snanDayGuideHi } from "../lib/content/hi/snan.ts";
+import { getSnanDays } from "../lib/content/snan.ts";
+import { guidelinesGuide } from "../lib/content/guidelines.ts";
+import { guidelinesGuideHi } from "../lib/content/hi/guidelines.ts";
+import { sourcedProblems } from "../lib/content/sourced.ts";
+import { istDate } from "../lib/countdown.ts";
+
+test("snan plan: every day has all five sections and every official part follows the rules", () => {
+  const today = istDate(Date.now());
+  for (const slug of SNAN_SLUGS) {
+    const plan = snanDayPlans[slug];
+    assert.deepEqual(Object.keys(plan).sort(), [...PLAN_KEYS].sort(), slug);
+    for (const k of PLAN_KEYS) {
+      assert.deepEqual(officialPlanProblems(plan[k]), [], `${slug}.${k}`);
+      assert.deepEqual(sourcedProblems(plan[k], today), [], `${slug}.${k}`);
+    }
+  }
+});
+
+test("snan plan rules catch bad official parts", () => {
+  const item = { en: "Ghats 1–5 open", hi: "घाट 1–5 खुले" };
+  const src = { label: "Notice", href: "https://prayagraj.nic.in" };
+  assert.ok(officialPlanProblems({ items: [item], status: "unpublished", source: null, checkedOn: null }).length, "items without a source");
+  assert.ok(officialPlanProblems({ items: [], status: "official", source: src, checkedOn: null }).length, "official without items");
+  assert.ok(officialPlanProblems({ items: [item], status: "provisional", source: null, checkedOn: null }).length, "provisional");
+  assert.ok(officialPlanProblems({ items: [{ en: "x", hi: "x" }], status: "official", source: src, checkedOn: null }).length, "no Hindi");
+  assert.deepEqual(officialPlanProblems({ items: [item], status: "official", source: src, checkedOn: null }), []);
+});
+
+test("snan pages carry the five plan sections in English and Hindi, with their slots", () => {
+  for (const day of getSnanDays()) {
+    for (const g of [snanDayGuide(day), snanDayGuideHi(day)]) {
+      const ids = g.sections.map((s) => s.id);
+      for (const k of PLAN_KEYS) assert.ok(ids.includes(`plan-${k}`), `${g.path} ${g.title}: no plan-${k}`);
+      const slots = g.sections.flatMap((s) => s.blocks.flatMap((b) => (b.type === "slot" ? [b.name] : [])));
+      for (const k of PLAN_KEYS) assert.ok(slots.includes(planSlot(k)), `${g.path}: slot ${planSlot(k)}`);
+    }
+  }
+  assert.match(readFileSync("app/[lang]/snan-dates/[slug]/page.tsx", "utf8"), /snanPlanSlots\(day\.slug, lang\)/);
+});
+
+test("snan plan text: EN and HI match, links work, and no own crowd or timing claims", () => {
+  const all: string[] = [];
+  for (const k of PLAN_KEYS) {
+    const t = PLAN_TEXT[k];
+    for (const lang of ["en", "hi"] as const) {
+      assert.ok(t.heading[lang].trim() && t.intro[lang].trim(), `${k} ${lang}`);
+      all.push(t.heading[lang], t.intro[lang], ...t.advice.map((a) => a[lang]));
+    }
+    for (const a of t.advice) assert.match(a.hi, /[ऀ-ॿ]/, `${k}: Hindi advice`);
+    // Same links in both languages.
+    for (const a of t.advice) {
+      const links = (s: string) => parseInline(s).flatMap((x) => (x.type === "link" ? [x.href] : []));
+      assert.deepEqual(links(a.hi), links(a.en), `${k}: links differ between EN and HI`);
+    }
+  }
+  all.push(PLAN_UI.en.notYetText, PLAN_UI.hi.notYetText);
+  const paths = new Set(publicPaths());
+  for (const text of all) {
+    for (const tok of parseInline(text)) if (tok.type === "link") assert.ok(paths.has(tok.href), `dead link ${tok.href}`);
+    // solution-plan §6: no "safe time", "quiet now", crowd estimates, clock times or fares of our own.
+    assert.doesNotMatch(text, /safe time|best time|less crowd|quiet(er)? now|lakh|crore|\d{1,2}(:\d{2})?\s?(am|pm)|₹|सुरक्षित समय|सबसे अच्छा समय|कम भीड़|लाख|करोड़/i, text);
+  }
+  // Helplines in the advice must be national ones.
+  const known = new Set(nationalHelplines.map((h) => h.number));
+  for (const text of all) for (const m of text.matchAll(/\*\*(\d{3,5})\*\*/g)) assert.ok(known.has(m[1]), `unknown helpline ${m[1]}`);
+});
+
+test("guidelines carry the cold-wave box in English and Hindi", () => {
+  for (const g of [guidelinesGuide, guidelinesGuideHi]) {
+    const s = g.sections.find((x) => x.id === "cold-wave");
+    assert.ok(s, `${g.title}: no cold-wave section`);
+    assert.ok(s.blocks.some((b) => b.type === "callout" && b.text.includes("(/updates)")), "cold-wave box links to official updates");
+  }
+  assert.deepEqual(guidelinesGuideHi.sections.map((s) => s.id), guidelinesGuide.sections.map((s) => s.id), "same sections EN/HI");
+});
+
+test("snanPlanSections builds slots named like planSlot", () => {
+  assert.deepEqual(snanPlanSections("en").map((s) => s.id), PLAN_KEYS.map((k) => `plan-${k}`));
+});

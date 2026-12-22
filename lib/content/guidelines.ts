@@ -14,7 +14,7 @@ export const guidelinesGuide: Guide = {
   description:
     "What to carry to the Magh Mela, how to bathe safely at the Sangam, crowd safety, respect for sadhus and camps, and how to avoid booking fraud.",
   lead: "Carry little, dress warm, fix a meeting point, bathe only inside the marked area, and follow the police and volunteers. The lists below cover what to pack, how to stay safe in the crowd and at the river, and how to show respect in the camps.",
-  updated: "2026-12-06",
+  updated: "2026-12-22",
   factCheck: {
     checkedOn: null,
     sources: [
@@ -77,6 +77,27 @@ export const guidelinesGuide: Guide = {
             "**Don't pay in advance** to an unknown website, social-media page or a personal account for a tent, package or 'VIP snan'. Check who you are paying.",
             "**Don't share OTPs or bank details** with anyone who calls about a booking or a lost person.",
             "**Don't climb** on barricades, poles, towers or boats.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "cold-wave",
+      heading: "In a cold wave",
+      blocks: [
+        {
+          type: "callout",
+          tone: "warning",
+          title: "Cold waves and dense fog are common in January",
+          text: "Cold-wave and fog alerts issued by officials are on [Official updates](/updates). On those days, keep the dip short and get warm at once.",
+        },
+        {
+          type: "ul",
+          items: [
+            "Dress in layers and cover your head, ears and feet; keep a dry set of clothes in a plastic bag for after the dip.",
+            "**Watch elders and children** for shivering, confusion, slurred speech or very cold, pale skin. Get them warm and call **108** or **112** if they don't recover.",
+            "Never light a coal or wood fire inside a closed tent: the smoke can kill while you sleep.",
+            "Drink warm water and eat regularly: you lose heat faster when hungry.",
           ],
         },
       ],

@@ -75,6 +75,8 @@ flowchart LR
 
 **Not started from the Phase 0 plan:** F1 CI, F2 CSP, F3 sourced-fact model, F4 JS budget, WP-01 offline, WP-02 lost flow v2, WP-03 family card, WP-04 Hindi guide texts, WP-05 facility data layer, WP-06 snan-day crowd plan, WP-07 updates page, WP-10 posters. **WP-09 (before-you-pay stay guide) is effectively done** as the "Booking safely" section of `/guides/stay`. It now only needs a review and the Hindi text.
 
+**Progress since (2026-12-22):** Weeks 1–5 done (F1–F3, WP-01 to WP-05). Wave B: **WP-07** updates page, urgent banner, API and feed built 2026-12-18. **WP-06** snan-day plan sections (EN + HI) and the cold-wave box built 2026-12-22. Both show honest "not yet announced" states until official notices come (G-40, G-42). Next: WP-10 posters, then F4.
+
 **Blocked on official sources (owner, G-17, G-22):** Mela control-room and Khoya-Paya numbers, the 2027 sector/facility layout, the snan-day traffic plan, official snan dates, and the official Mela Seva link and number.
 
 ---
