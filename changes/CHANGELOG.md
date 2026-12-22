@@ -1,5 +1,51 @@
 # Change log
 
+## 2026-12-22 — JavaScript budget measured and gated in CI (F4)
+
+**What:** owner request ("start the next step", "continue and finish F4"). Plan F4 / gap G-24. Doc: [security-and-ci.md → JavaScript budget](../docs/features/security-and-ci.md#javascript-budget-f4).
+
+- **Measured properly.** `next analyze --output` with a JSON export showed what is in each shared chunk.
+  - One 38.5 KB chunk is Next's `polyfill-nomodule.js`. It loads as `<script noModule>`, which modern browsers never download. The earlier "184–201 KB" counted it.
+  - Real first-load JS (gzip): **155.6–163.8 KB on 11 key pages**, within the 170 KB budget. `/map` is 173.8 KB.
+  - Breakdown: ~140 KB is the Next.js/React runtime; ~12 KB is our shared layout code (menus, language and theme switch, consent, offline manager, tab bar).
+- **Confirmed in a real browser.** Headless Chrome, cold cache, service worker bypassed: `/places` and `/help` download 9 files (157.6 / 158.7 KB) before the load event. 5–6 prefetch files (27–31 KB) come after.
+- **New CI gate `pnpm check:bundle`** (`scripts/check-bundle.ts`, CI step after `pnpm build`): 12 key pages (EN + HI) must stay ≤ 170 KB.
+  - Named exceptions: at most 2, each at most 10 KB over the budget, each with a gap number.
+  - The only one is `/map`, up to 180 KB (G-24). Its own explorer UI (list, filters, My camp, ~21 KB) loads up front; maplibre already loads after paint.
+- **Tried and reverted:** lazy-loading the cookie banner and preferences dialog with `next/dynamic`. Pages got 0.4 KB *bigger*, because the loader code costs more than the ~2–3 KB it moved. The code is unchanged in the end.
+- **Not done, owner decision:** trimming `/map` would mean splitting the My-camp panel and icons out of the map explorer (~1 day on a tested feature, with a layout-shift risk). Suggested after the Mela (owner-todo).
+
+**Threat model:** no new attack surface. The check only reads build files. Abuse case covered: *a dependency or component quietly bloats every page* (slow on low-end phones). Enforce: the CI gate. Detect: the per-page table in the CI log.
+
+**DPDP:** no change.
+
+**Verified:**
+- `pnpm typecheck` and `pnpm lint` clean; `pnpm build` passes.
+- `pnpm check:bundle` 3/3. Mutation test: at a 150 KB budget it fails (2 tests), then it was restored.
+- Other suites unchanged: legal 11, seo 11, map 8, i18n 12, security 6, offline 10, safety 22, facilities 13, updates 16. Still failing only the two shops checks from before.
+- **Not verified:** Lighthouse on a real phone and the real domain (G-09); TBT/INP on a low-end Android.
+
+## 2026-12-22 — Edition API for partner sites (`GET /api/v1/edition`)
+
+**What:** owner request (TeerthRajPrayag v2 plan, decision E5, "start the next phase"). The partner site TeerthRajPrayag needs this Mela's dates without keeping its own copy. Feature doc: [edition-api.md](../docs/features/edition-api.md).
+
+- **The endpoint:** new read-only route `app/api/v1/edition/route.ts`. It returns:
+  - the year;
+  - the start and end dates, with the official source and the date they were checked;
+  - the snan-day status ("provisional" or "official");
+  - the six snan days (EN + HI names, dates, paths);
+  - the paths of the main help pages.
+- **Caching:** prerendered at build, `Cache-Control: public, max-age=300`.
+- **While dates are provisional,** no bathing source is published.
+- **Guard:** a new test in `scripts/check-content.ts` fails if the route reads input or adds a write method. It also checks that the facts it serves follow the page rules: an https source and Hindi names.
+- **Threat model:**
+  - Public data only, and the route takes no input, so there is nothing to inject.
+  - The data is the same as on the public pages, so nothing is disclosed that isn't already public.
+  - The cache header caps load from partners.
+  - **Layer:** prevent.
+- **Verified:** `scripts/check-content.ts` — the new test passes. One existing test fails: `app/[lang]/shops/page.tsx` links to `/shops`. That comes from other uncommitted work in the tree and is not touched by this change.
+- **Not verified:** `pnpm build` was not run in this repo, because other uncommitted work (CI and package.json changes) is in the tree.
+
 ## 2026-12-22 — Printable help card and poster (Wave B, WP-10)
 
 **What:** owner request ("commit this and start WP-10 posters", "continue and finish WP-10"). Feature doc: [printable-help.md](../docs/features/printable-help.md).

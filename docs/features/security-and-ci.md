@@ -1,6 +1,6 @@
 # Security headers, CI gates and sourced facts
 
-_Last updated 2026-12-07 · Change log: [2026-12-07 — Week 1](../../changes/CHANGELOG.md)_
+_Last updated 2026-12-22 (JavaScript budget gate, F4) · Change log: [2026-12-07 — Week 1](../../changes/CHANGELOG.md), [2026-12-22 — JavaScript budget](../../changes/CHANGELOG.md)_
 
 ## What it does and why
 
@@ -52,6 +52,31 @@ The policy (from `lib/security/headers.ts`):
 `'unsafe-eval'` is allowed only in development (React's debug tools need it).
 
 **Trade-off (owner should know):** scripts still allow `'unsafe-inline'`. Next.js 16 can only add per-request nonces to pages rendered on every request. That would switch off the static pages and CDN caching. It would also break the offline copy planned for the Mela (WP-01) and slow every page on 4G. Because no other host is allowed, an attacker can't load a script from elsewhere. Inline injection is limited by React escaping all text and by the JSON-LD escaping test. Removing `'unsafe-inline'` with hash-based CSP (Next's SRI, still experimental) is gap **G-32**.
+
+## JavaScript budget (F4)
+
+**Why:** on a mid-range phone on 4G, every kilobyte of JavaScript costs download and parse time before buttons work. The web-performance rule is **≤ 170 KB of JavaScript (gzip) before a page is usable**.
+
+**How it is measured** (`pnpm check:bundle`, CI step after `pnpm build`): for 12 key pages, the check reads the prerendered HTML and adds up the gzipped size of every `/_next/static/*.js` it loads (scripts and preloads). Two things are left out:
+- **`<script noModule>`**: Next's 38 KB polyfill for very old browsers. Modern browsers never download it. Counting it was why earlier notes said "184–201 KB".
+- **Files fetched after load**, such as prefetches of linked pages and lazy parts.
+
+A headless-Chrome network trace on 2026-12-22 matched these numbers. On `/places` and `/help`, 9 files (157.6 and 158.7 KB) downloaded before the load event, and 5–6 small prefetch files (27–31 KB) came after.
+
+**Where it stands (2026-12-22):**
+
+| Pages | First-load JS (gzip) |
+|---|---|
+| Home, places, help, lost, family card, snan pages, essentials, updates (EN + HI) | 156–165 KB ✔ |
+| `/map` | ~174 KB, a named exception up to 180 KB (G-24) |
+
+About 140 KB of this is the Next.js/React runtime, which every page needs. Our own shared code (header menus, language and theme switch, consent, offline manager, tab bar) is about 12 KB. So a page has roughly 5–15 KB of headroom for its own interactive parts.
+
+**Rules:**
+- A page over its limit fails CI.
+- There may be at most 2 exceptions. Each must be at most 10 KB over the budget, name a gap number, and be listed in the check.
+- New heavy widgets must load after paint, as maplibre already does.
+- Something tried and dropped: lazy-loading the cookie banner and preferences dialog. The loader code cost as much as it saved (about 2–3 KB), so the change was reverted.
 
 ## Switches
 

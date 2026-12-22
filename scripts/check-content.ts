@@ -768,3 +768,15 @@ test("sister-site links: every target answers 200 (live, only with CHECK_LIVE=1)
     assert.equal(res.status, 200, `${u} answered ${res.status}`);
   }
 });
+
+test("edition API (GET /api/v1/edition): read-only, no input, one source of truth for partner sites", () => {
+  const route = readFileSync("app/api/v1/edition/route.ts", "utf8");
+  assert.doesNotMatch(route, /searchParams|req\.json|request\.json|cookies\(|headers\(/, "the edition API takes no input");
+  assert.doesNotMatch(route, /export (async )?function (POST|PUT|PATCH|DELETE)/, "the edition API is read-only");
+  assert.match(route, /melaEdition\./, "dates come from lib/content/edition.ts");
+  assert.match(route, /bathingDatesOfficial\(\)/, "snan-date status comes from the same rule the pages use");
+  assert.match(route, /official \? \{ title: melaEdition\.bathingSourceNotice/, "no bathing source is published while dates are provisional");
+  // The facts the API serves must already satisfy the page rules.
+  assert.ok(melaEdition.sourceUrl?.startsWith("https://"), "edition source must be https");
+  for (const d of getSnanDays()) assert.ok(d.nameHi && /[ऀ-ॿ]/.test(d.nameHi), `${d.slug} needs a Hindi name for partners`);
+});

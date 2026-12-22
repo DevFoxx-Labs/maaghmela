@@ -40,6 +40,8 @@ jobs:
         env:
           # CI builds are never indexable, whatever SITE_URL defaults to.
           SITE_NOINDEX: "true"
+      # F4: first-load JS ≤ 170 KB gzip on the key pages (reads the build output above).
+      - run: pnpm check:bundle
 
   audit:
     name: Dependency audit

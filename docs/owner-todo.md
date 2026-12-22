@@ -1,6 +1,12 @@
 # Owner to-do
 
 Items only the owner can do. Never ticked off without the owner's confirmation.
+## 2026-12-22 — JavaScript budget (F4)
+
+See [security-and-ci.md](features/security-and-ci.md#javascript-budget-f4).
+
+- [ ] **Decide on `/map`** (G-24): its first-load JavaScript is ~174 KB, 4 KB over the 170 KB budget, because of the map's own list, filters and "My camp" panel. Either **accept** it (CI allows /map up to 180 KB as a named exception), or ask us to **split the My-camp panel out** of the map (about a day of work on a tested feature; we suggest after the Mela). Every other key page is 156–165 KB.
+
 ## 2026-12-22 — Printable help card and poster (WP-10)
 
 See [printable-help.md](features/printable-help.md).
