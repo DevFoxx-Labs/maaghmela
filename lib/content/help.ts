@@ -257,6 +257,16 @@ export const helpGuide: Guide = {
       ],
     },
     {
+      id: "print",
+      heading: "Print and carry",
+      blocks: [
+        {
+          type: "p",
+          text: "Phones run out of battery and signal in the crowd. Print a **[pocket help card](/print/help-card)** for everyone in your group (8 per sheet, English and Hindi), or a **[help poster](/print/help-poster)** for your camp, stall or ashram (A4 or A3).",
+        },
+      ],
+    },
+    {
       id: "medical",
       heading: "Medical help",
       blocks: [

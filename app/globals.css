@@ -366,3 +366,182 @@ html:not([data-script="latn"]) :is(h1, h2, h3, h4) {
     break-inside: avoid;
   }
 }
+
+/* ── Printable help sheets (WP-10, app/[lang]/print/*) ─────────────────────────
+ * Fixed print colours (black on white, one dark red) whatever the site theme or palette, so the
+ * paper always looks the same. Sizes in mm/pt: the screen shows a true-size preview that scrolls
+ * sideways inside its frame on phones. html[data-paper] is set by the print buttons. */
+.mm-sheet-frame {
+  overflow-x: auto;
+  border-radius: 0.75rem;
+  border: 1px solid var(--line);
+  background: var(--sand);
+  padding: 1rem;
+}
+.mm-sheet {
+  --mm-red: #9b1c1c;
+  --mm-ink: #111;
+  --mm-s: 1;
+  box-sizing: border-box;
+  width: 190mm;
+  margin-inline: auto;
+  background: #fff;
+  color: var(--mm-ink);
+  font-size: calc(10pt * var(--mm-s));
+  line-height: 1.25;
+}
+.mm-sheet * {
+  box-sizing: border-box;
+}
+/* Pocket cards: 2 × 4 per A4, dashed cut lines. */
+.mm-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 92mm);
+  grid-auto-rows: 66mm;
+  gap: 0;
+  justify-content: center;
+}
+.mm-card {
+  border: 0.3mm dashed #888;
+  padding: 3mm 3.5mm;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2mm;
+  overflow: hidden;
+  font-size: 7.4pt;
+}
+.mm-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2mm;
+  background: var(--mm-red);
+  color: #fff;
+  border-radius: 1.5mm;
+  padding: 1.2mm 2.5mm;
+}
+.mm-card-top b {
+  font-size: 15pt;
+  line-height: 1;
+}
+.mm-card-nums {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8mm 2.5mm;
+}
+.mm-num b {
+  font-size: 11pt;
+  margin-inline-end: 1mm;
+}
+.mm-blank {
+  display: inline-block;
+  min-width: 22mm;
+  border-bottom: 0.25mm solid #333;
+}
+.mm-small {
+  font-size: 6.8pt;
+  color: #222;
+}
+.mm-poster-note {
+  display: block;
+  font-size: calc(10pt * var(--mm-s));
+  font-weight: 400;
+  color: #222;
+}
+/* Poster: A4 by default, A3 when chosen (same layout, scaled type). */
+.mm-poster {
+  /* A4 minus 8 mm margins = 281 mm; a little slack so it never spills onto a second page. */
+  min-height: 272mm;
+  padding: 10mm;
+  display: flex;
+  flex-direction: column;
+  gap: calc(5mm * var(--mm-s));
+}
+html[data-paper="a3"] .mm-poster {
+  --mm-s: 1.414;
+  width: 277mm;
+  min-height: 392mm;
+}
+.mm-poster h1 {
+  font-size: calc(24pt * var(--mm-s));
+  line-height: 1.1;
+  font-weight: 800;
+}
+.mm-poster h2 {
+  font-size: calc(14pt * var(--mm-s));
+  font-weight: 800;
+  border-bottom: 0.5mm solid var(--mm-ink);
+  padding-bottom: 1mm;
+  margin-bottom: 2mm;
+}
+.mm-poster-112 {
+  background: var(--mm-red);
+  color: #fff;
+  border-radius: 3mm;
+  padding: calc(4mm * var(--mm-s)) calc(6mm * var(--mm-s));
+  font-size: calc(22pt * var(--mm-s));
+  font-weight: 800;
+  line-height: 1.15;
+}
+.mm-poster-nums {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: calc(2mm * var(--mm-s)) calc(6mm * var(--mm-s));
+}
+.mm-poster-nums b {
+  font-size: calc(17pt * var(--mm-s));
+  margin-inline-end: 2mm;
+}
+.mm-poster ol,
+.mm-poster ul {
+  padding-inline-start: 6mm;
+  display: grid;
+  gap: calc(1.5mm * var(--mm-s));
+}
+.mm-poster ol {
+  list-style: decimal;
+}
+.mm-poster ul {
+  list-style: disc;
+}
+.mm-poster-url {
+  margin-top: auto;
+  font-size: calc(16pt * var(--mm-s));
+  font-weight: 800;
+}
+.mm-hi {
+  display: block;
+  font-weight: 600;
+}
+
+@media print {
+  html:has(.mm-sheet) {
+    background: #fff !important;
+  }
+  /* Only the sheet: no header, footer, tab bar, banners or the on-screen intro. */
+  body:has(.mm-sheet) > *:not(main),
+  body:has(.mm-sheet) .mm-screen-only,
+  /* …and anything else in the page (e.g. the language note) that is not the sheet or around it. */
+  body:has(.mm-sheet) main *:not(:has(.mm-sheet), .mm-sheet, .mm-sheet *) {
+    display: none !important;
+  }
+  body:has(.mm-sheet) {
+    padding: 0 !important;
+    background: #fff !important;
+  }
+  body:has(.mm-sheet) .mm-sheet-frame {
+    border: 0;
+    padding: 0;
+    background: none;
+    overflow: visible;
+  }
+  .mm-sheet {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .mm-card,
+  .mm-poster {
+    break-inside: avoid;
+  }
+}
+/* A3: the print button adds `@page { size: A3 }` (components/print/print-controls.tsx). */

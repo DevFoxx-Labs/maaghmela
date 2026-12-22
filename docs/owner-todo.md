@@ -1,6 +1,14 @@
 # Owner to-do
 
 Items only the owner can do. Never ticked off without the owner's confirmation.
+## 2026-12-22 — Printable help card and poster (WP-10)
+
+See [printable-help.md](features/printable-help.md).
+
+- [ ] Print one **help card sheet** and one **poster (A4 and A3)** on a real printer from Chrome. Check the cards cut cleanly and are readable at arm's length, then tell us what to change.
+- [ ] Decide how many to print and who hands them out (camps, ashrams, help desks, field team), and arrange printing before **10 Jan**. Ideally print after the official Mela numbers are published, so they are on the paper instead of blank lines.
+- [ ] Approve the `qrcode` dev package (G-36) if you want a QR code on the sheets.
+
 ## 2026-12-22 — Snan-day crowd and safety plan (WP-06)
 
 See [snan-day-plan.md](features/snan-day-plan.md).

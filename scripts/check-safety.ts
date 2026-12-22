@@ -297,3 +297,69 @@ test("guidelines carry the cold-wave box in English and Hindi", () => {
 test("snanPlanSections builds slots named like planSlot", () => {
   assert.deepEqual(snanPlanSections("en").map((s) => s.id), PLAN_KEYS.map((k) => `plan-${k}`));
 });
+
+// ── Printable help sheets (WP-10) ─────────────────────────────────────────────
+
+import { CARDS_PER_SHEET, PRINT_PATHS, PRINT_TEXT, cardNumbers, melaNumbers, posterNumbers, printedAddress } from "../lib/print/content.ts";
+import { helpGuide } from "../lib/content/help.ts";
+import { helpGuideHi } from "../lib/content/hi/help.ts";
+
+test("print sheets: every number is a national helpline or an official Mela number, 112 first", () => {
+  const national = new Set(nationalHelplines.map((h) => h.number));
+  for (const list of [cardNumbers(), posterNumbers()]) {
+    assert.equal(list[0].number, "112", "112 comes first");
+    assert.ok(list[0].primary);
+    for (const n of list) {
+      assert.ok(n.number && national.has(n.number), `${n.number} is not a national helpline`);
+      assert.match(n.label.hi, /[ऀ-ॿ]/, `${n.number}: Hindi label`);
+    }
+    assert.equal(new Set(list.map((n) => n.number)).size, list.length, "no duplicates");
+  }
+  // Mela numbers print only once official; until then a blank line to fill in (never guessed).
+  melaNumbers().forEach((m, i) => {
+    const h = melaHelplines[i];
+    assert.equal(m.number, h.status === "official" ? h.number : null, m.label.en);
+  });
+  assert.equal(CARDS_PER_SHEET, 8);
+});
+
+test("print sheets: no phone number typed into the page files (they come from help.ts)", () => {
+  for (const f of ["app/[lang]/print/help-card/page.tsx", "app/[lang]/print/help-poster/page.tsx", "components/print/print-page.tsx"]) {
+    assert.doesNotMatch(readFileSync(f, "utf8"), />\s*\d{3,5}\s*</, `${f} has a typed-in number`);
+  }
+});
+
+test("print sheets: English and Hindi texts match, Hindi is Devanagari", () => {
+  const walk = (o: unknown, path = ""): [string, Bi][] =>
+    o && typeof o === "object" && "en" in o && "hi" in o && typeof (o as Bi).en === "string"
+      ? [[path, o as Bi]]
+      : Array.isArray(o)
+        ? o.flatMap((x, i) => walk(x, `${path}[${i}]`))
+        : o && typeof o === "object"
+          ? Object.entries(o).flatMap(([k, v]) => (path === "" && k === "screen" ? [] : walk(v, `${path}.${k}`)))
+          : [];
+  type Bi = { en: string; hi: string };
+  const pairs = walk(PRINT_TEXT);
+  assert.ok(pairs.length > 15);
+  for (const [p, b] of pairs) {
+    assert.ok(b.en.trim(), `${p}.en`);
+    assert.match(b.hi, /[ऀ-ॿ]/, `${p}.hi`);
+  }
+  assert.deepEqual(Object.keys(PRINT_TEXT.screen.hi).sort(), Object.keys(PRINT_TEXT.screen.en).sort());
+});
+
+test("print sheets: noindex, out of the sitemap, linked from Help in both languages, print CSS shows only the sheet", () => {
+  for (const p of PRINT_PATHS) {
+    assert.ok(!publicPaths().includes(p), `${p} must not be in the sitemap`);
+    const src = readFileSync(`app/[lang]${p}/page.tsx`, "utf8");
+    assert.match(src, /robots: \{ index: false, follow: true \}/, `${p} is noindex`);
+  }
+  for (const g of [helpGuide, helpGuideHi]) {
+    const text = JSON.stringify(g.sections.find((s) => s.id === "print"));
+    for (const p of PRINT_PATHS) assert.ok(text.includes(`(${p})`), `${g.title}: no link to ${p}`);
+  }
+  const css = readFileSync("app/globals.css", "utf8");
+  assert.match(css, /body:has\(\.mm-sheet\) > \*:not\(main\)/, "print hides header, footer and tab bar");
+  assert.match(css, /\.mm-screen-only/);
+  assert.equal(printedAddress("/help", "https://example.in"), "example.in/help");
+});

@@ -1,5 +1,46 @@
 # Change log
 
+## 2026-12-22 — Printable help card and poster (Wave B, WP-10)
+
+**What:** owner request ("commit this and start WP-10 posters", "continue and finish WP-10"). Feature doc: [printable-help.md](../docs/features/printable-help.md).
+
+- **`/print/help-card`:** 8 identical pocket cards per A4 sheet with dashed cut lines, English + Hindi on every card. Each card has:
+  - 112 on a red band;
+  - 108, 1098, 1090, 14567 and 1930;
+  - blank lines for the Mela control room and lost-and-found numbers;
+  - "Lost? Stay where you are" and "Real help is free";
+  - the site address.
+- **`/print/help-poster`:** one bilingual sheet for camps, stalls, ashrams and help desks, on **A4 or A3**. It has a big "call 112", 8 national numbers, Mela numbers (or blanks), what to do if someone is lost, three safety rules, the address and "independent guide, not an official notice".
+- **Printing:** the screen shows an intro, Print buttons and tips, then a true-size preview (it scrolls inside its frame on phones). The print output contains only the sheet: no header, footer, tab bar or language note. **Print (A3)** adds `@page { size: A3 }` and enlarges the poster type by √2. After printing, the preview goes back to A4.
+- **Numbers come only from `lib/content/help.ts`.** Mela numbers print only once `status: "official"`; until then they are blanks to fill in from the notice, never guessed.
+- **Help page (EN + HI):** a new "Print and carry" section links to both sheets. The sheets are `noindex` and kept out of the sitemap, but the link check knows them (`PRINT_PATHS`).
+- **Not built yet:** the per-sector posters (`/print/sector/[n]`). They need the official layout (WP-08) and are logged as G-43. There is no QR code until `qrcode` is approved (G-36).
+
+**Threat model / abuse cases:**
+- *A wrong or guessed number on paper*, which can't be corrected once printed. Prevent: numbers only from the national list or official Mela numbers; nothing typed in the page files. Enforce: `check:safety`. Mutation-tested: a typed-in "1920" was caught.
+- *A sheet mistaken for an official notice.* Prevent: the poster says "Independent visitor guide, not an official Mela notice" in EN + HI.
+- *A fake helper using the card.* Prevent: "Real help is free. Never pay or share an OTP." on every card.
+- *Injection.* The pages are static with no input. The A3 style is a fixed string, and the CSP `style-src` already allows inline styles.
+
+**DPDP:** no data, storage, tracker or processor, so the notices are unchanged.
+
+**Verified:**
+- `pnpm typecheck` and `pnpm lint` clean.
+- Suites: safety **22/22** (4 new), updates 16/16, legal 11/11, seo 11/11, map 8/8, i18n 12/12, security 6/6, offline 10/10, facilities 13/13. Still failing only the two shops checks from before.
+- `pnpm build` passes; the 4 print pages are static.
+- Served build, headless Chrome `printToPDF` with the CSS page size: **13/13**:
+  - card sheet = 1 A4 page with 8 cards, 16 blanks and no clipped card;
+  - poster = 1 A4 page, and 1 A3 page (297×420 mm);
+  - header, footer and intro are hidden in print;
+  - no console or network errors;
+  - at 320 px (light EN card, dark HI poster), the page doesn't scroll sideways.
+- **Fixed during testing:**
+  - the poster spilled onto a second A4 page because the language note was printed (now hidden);
+  - A3 didn't change the page size (named `@page` replaced by an injected `@page` rule);
+  - the card text was too small (raised from 6.6pt/5.8pt to 7.4pt/6.8pt).
+- **Not verified:** printing on a real printer, an Android print service, and a human Hindi review (owner to-do, G-34, G-37). The PDFs were checked by page count and size, not looked at as images (no PDF renderer here); the sheet screenshots were looked at.
+- New gap: G-43.
+
 ## 2026-12-22 — Snan-day crowd and safety plan (Wave B, WP-06)
 
 **What:** owner request ("continue with WP-06 snan-day crowd plans"). Feature doc: [snan-day-plan.md](../docs/features/snan-day-plan.md).

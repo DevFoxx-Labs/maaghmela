@@ -16,6 +16,7 @@ import { melaCityGuide } from "../lib/content/mela-city.ts";
 import { calendarGuide } from "../lib/content/mela-calendar.ts";
 import { discoverBrief, discoverFaqs, discoverIntro } from "../lib/content/discover.ts";
 import { sections } from "../lib/content/sections.ts";
+import { PRINT_PATHS } from "../lib/print/content.ts";
 import { buildSearchIndex } from "../lib/search.ts";
 import { MAX_QUERY, normalise, queryTokens, searchEntries } from "../lib/search-match.ts";
 import { PEOPLE_PATH, PEOPLE_TITLES_PATH, people, peoplePath } from "../lib/content/people.ts";
@@ -69,7 +70,8 @@ const allGuides: Guide[] = [
   ...places.map(placeGuide),
 ];
 const legalPaths = ["/legal", "/hi/legal", ...notices.flatMap((n) => [`/legal/${n.slug}`, `/hi/legal/${n.slug}`])];
-const knownPaths = new Set([...publicPaths(), ...legalPaths]);
+// Print sheets (WP-10) are real pages, linked from Help, but noindex and not in the sitemap.
+const knownPaths = new Set([...publicPaths(), ...legalPaths, ...PRINT_PATHS]);
 
 function blockTexts(b: Block): string[] {
   switch (b.type) {
