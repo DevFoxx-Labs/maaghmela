@@ -14,6 +14,7 @@ import { MAP_PAGE as mapPage, MAP_TILES } from "@/lib/map/config";
 import { MAP_CATEGORY_ORDER, mapPoints, riverLabels } from "@/lib/map/points";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { sections } from "@/lib/content/sections";
+import { UrgentBanner } from "@/components/updates/urgent-banner";
 
 const year = melaEdition.year;
 
@@ -27,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function MapPage() {
-  const { t } = await getI18n();
+  const { t, locale } = await getI18n();
   const crumbs = [
     { label: "Home", href: "/" },
     { label: sections.map.label, href: sections.map.href },
@@ -38,6 +39,7 @@ export default async function MapPage() {
       <div className="container-mela py-8 md:py-12">
         <JsonLd data={breadcrumbJsonLd(crumbs)} />
         <Breadcrumbs crumbs={crumbs} />
+        <UrgentBanner lang={locale === "hi" ? "hi" : "en"} className="mt-4" />
 
         <div className="mt-4">
           <AtlasHero year={year} title={sections.map.label} pinCount={points.length} kindCount={MAP_CATEGORY_ORDER.length} />

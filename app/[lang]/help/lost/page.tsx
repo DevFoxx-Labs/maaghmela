@@ -8,6 +8,7 @@ import Link from "@/components/i18n/link";
 import { FactStamp } from "@/components/ui/fact-stamp";
 import { Icon } from "@/components/ui/icon";
 import { InlineText } from "@/components/ui/inline-text";
+import { UrgentBanner } from "@/components/updates/urgent-banner";
 import { telHref } from "@/lib/content/help";
 import { FAMILY_CARD_PATH, LOST_LOCALES, LOST_PATH, khoyaPaya, lostText, type LostStep } from "@/lib/content/lost";
 import { getLocale } from "@/lib/i18n/server";
@@ -79,6 +80,7 @@ export default async function LostPage() {
       <div className="container-mela max-w-3xl py-8 md:py-12">
         <JsonLd data={breadcrumbJsonLd(crumbs)} />
         <Breadcrumbs crumbs={crumbs} />
+        <UrgentBanner lang={lang === "hi" ? "hi" : "en"} className="mt-4" />
         <p className="mt-6 text-sm font-semibold tracking-wide text-saffron-text uppercase">{t.eyebrow}</p>
         <h1 className="mt-2 font-serif text-[clamp(2rem,4vw,2.75rem)] leading-tight font-bold text-ink">{t.title}</h1>
         <p className="mt-4 text-[1.0625rem] leading-relaxed text-ink-muted">

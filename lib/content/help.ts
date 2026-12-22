@@ -311,6 +311,7 @@ export const helpGuide: Guide = {
     },
   ],
   related: [
+    { label: "Official updates", href: "/updates", description: "Closures, diversions and alerts from official sources" },
     { label: sections.etiquette.label, href: sections.etiquette.href, description: "Crowd safety and what to carry" },
     { label: sections.snan.label, href: sections.snan.href, description: "When the biggest crowds come" },
     { label: sections.reach.label, href: sections.reach.href, description: "Trains, flights and snan-day traffic" },

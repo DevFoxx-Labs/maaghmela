@@ -28,6 +28,7 @@ import { STORIES_PATH, storyGuides } from "./stories.ts";
 import { DISCOVER_PATH, discoverIntro } from "./discover.ts";
 import { guideLocales } from "./guide-i18n.ts";
 import { FAMILY_CARD_PATH, LOST_LOCALES, LOST_PATH, LOST_UPDATED } from "./lost.ts";
+import { UPDATES_LOCALES, UPDATES_PATH, UPDATES_UPDATED } from "./updates.ts";
 import type { Guide } from "./types.ts";
 import type { Locale } from "../i18n/locales.ts";
 import { sections } from "./sections.ts";
@@ -102,6 +103,7 @@ export function publicPages(): PublicPage[] {
     { path: MAP_PAGE.path, updated: MAP_PAGE.updated },
     { path: LOST_PATH, updated: LOST_UPDATED, translated: LOST_LOCALES },
     { path: FAMILY_CARD_PATH, updated: LOST_UPDATED, translated: LOST_LOCALES },
+    { path: UPDATES_PATH, updated: UPDATES_UPDATED, translated: UPDATES_LOCALES },
     { path: PEOPLE_PATH, updated: latest(peopleGuides.map((g) => g.updated)), translated: PEOPLE_LOCALES },
     ...peopleGuides.map((g) => ({ path: g.path, updated: g.updated, translated: PEOPLE_LOCALES })),
   ];

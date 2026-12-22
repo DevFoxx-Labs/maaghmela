@@ -1,5 +1,39 @@
 # Change log
 
+## 2026-12-18 — Official updates page and urgent banner (Wave B, WP-07 + N-6)
+
+**What:** owner request ("start wave B with the updates page"). Plan WP-07 + N-6 ([problem-solution-map.md](../docs/plan/problem-solution-map.md) building block B6). Feature doc: [official-updates.md](../docs/features/official-updates.md).
+
+- **`/updates` (EN + HI):** official closures, diversions, alerts and helpline changes. Each card shows severity, kind, title, text, place, "until" (or "starts" / "ended") in India time, the official source and the issue time. Sections: *In force now* (urgent first), *Coming up*, *Ended recently* (max 20). There is an honest empty state, a "police and loudspeaker come first" note and other ways to get official news. Linked from Help (EN + HI), in the sitemap and in the offline essential pack.
+- **Urgent banner:** the newest urgent update in force shows at the top of Help, "Someone is lost", Map, the snan calendar and the 6 snan pages. It uses `role="alert"` (N-6) and is server-rendered (no layout shift). It renders nothing when there is none. A new `notice` prop on `GuideArticle` / `LocalizedGuidePage` places it.
+- **Expiry without a deploy:** `updatesView()` uses `"use cache"` + `cacheLife("minutes")`, so items move to *Ended* about a minute after `validUntil`. On the phone, `UntilGuard` checks the phone's clock every 30 s, so an older offline or browser-cached copy also hides the banner and marks the card *Ended*.
+- **For the app and feed readers:** `GET /api/v1/updates` (JSON, no input) and `GET /api/v1/updates/feed[?lang=hi]` (Atom, plain-text entries). Both use `Cache-Control: public, max-age=60`.
+- **Editor's file** `lib/content/updates.ts`: empty on purpose, since no official 2027 announcement exists yet and none is invented. It has a step-by-step how-to and a commented example. Urgent updates need a second approver.
+- **`pnpm check:updates`** (16 tests, added to `pnpm check` and CI).
+
+**Threat model / abuse cases:**
+- *A rumour or private site gets published as "official"* (N04). Prevent: the source must be https on `.gov.in` / `.nic.in` or an owner-approved account; links in the text go only to our pages or official sources. Enforce: `check:updates` in CI. Mutation-tested (`evilgov.in`-style host match was caught).
+- *A wrong or stale urgent banner stays up.* Prevent: urgent lasts at most 72 h; every item needs `validUntil`; items with broken dates are never shown. Enforce: tests; ≈ 1 min cache; phone-clock guard. Recover: delete the item and redeploy.
+- *A scheduled item shows early.* Prevent: hidden before `publishedAt` (mutation-tested: caught after tightening the test).
+- *An insider or typo publishes a false urgent alert.* Prevent: two-person PR approval (branch protection is an owner to-do). Detect: the PR history.
+- *Injection through text or feed* (XSS, feed reader HTML, Trojan Source). Prevent: React escaping, the safe inline syntax only, XML-escaped plain-text Atom, control/bidi characters refused. Enforce: tests.
+- *Abuse of the API or feed.* These are read-only, take no input except `lang=hi` (allow-listed) and are served from cache, so there is no write path to throttle.
+
+**DPDP:** no personal data, form, cookie, storage, tracker or processor. The offline copy uses the existing service-worker page cache, which is already in the cookie registry. Notices are unchanged.
+
+**Verified:**
+- `pnpm typecheck` and `pnpm lint` clean.
+- Suites: updates 16/16, legal 11/11, seo 11/11, map 8/8, i18n 12/12, security 6/6, offline 10/10, safety 12/12, facilities 13/13.
+- **Already failing before this change** (shops work, not touched): `check:content` (`/shops` link) and `check:theme` (pill classes in `app/[lang]/shops/page.tsx`, `verification-badge.tsx`).
+- `pnpm build` passes; `/en/updates` and `/hi/updates` are prerendered.
+- Served build: `/updates`, `/hi/updates` and `/api/v1/updates` return 200 with the empty state. The Hindi Atom feed is valid.
+- Dev server with 4 temporary test updates (removed afterwards):
+  - headless Chrome at 320 px, light + dark, EN + HI: **50/50 checks passed**. There was no sideways scroll and no console or CSP errors. The banner appeared on exactly the 7 target pages, and the sections and cards were correct;
+  - moving the phone clock forward hid the banner within 32 s, and the urgent card switched to *Ended*;
+  - an urgent test item whose time passed while the server compiled had already moved to *Ended* on the server. So expiry without a deploy was seen live.
+- **Not verified:** real phones and screen readers (G-34), a human Hindi review (G-37), and a timed PR → live run (owner to-do).
+- New gaps: G-40, G-41.
+
 ## 2026-12-18 — Sister-site links to AstroGaon
 
 **What:** owner request: build backlinks from this site to AstroGaon (`www.astrogaon.com`). The owner confirmed both sites are theirs. Feature doc: [sister-site-links.md](../docs/features/sister-site-links.md).

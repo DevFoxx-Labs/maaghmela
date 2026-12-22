@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { LocalizedGuidePage, localizedGuideMetadata } from "@/components/guide/localized-guide-page";
 import { guidePhotos } from "@/lib/content/photos";
 import { SnanTable } from "@/components/snan/snan-table";
+import { UrgentBanner } from "@/components/updates/urgent-banner";
 import { getSnanDays, snanDatesGuide, snanDatesProvisional } from "@/lib/content/snan";
 import { melaEventJsonLd, snanEventJsonLd } from "@/lib/snan-calendar";
 
@@ -26,6 +27,7 @@ export default function SnanDatesPage() {
       photo={guidePhotos[guide.path]}
       slots={(lang) => ({ "snan-table": <SnanTable days={days} lang={lang} /> })}
       structuredData={events}
+      notice={(lang) => <UrgentBanner lang={lang} className="mt-4" />}
     />
   );
 }

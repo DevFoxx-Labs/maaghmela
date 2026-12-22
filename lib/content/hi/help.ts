@@ -124,6 +124,7 @@ export const helpGuideHi: Guide = {
     },
   ],
   related: [
+    { label: "आधिकारिक सूचनाएँ", href: "/updates", description: "आधिकारिक स्रोत से रास्ते बंद, डायवर्ज़न और चेतावनी" },
     { label: "मेले के नियम और सामान", href: sections.etiquette.href, description: "भीड़ में सुरक्षा और साथ क्या ले जाएँ" },
     { label: "स्नान पर्व कैलेंडर", href: sections.snan.href, description: "सबसे ज़्यादा भीड़ कब होती है" },
     { label: "प्रयागराज की यात्रा", href: sections.reach.href, description: "ट्रेन, उड़ान और स्नान के दिन का ट्रैफ़िक" },

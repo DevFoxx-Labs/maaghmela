@@ -9,6 +9,7 @@ import { HelplineList } from "@/components/help/helpline-list";
 import { ShareLocationButton, SHARE_LOCATION_EN, SHARE_LOCATION_HI } from "@/components/help/share-location-button";
 import { ReportRouter } from "@/components/help/report-router";
 import { SupportContact } from "@/components/site/support-contact";
+import { UrgentBanner } from "@/components/updates/urgent-banner";
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLocale();
@@ -39,6 +40,7 @@ export default async function HelpPage() {
       photo={guidePhotos[helpGuide.path]}
       contentLocale={contentLocale}
       available={guideLocales(helpGuide.path)}
+      notice={<UrgentBanner lang={ui} className="mt-4" />}
     />
   );
 }

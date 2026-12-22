@@ -19,23 +19,28 @@ export async function LocalizedGuidePage({
   photo,
   slots,
   structuredData,
+  notice,
 }: {
   guide: Guide;
   photo?: Parameters<typeof GuideArticle>[0]["photo"];
   /** Slot contents per content language ("en" | "hi"), so slot components can show their own text. */
   slots?: (lang: "en" | "hi") => Record<string, React.ReactNode>;
   structuredData?: unknown[];
+  /** Above the title, per content language (e.g. the urgent official-update banner). */
+  notice?: (lang: "en" | "hi") => React.ReactNode;
 }) {
   const lang = await getLocale();
   const { guide: shown, contentLocale } = localizedGuide(guide, lang);
+  const ui = contentLocale === "hi" ? "hi" : "en";
   return (
     <GuideArticle
       guide={shown}
       photo={photo}
       contentLocale={contentLocale}
       available={guideLocales(guide.path)}
-      slots={slots?.(contentLocale === "hi" ? "hi" : "en")}
+      slots={slots?.(ui)}
       structuredData={structuredData}
+      notice={notice?.(ui)}
     />
   );
 }

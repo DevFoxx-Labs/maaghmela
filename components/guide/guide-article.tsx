@@ -50,6 +50,8 @@ type GuideArticleProps = {
   contentLocale?: Locale;
   /** Languages this content exists in (default English only). */
   available?: readonly Locale[];
+  /** Shown above the title, e.g. the urgent official-update banner (WP-07). Renders nothing when empty. */
+  notice?: React.ReactNode;
 };
 
 /** Full-width lead photo: 16:9 on phones, 21:9 from 768 px, with its caption. */
@@ -78,7 +80,7 @@ export function LeadPhoto({ photo, labels = EN }: { photo: Photo; labels?: Artic
  * fact-check stamp, sticky table of contents, sections, FAQ and related links.
  * Server Component; ships no JavaScript of its own.
  */
-export function GuideArticle({ guide, slots = {}, structuredData = [], photo, contentLocale = "en", available }: GuideArticleProps) {
+export function GuideArticle({ guide, slots = {}, structuredData = [], photo, contentLocale = "en", available, notice }: GuideArticleProps) {
   const labels = articleLabels(contentLocale);
   const crumbs: Crumb[] = [{ label: labels.home, href: "/" }, ...guide.trail, { label: guide.title, href: guide.path }];
   const toc = [
@@ -98,6 +100,7 @@ export function GuideArticle({ guide, slots = {}, structuredData = [], photo, co
       ))}
 
       <Breadcrumbs crumbs={crumbs} label={labels.breadcrumb} />
+      {notice}
 
       <header className="mt-4 max-w-3xl">
         <Eyebrow>{guide.eyebrow}</Eyebrow>

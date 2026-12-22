@@ -26,6 +26,8 @@ export function essentialPaths(): string[] {
     "/help",
     "/help/lost",
     "/family-card",
+    // Official updates: ended items are hidden on the phone (components/updates/until-guard.tsx).
+    "/updates",
     "/snan-dates",
     ...getSnanDays().map((d) => `/snan-dates/${d.slug}`),
     "/map",

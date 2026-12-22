@@ -1,6 +1,15 @@
 # Owner to-do
 
 Items only the owner can do. Never ticked off without the owner's confirmation.
+## 2026-12-18 — Official updates page (WP-07)
+
+See [official-updates.md](features/official-updates.md).
+
+- [ ] Name the **updates editor** for the Mela (adds announcements in English + Hindi) and a **second reviewer** who approves every `urgent` update. Both need GitHub access to open/approve pull requests.
+- [ ] Turn on GitHub branch protection for `master` with **1 required approval** (a repository setting only you can change), so the two-person rule for urgent updates is enforced, not just written down.
+- [ ] Tell us which **official accounts** may count as a source besides `.gov.in` / `.nic.in` sites (e.g. the verified Prayagraj police or Mela administration accounts). Send the exact profile links; we add them to `OFFICIAL_ACCOUNT_PREFIXES`.
+- [ ] Before 11 Jan: one practice run — editor adds a test update on a branch, reviewer approves, check the time from merge to live (target under 10 minutes).
+
 ## 2026-12-18 — Sister-site links to AstroGaon
 
 See [sister-site-links.md](features/sister-site-links.md).
