@@ -104,7 +104,7 @@ async function Directory({ searchParams, lang, action }: { searchParams: Promise
         <ul className="flex gap-2 pb-2 sm:flex-wrap">
           <li>
             <Link href={href({ category: undefined, page: undefined })} aria-current={!safeCategory ? "page" : undefined}
-              className={`inline-flex min-h-10 items-center whitespace-nowrap rounded-full border px-4 text-sm ${!safeCategory ? "border-forest bg-forest text-white" : "border-line bg-paper-raised text-ink hover:border-saffron-icon"}`}>
+              className={`inline-flex min-h-10 items-center whitespace-nowrap rounded-lg border px-4 text-sm ${!safeCategory ? "border-forest bg-forest text-white" : "border-line bg-paper-raised text-ink hover:border-saffron-icon"}`}>
               {t.all}
             </Link>
           </li>
@@ -113,7 +113,7 @@ async function Directory({ searchParams, lang, action }: { searchParams: Promise
             return (
               <li key={c.slug}>
                 <Link href={href({ category: c.slug, page: undefined })} aria-current={active ? "page" : undefined}
-                  className={`inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-full border px-4 text-sm ${active ? "border-forest bg-forest text-white" : "border-line bg-paper-raised text-ink hover:border-saffron-icon"}`}>
+                  className={`inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-lg border px-4 text-sm ${active ? "border-forest bg-forest text-white" : "border-line bg-paper-raised text-ink hover:border-saffron-icon"}`}>
                   {lang === "hi" ? c.nameHi : c.nameEn}
                   <span className={active ? "text-white/80" : "text-ink-subtle"}>{c.shopCount}</span>
                 </Link>
@@ -150,7 +150,7 @@ function DirectorySkeleton() {
   return (
     <div className="mt-8" aria-hidden="true">
       <div className="h-11 max-w-2xl rounded-lg bg-sand" />
-      <div className="mt-5 flex gap-2">{[0, 1, 2, 3].map((i) => <div key={i} className="h-10 w-28 rounded-full bg-sand" />)}</div>
+      <div className="mt-5 flex gap-2">{[0, 1, 2, 3].map((i) => <div key={i} className="h-10 w-28 rounded-lg bg-sand" />)}</div>
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{[0, 1, 2, 3, 4, 5].map((i) => <div key={i} className="h-44 rounded-xl bg-sand" />)}</div>
     </div>
   );
@@ -167,9 +167,14 @@ function JoinBand({ lang }: { lang: ShopLang }) {
           <p className="mt-1 text-sm text-ink-muted">{t.joinLead}</p>
         </div>
       </div>
-      <Link href="/vendor" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg bg-forest px-5 text-sm font-medium text-white hover:bg-forest-deep">
+      {/* The vendor pages (/vendor/join) are not built yet (G-45): a non-linked button, never a dead link. */}
+      <span
+        aria-disabled="true"
+        className="inline-flex min-h-11 shrink-0 cursor-not-allowed flex-col items-center justify-center rounded-lg border border-line bg-sand px-5 text-sm font-medium text-ink-muted"
+      >
         {t.joinCta}
-      </Link>
+        <span className="text-xs font-normal">{t.joinSoon}</span>
+      </span>
     </section>
   );
 }

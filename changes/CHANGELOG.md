@@ -1,5 +1,26 @@
 # Change log
 
+## 2026-12-23 — Shops directory: the two failing checks fixed (CI green)
+
+**What:** owner request ("shops वाली checks ठीक करो"). `check:content` and `check:theme` had failed since 2026-12-08 because of the shops-directory work, which kept CI red.
+
+- **Pill shapes → `rounded-lg`** (DESIGN.md: no pill-shaped buttons or links). Changed:
+  - the category chips on `/shops`;
+  - the verification badge (`components/shops/verification-badge.tsx`);
+  - the loading skeleton of the chips, so the placeholders have the same shape as the real chips (no jump).
+- **`/shops` registered as a real page outside the sitemap** (`UNLISTED_PAGES` in `scripts/check-content.ts`, like `/search`). The page always exists; with the flag off it says the directory opens soon.
+- **Dead link `/vendor` removed.** The vendor pages are planned but not built. "List your shop free" is now a non-linked button that says "Opens soon" / "जल्द शुरू होगा" (`joinSoon` in `lib/shops/labels.ts`), as the engineering rule requires. This was found only after the first fix, because the link test stops at the first dead link.
+
+**Threat model:** no new attack surface; a link was removed. Abuse case covered: *a visitor follows a dead link to a 404 and assumes the directory is fake.* Prevent: no dead links (the content test).
+
+**DPDP:** no change.
+
+**Verified:**
+- `pnpm typecheck` and `pnpm lint` clean.
+- **`pnpm check`: exit 0, all 170 tests pass**: content 39/39, theme 15/15 and every other suite.
+- **Not verified:** the shops pages in a browser (they need the database and the flag); the Hindi "Opens soon" wording (G-37).
+- New gap: **G-45** (vendor pages not built; no shops feature doc).
+
 ## 2026-12-23 — Live-ops runbook, deploy freeze guard and fallback page (WP-13)
 
 **What:** owner request ("F4 commit करो और WP-13 शुरू करो"). F4 was already committed by the owner (`b18041d`). Feature doc: [live-ops.md](../docs/features/live-ops.md). Runbook: [mela-live-ops.md](../docs/runbooks/mela-live-ops.md).

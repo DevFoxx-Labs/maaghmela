@@ -11,7 +11,7 @@ export function VerificationBadge({ level, on, lang }: { level: VerificationLeve
   const strong = level !== "listed";
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium ${
+      className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium ${
         strong ? "border-forest/40 bg-forest/10 text-ink" : "border-line bg-sand text-ink-muted"
       }`}
     >

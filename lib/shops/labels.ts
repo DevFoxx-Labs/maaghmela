@@ -46,6 +46,7 @@ const en = {
   updated: "Last updated",
   forShopOwners: "Have a shop or stall at the Mela?",
   joinCta: "List your shop free",
+  joinSoon: "Opens soon",
   joinLead: "Sign in with your mobile number. Our team checks your listing, then visitors can find you.",
 } as const;
 
@@ -89,6 +90,7 @@ const hi: Labels = {
   updated: "अंतिम अपडेट",
   forShopOwners: "क्या मेले में आपकी दुकान या स्टॉल है?",
   joinCta: "अपनी दुकान मुफ़्त जोड़ें",
+  joinSoon: "जल्द शुरू होगा",
   joinLead: "अपने मोबाइल नंबर से साइन इन करें। हमारी टीम आपकी लिस्टिंग जाँचती है, फिर श्रद्धालु आपको ढूँढ सकते हैं।",
 };
 

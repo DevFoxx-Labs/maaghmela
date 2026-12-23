@@ -637,7 +637,8 @@ test("people: only the supported inline syntax (no *italic*, which would show li
 // ── Pages built 2026-12-07 (G-08): no more links to missing pages ───────────
 
 /** Pages that exist but are deliberately not in the sitemap (noindex). */
-const UNLISTED_PAGES = ["/search"];
+/** Real pages kept out of the sitemap: search (noindex), and the shops directory until its flag is on (docs/plan/shops-directory.md). */
+const UNLISTED_PAGES = ["/search", "/shops"];
 /** Linked only behind a feature flag that is off (features.accounts); no page until accounts exist. */
 const FLAGGED_LINKS = ["/sign-in"];
 
