@@ -1,5 +1,44 @@
 # Change log
 
+## 2026-12-23 — Live-ops runbook, deploy freeze guard and fallback page (WP-13)
+
+**What:** owner request ("F4 commit करो और WP-13 शुरू करो"). F4 was already committed by the owner (`b18041d`). Feature doc: [live-ops.md](../docs/features/live-ops.md). Runbook: [mela-live-ops.md](../docs/runbooks/mela-live-ops.md).
+
+- **Runbook** `docs/runbooks/mela-live-ops.md`, with these sections:
+  - roles;
+  - the daily rhythm: source checks at 06:00, 12:00 and 18:00, hourly on snan days, plus a list of official sources;
+  - publishing an update (target under 10 minutes on snan days);
+  - wrong information (fixed within 1 h on snan days, with a visible correction note);
+  - the deploy freeze;
+  - the site being down (checks, rollback, fallback, social post with 112);
+  - a security incident or breach (DPDP: Board and affected people without delay, detailed report within 72 h);
+  - contacts (kept in a private sheet, not in git);
+  - the duty log.
+- **Deploy freeze guard:** `lib/ops/freeze.ts` + `scripts/freeze-guard.ts` (`pnpm ops:freeze-guard`, new CI job `freeze` on pushes, using the pushed range).
+  - Windows (IST): 11–14 Jan, plus the day before and the day of each snan, from `edition.ts`.
+  - Content-only changes pass. Code needs `FREEZE-EXCEPTION: <reason>` in a commit message.
+  - `--calendar` prints the windows.
+- **Fallback page:** `lib/ops/fallback.ts` → `public/fallback.html` (`pnpm ops:fallback`). It is self-contained EN + HI, with 112, 7 national helplines (Mela numbers once official) and lost-person steps. It has no scripts or external files.
+- **`pnpm check:ops`** (7 tests, added to `pnpm check`).
+
+**Threat model / abuse cases:**
+- *A risky code deploy on a snan morning breaks the site for the biggest crowd.* Prevent: the freeze. Enforce: CI guard. Recover: rollback steps in the runbook.
+- *The guard is bypassed* (push without CI, deploy by hand). Not stopped by code. Logged as G-44; branch protection is an owner task.
+- *An exception is abused.* An exception needs a written reason and a second person (runbook); it stays visible in git history.
+- *The fallback page shows a stale or wrong number.* Enforce: `check:ops` fails when the file differs from the helpline list; only national and official numbers. Mutation-tested: a hand-edited number was caught.
+- *An injected script on the fallback page.* It is a static file with escaped text and no script tags (tested), served with CSP and `nosniff`.
+
+**DPDP:** no new data, storage or trackers. The breach procedure is now written down in the runbook §7.
+
+**Verified:**
+- `pnpm typecheck` and `pnpm lint` clean; `pnpm build` passes.
+- `check:ops` 7/7. Mutation-tested: a hand-edited fallback number and `components/` wrongly counted as content were both caught (1 and 2 failures), then reverted.
+- The guard on the real last commit (`b18041d`): blocked with `FREEZE_NOW=2027-02-05T10:00+05:30` (5 code files listed, exit 1); passes today (exit 0).
+- Served build: `/fallback.html` returns 200 with CSP and `nosniff`, byte-identical to the file. At 320 px in headless Chrome there is no sideways scroll. A Hindi line in the red 112 box was dark grey; fixed to white.
+- Other suites unchanged: legal 11, seo 11, map 8, i18n 12, security 6, offline 10, safety 22, facilities 13, updates 16. Still failing only the two shops checks from before (`check:content` now 38 passing with the owner's edition-API test).
+- **Not verified:** the CI job itself on GitHub (it runs on the next push), a real outage drill, and the timed practice run (owner-todo).
+- New gap: G-44.
+
 ## 2026-12-22 — JavaScript budget measured and gated in CI (F4)
 
 **What:** owner request ("start the next step", "continue and finish F4"). Plan F4 / gap G-24. Doc: [security-and-ci.md → JavaScript budget](../docs/features/security-and-ci.md#javascript-budget-f4).

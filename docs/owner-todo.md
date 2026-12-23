@@ -1,6 +1,18 @@
 # Owner to-do
 
 Items only the owner can do. Never ticked off without the owner's confirmation.
+## 2026-12-23 — Live operations (WP-13)
+
+See [mela-live-ops.md](runbooks/mela-live-ops.md) and [live-ops.md](features/live-ops.md).
+
+- [ ] **Name the roles** in the runbook §1: updates editor, reviewer (second person), on-call developer. Snan days need the editor and reviewer from 04:00 to 22:00 IST.
+- [ ] Make the **private contact sheet** (§8): hosting support, domain/DNS account, on-call phones. Keep it out of git.
+- [ ] Turn on **branch protection** for `master` (CI checks required, 1 approval), so the deploy freeze and the reviewer rule are enforced. Make sure the host deploys only from `master`.
+- [ ] Put a copy of **`public/fallback.html`** on a separate static host or set it as the CDN/hosting error page, so it shows when the app is down. Re-upload whenever a helpline changes.
+- [ ] Confirm the **official sources** the editor may use (§2.1), including any official social accounts, so we can allow-list them (G-40).
+- [ ] Before **10 Jan**: a timed practice run. Publish one test update and roll back one deploy, then write down the minutes taken.
+- [ ] Ask the app team for an offline help screen (112, helplines) when the API can't be reached.
+
 ## 2026-12-22 — JavaScript budget (F4)
 
 See [security-and-ci.md](features/security-and-ci.md#javascript-budget-f4).
